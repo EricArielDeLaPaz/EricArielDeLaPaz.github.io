@@ -166,13 +166,35 @@ html[data-view-mode="quick-scan"] :is(.scan-brief, .scan-case)[data-scan-only] {
 .is-light .scan-arrow { justify-self: end; font-size: 20px; line-height: 24px; color: var(--gold) !important; transition: transform 0.2s ease; }
 .scan-work-row:hover .scan-arrow { transform: translateX(4px); }
 
+/* ---------- One short case-study page: the problem, the outcome, one visual ---------- */
+.scan-case { max-width: 880px; margin: 0 auto; padding: 112px 16px 32px; gap: 24px; }
+.scan-back { justify-self: start; font: 600 14px/20px 'Inter', sans-serif; color: var(--gold-bright, #7c5a1a); text-decoration: none; }
+.scan-back:hover { text-decoration: underline; text-underline-offset: 4px; }
+.scan-figure { margin: 0; }
+.scan-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border, #e2d8c7); border-radius: 16px; }
+.scan-case .scan-cta a { text-decoration: none; }
+.scan-case .scan-cta .sx-btn-primary, .scan-case .scan-cta .sx-btn-primary * { color: #ffffff !important; }   /* 5.9:1 on the gold button */
+
+/* Problem / outcome card: same label-column rows as the site's other cards */
+.scan-card { display: grid; margin: 0; border: 1px solid var(--border, #e2d8c7); border-radius: 16px; background: var(--card, #fff); box-shadow: var(--shadow-card, 0 4px 20px -2px rgba(35, 25, 10, 0.05)); overflow: hidden; }
+.scan-card-row { display: grid; grid-template-columns: 144px minmax(0, 1fr); gap: 20px; align-items: baseline; padding: 20px 24px; }
+.scan-card-row + .scan-card-row { border-top: 1px solid var(--border-soft, #ede7dc); }
+.scan-card dt { margin: 0; font: 700 12px/16px 'Inter', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold, #7a5a14); }
+.scan-card dd { display: grid; gap: 16px; margin: 0; font-size: 16px; line-height: 24px; color: var(--text, #2a241c); }
+.scan-result { margin: 0; font-size: 15px; line-height: 24px; color: var(--text-dim, #6b5e4f); }
+.scan-case .scan-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.scan-case .scan-metrics li { padding: 12px 16px; border: 1px solid var(--border-soft, #ede7dc); border-radius: 12px; background: var(--bg, #faf9f6); }
+
 @media (max-width: 720px) {
   .scan-brief { padding: 96px 16px 32px; gap: 24px; }
   .scan-work-row { grid-template-columns: 96px minmax(0, 1fr) 24px; gap: 12px; }
   .scan-work-main h3 { font-size: 16px; line-height: 24px; }
   .scan-case { padding-top: 96px; }
-  .scan-case .scan-metrics li { padding: 12px; }
+  .scan-card-row { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px; }
+  .scan-case .scan-metrics { gap: 8px; }
+  .scan-case .scan-metrics li { padding: 8px 12px; }
   .scan-case .scan-metrics b { font-size: 24px; line-height: 32px; }
+  .scan-case .scan-metrics span { font-size: 12px; line-height: 16px; }
 }
 
 /* ---------- Quick Scan nav: just the mode toggle and Info ---------- */

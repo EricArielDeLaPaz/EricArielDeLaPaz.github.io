@@ -51,30 +51,40 @@
       line: 'A desktop focus companion, shipped on 3 operating systems.',
       img: 'study-buddy.png',
       alt: 'Study Buddy desktop focus companion',
+      problem: 'I kept drifting to YouTube mid-study and wanted gentle help with focus and breaks, not a screen lock.',
+      result: 'Working installers for Windows, Mac and Linux, used daily to find edge cases.',
       metrics: [['~14 hrs', 'build time'], ['40+', 'commits'], ['3', 'OS installers']]
     },
     'SecureID': {
       line: 'One token system for a mobile ID flow and an analyst dashboard.',
       img: 'secureid.png',
       alt: 'SecureID identity verification platform',
+      problem: 'The first analyst screen showed every action at once, slowing edge-case review, while end users needed one calm job per screen.',
+      result: 'Review cut to three actions (Reject, Escalate, Approve) on one shared system.',
       metrics: [['2', 'interfaces'], ['3', 'review actions'], ['4', 'personas']]
-    },
-    'Vextaro': {
-      line: 'A luxury formalwear rental app with a fit-confirmation step.',
-      img: 'vextaro.png',
-      alt: 'Vextaro formalwear rental app',
-      metrics: [['15/15', 'WCAG AA checks'], ['7', 'IA sections'], ['35', 'component variants']]
     },
     'DevTective': {
       line: 'A gamified coding-education concept that treats every bug as a case.',
       img: 'devtective.png',
       alt: 'DevTective gamified coding education app',
-      metrics: [['5–15%', 'never finish free courses'], ['3', 'personas'], ['Hi-fi', 'wireframes']]
+      problem: '5–15% of people who start a free coding course never finish it.',
+      result: 'Three personas and hi-fi wireframes, ready for usability testing.',
+      metrics: [['5–15%', 'never finish'], ['3', 'personas'], ['Hi-fi', 'wireframes']]
+    },
+    'Vextaro': {
+      line: 'A luxury formalwear rental app with a fit-confirmation step.',
+      img: 'vextaro.png',
+      alt: 'Vextaro formalwear rental app',
+      problem: "Renters can't try garments on before they ship, so fit uncertainty blocks booking.",
+      result: 'A fit-confirmation checkpoint in booking; all 15 WCAG 2.2 AA checks pass.',
+      metrics: [['15/15', 'WCAG AA checks'], ['7', 'IA sections'], ['35', 'component variants']]
     },
     'Honda of Clear Lake': {
       line: 'A heuristic usability audit with a ranked fix list.',
       img: 'honda.png',
       alt: 'Honda of Clear Lake website audit',
+      problem: 'Inconsistent navigation, unclear pricing and weak error recovery eroded shopper trust.',
+      result: '31 rated findings turned into a phased engineering punch list.',
       metrics: [['31', 'findings'], ['3', 'catastrophic'], ['10', 'heuristics']]
     }
   };
@@ -157,7 +167,7 @@
     return brief;
   }
 
-  /* One short page per case study: title, one line, one visual, three numbers. */
+  /* One short page per case study: the problem, the outcome, one visual. */
   function buildCase(name, data) {
     var box = el('article', 'scan-case');
     box.setAttribute('data-scan-only', '');
@@ -166,11 +176,15 @@
     box.appendChild(back);
     box.appendChild(el('h1', 'scan-name', name));
     box.appendChild(el('p', 'scan-lede', data.line));
-    var fig = el('figure', 'scan-figure');
-    var img = el('img');
-    img.src = '../assets/images/' + data.img; img.alt = data.alt; img.width = 1200; img.height = 675;
-    fig.appendChild(img);
-    box.appendChild(fig);
+
+    var card = el('dl', 'scan-card');
+    var p = el('div', 'scan-card-row');
+    p.appendChild(el('dt', null, 'The problem'));
+    p.appendChild(el('dd', null, data.problem));
+    card.appendChild(p);
+    var o = el('div', 'scan-card-row');
+    o.appendChild(el('dt', null, 'The outcome'));
+    var dd = el('dd');
     var ul = el('ul', 'scan-metrics');
     data.metrics.forEach(function (m) {
       var li = el('li');
@@ -179,7 +193,18 @@
       li.appendChild(el('span', null, m[1]));
       ul.appendChild(li);
     });
-    box.appendChild(ul);
+    dd.appendChild(ul);
+    dd.appendChild(el('p', 'scan-result', data.result));
+    o.appendChild(dd);
+    card.appendChild(o);
+    box.appendChild(card);
+
+    var fig = el('figure', 'scan-figure');
+    var img = el('img');
+    img.src = '../assets/images/' + data.img; img.alt = data.alt; img.width = 1200; img.height = 675;
+    fig.appendChild(img);
+    box.appendChild(fig);
+
     var link = document.querySelector('.cs-action-row a[href^="http"]');
     if (link) {
       var cta = el('div', 'scan-cta');
@@ -314,7 +339,8 @@
   function place() {
     if (!toggle) return;
     var nav = document.querySelector('.sx-nav');
-    if (mq.matches && nav) {
+    // Desktop always; on phones the nav is only a toggle + Info in Quick Scan, so it sits there too.
+    if (nav && (mq.matches || mode === SCAN)) {
       var info = nav.querySelector('.sx-nav-info-btn');
       toggle.setAttribute('data-placement', 'nav');
       if (toggle.parentNode !== nav) nav.insertBefore(toggle, info || null);
@@ -347,6 +373,7 @@
     root.setAttribute('data-view-mode', mode);
     if (document.body) document.body.setAttribute('data-view-mode', mode);
     syncToggle();
+    place();
 
     // Keep the reader's place: re-anchor to the same heading after reflow.
     if (anchor && visible(anchor.node)) {
