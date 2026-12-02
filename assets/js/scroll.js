@@ -57,7 +57,7 @@
   miniEricChars.forEach(char => {
     char.addEventListener('click', () => {
       const banner = char.closest('.mini-eric-banner');
-      if (!banner) return;
+      if (!banner || banner.hasAttribute('data-static')) return;
       const textEl = banner.querySelector('.mini-eric-text');
       if (textEl) {
         const nextQuote = quotes[Math.floor(Math.random() * quotes.length)];
