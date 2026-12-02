@@ -35,7 +35,7 @@
       if (q === 'deep' || q === 'deep-dive') { store(false, DEEP); return DEEP; }
     }
     var s = store(true);
-    return s === SCAN ? SCAN : DEEP;
+    return s === DEEP ? DEEP : SCAN;     // Quick Scan is the default; a visitor's own choice sticks for the session
   }
 
   var mode = initialMode();
@@ -142,6 +142,53 @@
     return li;
   }
 
+
+  function firstSentence(t) {
+    t = (t || '').replace(/\s+/g, ' ').trim();
+    var m = t.match(/^.*?[.!?](?=\s|$)/);
+    return m ? m[0] : t;
+  }
+
+  function buildExperience() {
+    var cards = [].slice.call(document.querySelectorAll('#experience .exp-row-card'));
+    if (!cards.length) return null;
+    var block = section(txt('#experience-title') || 'Experience');
+    var ul = el('ul', 'scan-exp');
+    cards.forEach(function (c) {
+      var li = el('li');
+      var main = el('div', 'scan-exp-main');
+      main.appendChild(el('h3', null, txt('.exp-role', c)));
+      main.appendChild(el('p', 'scan-exp-meta', txt('.exp-company', c) + ' · ' + txt('.exp-meta-line', c)));
+      main.appendChild(el('p', 'scan-exp-note', firstSentence(txt('.exp-copy', c))));
+      li.appendChild(main);
+      var badge = el('span', 'scan-tag' + (/active/i.test(txt('.exp-badge', c)) ? ' is-active' : ''), txt('.exp-badge', c));
+      li.appendChild(badge);
+      ul.appendChild(li);
+    });
+    block.appendChild(ul);
+    return block;
+  }
+
+  /* About: Mini Eric introduces me, the same words as the About page. */
+  var ABOUT = 'I am a Product Designer with a background in tokenized design systems, clickable high-fidelity prototyping, and engineering handoffs. Born and raised in Texas of Mexican heritage, my foundation is built on discipline, craft, and an obsession with how complex software fits together.';
+
+  function buildAbout() {
+    var block = section('About me');
+    var aside = el('aside', 'mini-eric-banner is-footer no-rule');
+    aside.setAttribute('aria-label', 'Mini Eric introduction');
+    aside.setAttribute('data-static', '');
+    var ch = el('div', 'mini-eric-char');
+    var img = el('img', 'mini-eric-img');
+    img.src = 'assets/images/mini-eric-thumbsup.png'; img.alt = 'Mini Eric chibi avatar'; img.width = 80; img.height = 120;
+    ch.appendChild(img);
+    var bub = el('div', 'mini-eric-bubble');
+    bub.appendChild(el('div', 'mini-eric-name', 'Mini Eric'));
+    bub.appendChild(el('p', 'mini-eric-text', ABOUT));
+    aside.appendChild(ch); aside.appendChild(bub);
+    block.appendChild(aside);
+    return block;
+  }
+
   function buildBrief() {
     var brief = el('div', 'scan-brief');
     brief.setAttribute('data-scan-only', '');
@@ -164,16 +211,28 @@
     });
     work.appendChild(list);
     brief.appendChild(work);
+    var exp = buildExperience();
+    if (exp) brief.appendChild(exp);
+    brief.appendChild(buildAbout());
     return brief;
   }
 
-  /* One short page per case study: the problem, the outcome, one visual. */
+  function figure(data) {
+    var fig = el('figure', 'scan-figure');
+    var img = el('img');
+    img.src = '../assets/images/' + data.img; img.alt = data.alt; img.width = 1200; img.height = 675;
+    fig.appendChild(img);
+    return fig;
+  }
+
+  /* One short page per case study: the app, the problem, the outcome. */
   function buildCase(name, data) {
     var box = el('article', 'scan-case');
     box.setAttribute('data-scan-only', '');
     var back = el('a', 'scan-back', '← Home');
     back.href = '../index.html';
     box.appendChild(back);
+    box.appendChild(figure(data));
     box.appendChild(el('h1', 'scan-name', name));
     box.appendChild(el('p', 'scan-lede', data.line));
 
@@ -198,12 +257,6 @@
     o.appendChild(dd);
     card.appendChild(o);
     box.appendChild(card);
-
-    var fig = el('figure', 'scan-figure');
-    var img = el('img');
-    img.src = '../assets/images/' + data.img; img.alt = data.alt; img.width = 1200; img.height = 675;
-    fig.appendChild(img);
-    box.appendChild(fig);
 
     var link = document.querySelector('.cs-action-row a[href^="http"]');
     if (link) {
