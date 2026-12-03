@@ -166,17 +166,6 @@ html[data-view-mode="quick-scan"] :is(.scan-brief, .scan-case)[data-scan-only] {
 .is-light .scan-arrow { justify-self: end; font-size: 20px; line-height: 24px; color: var(--gold) !important; transition: transform 0.2s ease; }
 .scan-work-row:hover .scan-arrow { transform: translateX(4px); }
 
-/* Experience: one compact row per role */
-.scan-exp { margin: 0; padding: 0; list-style: none; }
-.scan-exp li { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 16px 0; }
-.scan-exp li + li { border-top: 1px solid var(--border-soft, #ede7dc); }
-.scan-exp-main { display: grid; gap: 4px; min-width: 0; }
-.scan-exp h3 { margin: 0; font: 600 17px/24px 'Plus Jakarta Sans', sans-serif; }
-.scan-exp p { margin: 0; font-size: 13px; line-height: 20px; color: var(--text-dim, #6b5e4f); }
-.scan-exp .scan-exp-note { font-size: 15px; line-height: 24px; color: var(--text, #2a241c); }
-.scan-tag { flex: none; padding: 4px 12px; border: 1px solid var(--border, #e2d8c7); border-radius: 999px; font: 600 12px/16px 'Inter', sans-serif; color: var(--text-dim, #6b5e4f); }
-.scan-tag.is-active { border-color: var(--gold-bright, #7c5a1a); color: var(--gold-bright, #7c5a1a); }
-
 /* About: Mini Eric introduces me (reuses the site's Mini Eric banner) */
 .scan-brief .mini-eric-banner.is-footer.no-rule { margin: 0 !important; padding: 0 !important; max-width: none !important; border-top: 0 !important; }
 
@@ -202,7 +191,6 @@ html[data-view-mode="quick-scan"] :is(.scan-brief, .scan-case)[data-scan-only] {
 @media (max-width: 720px) {
   .scan-brief { padding: 96px 16px 32px; gap: 24px; }
   .scan-work-row { grid-template-columns: 96px minmax(0, 1fr) 24px; gap: 12px; }
-  .scan-exp li { flex-direction: column; gap: 8px; }
   .scan-work-main h3 { font-size: 16px; line-height: 24px; }
   .scan-case { padding-top: 96px; }
   .scan-card-row { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px; }

@@ -143,29 +143,14 @@
   }
 
 
-  function firstSentence(t) {
-    t = (t || '').replace(/\s+/g, ' ').trim();
-    var m = t.match(/^.*?[.!?](?=\s|$)/);
-    return m ? m[0] : t;
-  }
-
+  /* Experience: the very same cards as Deep Dive (copied, so they can never drift). */
   function buildExperience() {
     var cards = [].slice.call(document.querySelectorAll('#experience .exp-row-card'));
     if (!cards.length) return null;
     var block = section(txt('#experience-title') || 'Experience');
-    var ul = el('ul', 'scan-exp');
-    cards.forEach(function (c) {
-      var li = el('li');
-      var main = el('div', 'scan-exp-main');
-      main.appendChild(el('h3', null, txt('.exp-role', c)));
-      main.appendChild(el('p', 'scan-exp-meta', txt('.exp-company', c) + ' · ' + txt('.exp-meta-line', c)));
-      main.appendChild(el('p', 'scan-exp-note', firstSentence(txt('.exp-copy', c))));
-      li.appendChild(main);
-      var badge = el('span', 'scan-tag' + (/active/i.test(txt('.exp-badge', c)) ? ' is-active' : ''), txt('.exp-badge', c));
-      li.appendChild(badge);
-      ul.appendChild(li);
-    });
-    block.appendChild(ul);
+    var list = el('div', 'experience-list');
+    cards.forEach(function (c) { list.appendChild(c.cloneNode(true)); });
+    block.appendChild(list);
     return block;
   }
 

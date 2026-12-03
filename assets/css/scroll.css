@@ -4156,10 +4156,12 @@ body[data-nav="playground"] .info-btn-primary:hover {
   font-weight: 700 !important;
 }
 .exp-badge.active {
-  background: rgba(21, 128, 61, 0.1) !important;
-  border: 1px solid rgba(21, 128, 61, 0.25) !important;
-  color: #146c34 !important;
+  background: rgba(217, 172, 84, 0.14) !important;
+  border: 1px solid var(--gold-bright) !important;
+  color: var(--gold-bright) !important;           /* the nav's selected gold, >= 5:1 on the tint */
 }
+.exp-badge.active .sx-dot { background: var(--gold-bright); }
+.exp-badge.active .sx-dot::after { border-color: var(--gold-bright); }
 .exp-badge.completed {
   background: var(--bg-subtle) !important;
   border: 1px solid var(--border) !important;
