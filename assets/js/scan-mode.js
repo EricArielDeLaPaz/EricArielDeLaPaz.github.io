@@ -190,12 +190,19 @@
     var list = el('ul', 'scan-work');
     list.appendChild(projectRow({ title: 'Mambo Database', line: '1,480+ tested token hierarchies, font pairings and prompts.',
       img: 'assets/images/mambo-database-cover.png', alt: 'Mambo Database preview', href: MAMBO_URL, external: true }));
-    [['Study Buddy', 'study-buddy'], ['SecureID', 'secureid']].forEach(function (p) {
+    [['Study Buddy', 'study-buddy'], ['SecureID', 'secureid'], ['Vextaro', 'vextaro']].forEach(function (p) {
       var c = CASES[p[0]];
       list.appendChild(projectRow({ title: p[0], line: c.line, img: 'assets/images/' + c.img, alt: c.alt, href: 'case-studies/' + p[1] + '.html' }));
     });
     work.appendChild(list);
     brief.appendChild(work);
+    return brief;
+  }
+
+  /* Second half of the brief. "How I Work" (a real, always-visible section) sits between the two halves. */
+  function buildBriefB() {
+    var brief = el('div', 'scan-brief scan-brief-b');
+    brief.setAttribute('data-scan-only', '');
     var exp = buildExperience();
     if (exp) brief.appendChild(exp);
     brief.appendChild(buildAbout());
@@ -277,8 +284,13 @@
       if (wrap && !document.querySelector('.scan-brief')) {
         var brief = buildBrief();
         wrap.insertBefore(brief, wrap.firstChild);
+        var how = document.getElementById('how-i-work');
+        var briefB = buildBriefB();
+        if (how && how.parentNode === wrap) wrap.insertBefore(briefB, how.nextSibling);
+        else wrap.appendChild(briefB);
       }
-      document.querySelectorAll('.sx-hero, #work, #experience, #contact, .sx-wrap > section').forEach(deepOnly);
+      // How I Work stays visible in both modes; everything else condenses into the brief.
+      document.querySelectorAll('.sx-hero, #work, #experience, #contact, .sx-wrap > section:not(#how-i-work)').forEach(deepOnly);
     } else if (page === 'about') {
       // About keeps its professional summary; the personal sections are deep-dive only.
       document.querySelectorAll('.about-section').forEach(deepOnly);

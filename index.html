@@ -10,7 +10,8 @@
   <link rel="stylesheet" href="assets/css/scroll.css?v=2.5">
   <link rel="stylesheet" href="assets/css/cursor.css?v=1.0">
   <link rel="stylesheet" href="assets/css/scan-mode.css?v=1.0">
-  <link rel="stylesheet" href="assets/css/xray.css?v=1.0">
+  <link rel="stylesheet" href="assets/css/xray.css?v=1.1">
+  <link rel="stylesheet" href="assets/css/process-stage.css?v=1.0">
   <script src="assets/js/scan-mode.js?v=1.0"></script>
   <link rel="stylesheet" href="assets/css/study-buddy-stageshow.css?v=12.3">
   <link rel="stylesheet" href="assets/css/secureid-stageshow.css?v=1.4">
@@ -133,8 +134,8 @@
             <span>Architecting zero-to-one token systems in Figma—from multi-mode semantic variables and variant sets to WCAG 2.2 contrast audits and developer handoff. To scale this specialization, I built <a href="https://ericarieldelapaz.tech/mambo-database/" target="_blank" rel="noopener" class="sx-spec-link">Mambo Database</a>, a 1,480+ entry repository curating tested token hierarchies, font pairings, and structured prompts for production UI.</span>
           </li>
           <li class="is-text">
-            <b>AI Native</b>
-            <span>Pioneering human-in-the-loop agentic workflows. I pair Claude as my strategic task delegator with Hermes as the execution worker—creating a free, resilient workaround for AI usage that accelerates research synthesis, UI prototyping, and full-stack coding without commercial API limits.</span>
+            <b>AI Native, Human Finished</b>
+            <span>AI handles scaffolding and rapid divergence. I direct Claude and Figma MCP with strict token rules, one stage at a time, then step in manually for hierarchy, edge cases, and final taste. Restraint is the skill: knowing which decisions to keep.</span>
           </li>
           <li class="is-text">
             <b>Workshop Facilitator</b>
@@ -149,7 +150,30 @@
         <h2 id="work-title">Case studies &amp; systems</h2>
 
         <div class="featured-grid">
-          <!-- 1. Study Buddy -->
+          <!-- 1. Mambo Database (flagship) -->
+          <article class="featured-card card-theme-mambo is-flagship">
+            <div class="featured-card-grid">
+              <a href="https://ericarieldelapaz.tech/mambo-database/" target="_blank" rel="noopener" class="featured-card-preview" data-cursor-label="Open Website" title="Open Mambo Database" aria-label="Open Mambo Database (live site)" style="display:block; cursor:pointer; text-decoration:none;">
+                <img loading="lazy" src="assets/images/mambo-database-cover.png" alt="Mambo Database: a searchable library of tested design tokens, font pairings and prompts" class="featured-card-img" width="1200" height="675">
+              </a>
+              <a href="https://ericarieldelapaz.tech/mambo-database/" target="_blank" rel="noopener" class="featured-card-content" data-cursor-label="Open Website" aria-label="Open Mambo Database (live site)">
+                <div class="featured-meta-row">
+                  <span class="featured-role">Eric in a Nutshell</span>
+                  <span class="featured-year">Live</span>
+                </div>
+                <h3 class="featured-title">Mambo Database: the design-system shortcut I wished existed</h3>
+                <p class="featured-desc">Designers re-solve the same token, type and contrast questions on every project. I built a 1,480+ entry library of tested token hierarchies, font pairings and structured prompts, then used it to drive AI workflows that stay on-system.</p>
+                <div class="featured-tags">
+                  <span>Design Systems</span><span>WCAG AA / AAA</span><span>AI Workflow Tooling</span>
+                </div>
+                <div class="featured-outcome-banner">
+                  <strong>Outcome:</strong> A live, searchable repository of 1,480+ production-tested entries.
+                </div>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. Study Buddy -->
           <article class="featured-card card-theme-studybuddy">
             <div class="featured-card-grid">
               <a href="case-studies/study-buddy.html" class="featured-card-preview" title="View Study Buddy case study" aria-label="View Study Buddy case study" style="display:block; cursor:pointer; text-decoration:none;">
@@ -162,7 +186,7 @@
                   <span class="featured-role">Solo Product Designer</span>
                   <span class="featured-year">2026</span>
                 </div>
-                <h3 class="featured-title">Study Buddy — Desktop Focus Companion</h3>
+                <h3 class="featured-title">Study Buddy: a focus companion that nudges, not nags</h3>
                 <p class="featured-desc">A lightweight desktop companion app designed to keep students in flow with gentle break nudges and study presets.</p>
                 <div class="featured-tags">
                   <span>Windows / Mac / Linux</span><span>Design Systems</span><span>AI-Assisted Build</span><span>WCAG AA</span>
@@ -174,7 +198,7 @@
             </div>
           </article>
 
-          <!-- 2. SecureID -->
+          <!-- 3. SecureID -->
           <article class="featured-card card-theme-secureid">
             <div class="featured-card-grid">
               <a href="case-studies/secureid.html" class="featured-card-preview" title="View SecureID case study" aria-label="View SecureID case study" style="display:block; cursor:pointer; text-decoration:none;">
@@ -187,7 +211,7 @@
                   <span class="featured-role">Solo Product Designer</span>
                   <span class="featured-year">2026</span>
                 </div>
-                <h3 class="featured-title">SecureID — Identity Verification &amp; Analyst Platform</h3>
+                <h3 class="featured-title">SecureID: one token system, two very different users</h3>
                 <p class="featured-desc">End-to-end identity onboarding flow paired with a high-density triage dashboard for compliance analysts.</p>
                 <div class="featured-tags">
                   <span>Design Tokens</span><span>Clickable Prototype</span><span>Case Triage UX</span><span>Progressive Disclosure</span>
@@ -199,7 +223,7 @@
             </div>
           </article>
 
-          <!-- 3. Vextaro -->
+          <!-- 4. Vextaro -->
           <article class="featured-card card-theme-vextaro">
             <div class="featured-card-grid">
               <a href="case-studies/vextaro.html" class="featured-card-preview" title="View Vextaro case study" aria-label="View Vextaro case study" style="display:block; cursor:pointer; text-decoration:none;">
@@ -212,7 +236,7 @@
                   <span class="featured-role">UX/UI Design Intern · Flyrank AI</span>
                   <span class="featured-year">2026</span>
                 </div>
-                <h3 class="featured-title">Vextaro — Luxury Formalwear Rental App &amp; System</h3>
+                <h3 class="featured-title">Vextaro: taking the fit guesswork out of formalwear rental</h3>
                 <p class="featured-desc">A token-based design system, research-backed IA, clickable high-fidelity prototype, and annotated developer hand-off for men's formalwear rental.</p>
                 <div class="featured-tags">
                   <span>Mobile App (iOS &amp; Android)</span><span>Tokens</span><span>UX Research &amp; IA</span><span>WCAG 2.2 AA</span>
@@ -224,31 +248,8 @@
             </div>
           </article>
 
-          <!-- 4. Honda of Clear Lake -->
-          <article class="featured-card card-theme-honda">
-            <a href="case-studies/honda.html" class="featured-card-link" aria-label="View Honda of Clear Lake case study">
-              <div class="featured-card-preview">
-                <img loading="lazy" src="assets/images/honda.png" alt="Honda of Clear Lake dealership heuristic evaluation" class="featured-card-img">
-                </div>
-              <div class="featured-card-content">
-                <div class="featured-meta-row">
-                  <span class="featured-role">Solo UX Auditor</span>
-                  <span class="featured-year">2026</span>
-                </div>
-                <h3 class="featured-title">Honda of Clear Lake — Website Usability Audit</h3>
-                <p class="featured-desc">Heuristic evaluation of an active dealership website using Nielsen's 10 principles with prioritized redesign solutions.</p>
-                <div class="featured-tags">
-                  <span>Responsive Web</span><span>Heuristic Evaluation</span><span>Severity Scale (0–4)</span><span>Conversion UX</span>
-                </div>
-                <div class="featured-outcome-banner">
-                  <strong>Outcome:</strong> Ranked findings on 0–4 scale with annotated redesign proposals and engineering punch lists.
-                </div>
-              </div>
-            </a>
-          </article>
-
-          <!-- 5. DevTective -->
-          <article class="featured-card card-theme-devtective">
+          <!-- STAGING SLOT #5: DevTective. Remove 'hidden' attribute/class once case study is finalized -->
+          <article class="featured-card card-theme-devtective is-staged" hidden>
             <a href="case-studies/devtective.html" class="featured-card-link" aria-label="View DevTective case study">
               <div class="featured-card-preview">
                 <img loading="lazy" src="assets/images/devtective.png" alt="DevTective developer habit tracker app" class="featured-card-img">
@@ -258,7 +259,7 @@
                   <span class="featured-role">Solo UX Designer</span>
                   <span class="featured-year">2026</span>
                 </div>
-                <h3 class="featured-title">DevTective — Gamified Coding Education App</h3>
+                <h3 class="featured-title">DevTective: gamified coding education app</h3>
                 <p class="featured-desc">A gamified coding education concept that treats every bug as a case to solve, built for beginners who stall in tutorials.</p>
                 <div class="featured-tags">
                   <span>Mobile App</span><span>User Research</span><span>Competitive Audit</span><span>Design System</span>
@@ -269,6 +270,33 @@
               </div>
             </a>
           </article>
+        </div>
+      </section>
+
+      <!-- How I Work -->
+      <section class="sx-section sx-reveal ps-section" id="how-i-work" aria-labelledby="how-title">
+        <p class="sx-kicker">How I Work</p>
+        <h2 id="how-title">Two processes. One standard of craft.</h2>
+        <p class="sx-sub ps-sub">AI accelerates scaffolding and exploration. Architecture, edge cases, and final taste stay human.</p>
+
+        <div class="ps-toggle" role="tablist" aria-label="Choose a process" data-xray-ignore>
+          <span class="ps-pill" aria-hidden="true"></span>
+          <button type="button" class="ps-tab" role="tab" id="ps-tab-0" aria-selected="true" aria-controls="ps-panel" tabindex="0" data-process="0">0-to-1 Products</button>
+          <button type="button" class="ps-tab" role="tab" id="ps-tab-1" aria-selected="false" aria-controls="ps-panel" tabindex="-1" data-process="1">Feature Integration</button>
+        </div>
+
+        <div class="ps-panel" id="ps-panel" role="tabpanel" aria-labelledby="ps-tab-0">
+          <div class="ps-viewport" aria-hidden="true">
+            <div class="ps-frame"><div class="ps-stage" id="psStage"></div></div>
+          </div>
+          <ol class="ps-rail" id="psRail" aria-hidden="true">
+            <li class="ps-rail-col" data-stage="1"><span class="ps-rail-n">01</span><span class="ps-rail-t"></span><i class="ps-rail-bar"><b></b></i></li>
+            <li class="ps-rail-col" data-stage="2"><span class="ps-rail-n">02</span><span class="ps-rail-t"></span><i class="ps-rail-bar"><b></b></i></li>
+            <li class="ps-rail-col is-wide" data-stage="3"><span class="ps-rail-n">03</span><span class="ps-rail-t"></span><i class="ps-rail-bar"><b></b></i></li>
+            <li class="ps-rail-col" data-stage="4"><span class="ps-rail-n">04</span><span class="ps-rail-t"></span><i class="ps-rail-bar"><b></b></i></li>
+          </ol>
+          <div class="ps-mobile-rail" aria-hidden="true"><span class="ps-cap" id="psCap"></span><i class="ps-rail-bar"><b id="psMBar"></b></i></div>
+          <p class="ps-sr" id="psSr" role="status" aria-live="polite"></p>
         </div>
       </section>
 
@@ -351,7 +379,8 @@
   </footer>
   <script src="assets/js/scroll.js"></script>
   <script src="assets/js/cursor.js?v=1.0" defer></script>
-  <script src="assets/js/xray.js?v=1.0" defer></script>
+  <script src="assets/js/xray.js?v=1.1" defer></script>
+  <script src="assets/js/process-stage.js?v=1.0" defer></script>
   <script src="assets/js/study-buddy-stageshow.js?v=12.3"></script>
   <script src="assets/js/secureid-stageshow.js?v=1.4"></script>
   <script src="assets/js/vextaro-stageshow.js?v=2.1"></script>

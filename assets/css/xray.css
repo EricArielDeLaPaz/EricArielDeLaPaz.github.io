@@ -107,13 +107,13 @@
   }
 
   /* ---------- Text ---------- */
-  html body.xray-mode.xray-mode.is-light :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, span, b, strong, small, em, label, figcaption, blockquote, td, th, div):not(.stageshow-mount, .stageshow-mount *, [class*="stageshow"], [class*="stageshow"] *, .pc *, .xr-ov *, .scan-toggle *, .xr-pill *) {
+  html body.xray-mode.xray-mode.is-light :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, span, b, strong, small, em, label, figcaption, blockquote, td, th, div):not(.stageshow-mount, .stageshow-mount *, [class*="stageshow"], [class*="stageshow"] *, .ps-stage, .ps-stage *, .pc *, .xr-ov *, .scan-toggle *, .xr-pill *) {
     color: #e8e3d6 !important;
   }
-  html body.xray-mode.xray-mode.is-light :is(p, li, dd, figcaption, .sx-lede, .sx-sub, .tagline, .featured-desc, .exp-copy, .exp-meta-line):not(.stageshow-mount, .stageshow-mount *, [class*="stageshow"], [class*="stageshow"] *) {
+  html body.xray-mode.xray-mode.is-light :is(p, li, dd, figcaption, .sx-lede, .sx-sub, .tagline, .featured-desc, .exp-copy, .exp-meta-line):not(.stageshow-mount, .stageshow-mount *, [class*="stageshow"], [class*="stageshow"] *, .ps-stage, .ps-stage *) {
     color: #b9b2a3 !important;
   }
-  html body.xray-mode.xray-mode.is-light :is(a):not(.stageshow-mount, .stageshow-mount *, [class*="stageshow"], [class*="stageshow"] *, .sx-btn-primary, .info-btn-primary) {
+  html body.xray-mode.xray-mode.is-light :is(a):not(.stageshow-mount, .stageshow-mount *, [class*="stageshow"], [class*="stageshow"] *, .ps-stage, .ps-stage *, .sx-btn-primary, .info-btn-primary) {
     color: #e6c25a !important;
   }
   html body.xray-mode.xray-mode.is-light :is(.sx-kicker, .featured-role, .exp-company, .sx-statbar b, .impact-stat .n, .scan-metrics b, .scan-label, .scan-role, .scan-arrow, .section-heading + *, .cs-section > h2::before) {
