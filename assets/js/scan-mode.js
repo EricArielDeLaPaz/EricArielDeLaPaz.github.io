@@ -270,9 +270,8 @@
       // About keeps its professional summary; the personal sections are deep-dive only.
       document.querySelectorAll('.about-section').forEach(deepOnly);
     } else if (page === 'playground') {
-      // Playground keeps Mambo Database only.
-      document.querySelectorAll('.about-section').forEach(function (s) { if (s.id !== 'lab-ai-teaser') deepOnly(s); });
-      document.querySelectorAll('#lab-ai-teaser .sb-showcase-frame').forEach(deepOnly);
+      // Playground keeps the Mythic Dungeon project (cover included) only.
+      document.querySelectorAll('.about-section').forEach(function (s) { if (s.id !== 'lab-birthday-dungeon') deepOnly(s); });
     }
   }
 
