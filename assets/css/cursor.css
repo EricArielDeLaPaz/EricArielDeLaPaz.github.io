@@ -226,7 +226,6 @@ body[data-accent="studybuddy"] { --pc-text: #6b46b8; --pc-ui: #6b46b8; --pc-ui-d
     border-color: var(--pc-ui);
     background: rgba(250, 249, 246, 0.94);     /* light paper, so the gold text stays readable over the row */
   }
-  .pc[data-snap="label"][data-ground="dark"] .pc-ring-shape { background: rgba(13, 17, 23, 0.92); }
   .pc[data-snap="label"] .pc-label { opacity: 1; transition-delay: 0.12s; }
   .pc[data-snap="label"] .pc-ticks { opacity: 0; }
   .pc[data-snap="label"] .pc-dot { opacity: 0; }

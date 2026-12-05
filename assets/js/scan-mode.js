@@ -35,7 +35,11 @@
       if (q === 'deep' || q === 'deep-dive') { store(false, DEEP); return DEEP; }
     }
     var s = store(true);
-    return s === DEEP ? DEEP : SCAN;     // Quick Scan is the default; a visitor's own choice sticks for the session
+    if (s === DEEP || s === SCAN) return s;   // whatever they were last in sticks while they move between pages
+    // First arrival (e.g. from a shared link): Home opens in Quick Scan, About and Playground in Deep Dive.
+    var first = /\/(about|playground)(\.html)?\/?$/i.test(window.location.pathname) ? DEEP : SCAN;
+    store(false, first);                       // remember it so the next page matches instead of resetting
+    return first;
   }
 
   var mode = initialMode();
@@ -128,9 +132,21 @@
     var a = el('a', 'scan-work-row');
     a.href = o.href;
     if (o.external) { a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-cursor-label', 'Open Website'); }
-    var img = el('img', 'scan-thumb-img');
-    img.src = o.img; img.alt = o.alt; img.width = 160; img.height = 100; img.loading = 'lazy';
-    a.appendChild(img);
+    var thumb;
+    if (o.video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // Live screen recording of the site; the poster shows until it loads.
+      thumb = el('video', 'scan-thumb-img');
+      thumb.poster = o.img; thumb.muted = true; thumb.loop = true; thumb.autoplay = true;
+      thumb.setAttribute('muted', ''); thumb.setAttribute('playsinline', ''); thumb.setAttribute('aria-label', o.alt);
+      thumb.preload = 'metadata';
+      o.video.forEach(function (v) { var src = el('source'); src.src = v[0]; src.type = v[1]; thumb.appendChild(src); });
+    } else {
+      thumb = el('img', 'scan-thumb-img');
+      thumb.src = o.img; thumb.alt = o.alt; thumb.loading = 'lazy';
+    }
+    thumb.width = 160; thumb.height = 90;
+    if (o.slug) thumb.classList.add('is-' + o.slug);
+    a.appendChild(thumb);
     var main = el('div', 'scan-work-main');
     main.appendChild(el('h3', null, o.title));
     main.appendChild(el('p', null, o.line));
@@ -188,11 +204,11 @@
 
     var work = section('Selected work');
     var list = el('ul', 'scan-work');
-    list.appendChild(projectRow({ title: 'Mambo Database', line: '1,480+ tested token hierarchies, font pairings and prompts.',
-      img: 'assets/images/mambo-database-cover.png', alt: 'Mambo Database preview', href: MAMBO_URL, external: true }));
+    list.appendChild(projectRow({ title: 'Mambo Database', line: '4,000+ tested token hierarchies, font pairings and prompts.',
+      img: 'assets/images/mambo-tour-poster.jpg', alt: 'Mambo Database site tour', slug: 'mambo', video: [['assets/video/mambo-tour.webm', 'video/webm'], ['assets/video/mambo-tour.mp4', 'video/mp4']], href: MAMBO_URL, external: true }));
     [['Study Buddy', 'study-buddy'], ['SecureID', 'secureid'], ['Vextaro', 'vextaro']].forEach(function (p) {
       var c = CASES[p[0]];
-      list.appendChild(projectRow({ title: p[0], line: c.line, img: 'assets/images/' + c.img, alt: c.alt, href: 'case-studies/' + p[1] + '.html' }));
+      list.appendChild(projectRow({ title: p[0], line: c.line, img: 'assets/images/' + (p[1] === 'study-buddy' ? 'study-buddy-scan.jpg' : c.img), alt: c.alt, slug: p[1], href: 'case-studies/' + p[1] + '.html' }));
     });
     work.appendChild(list);
     brief.appendChild(work);
@@ -467,6 +483,22 @@
     getMode: function () { return mode; },
     toggle: function () { setMode(mode === SCAN ? DEEP : SCAN); }
   };
+
+  /* Cover videos: play only while visible; reduced motion keeps the still poster. */
+  function coverVideos() {
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var vids = [].slice.call(document.querySelectorAll('video.featured-card-img, video.scan-thumb-img'));
+    if (!vids.length) return;
+    if (rm) { vids.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); }); return; }
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var p = e.target.play && (e.isIntersecting ? e.target.play() : e.target.pause()); if (p && p.catch) p.catch(function () {}); });
+    }, { threshold: 0.25 });
+    vids.forEach(function (v) { io.observe(v); });
+  }
+  window.addEventListener('viewmodechange', function () { window.setTimeout(coverVideos, 60); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { window.setTimeout(coverVideos, 200); });
+  else window.setTimeout(coverVideos, 200);
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
