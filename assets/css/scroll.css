@@ -4520,3 +4520,10 @@ button,input,select,textarea{ font-family:inherit; }
   .exp-header > div { min-width: 0; }
   .exp-badge { padding: 4px 12px 4px 10px !important; }
 }
+
+/* ---- Videos always show their whole frame, never cropped ---- */
+video { max-width: 100%; }
+.featured-card-preview > video,
+.scan-thumb-img:is(video) { object-fit: contain !important; background: #ffffff; }
+.card-theme-mambo .featured-card-preview { background: #ffffff !important; }
+.card-theme-mambo .featured-card:hover .featured-card-img { transform: none !important; }

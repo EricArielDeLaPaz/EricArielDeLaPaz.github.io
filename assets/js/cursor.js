@@ -17,7 +17,7 @@
   var LEAF_RADIUS = 260;
 
   var SEL = {
-    interactive: 'a, button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary, .interactive-target, [data-zoomable]',
+    interactive: 'a, button:not(:disabled), [role="button"]:not([aria-disabled="true"]), [role="tab"], [role="switch"], [role="menuitem"], [role="option"], summary, label[for], input[type="checkbox"], input[type="radio"], input[type="range"], .interactive-target, [data-zoomable], .scan-toggle, .ps-toggle',
     metric: '[data-metric], [data-cursor-metric], .impact-card, .before-after-card',
     ignore: '[data-xray-ignore]',
     native: 'input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="file"]):not([type="color"]):not([type="image"]), textarea, select, [contenteditable=""], [contenteditable="true"], iframe, embed, object, video[controls], audio[controls]',
@@ -209,7 +209,7 @@
     if (!root || !t || !t.closest) return;
     var kind = 'none';
     if (t.closest(SEL.native)) kind = 'native';
-    else if (t.closest(SEL.ignore)) kind = 'none';
+    else if (mode === 'xray' && t.closest(SEL.ignore)) kind = 'none';   // X-ray's own chrome is not inspected; everywhere else it snaps like any control
     else if (mode === 'xray') {
       var X = window.PortfolioXray;
       kind = (X && X.isCanvas ? X.isCanvas(t) : (t === document.body || t === document.documentElement)) ? 'none' : 'inspect';
