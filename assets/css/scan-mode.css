@@ -153,26 +153,15 @@ html[data-view-mode="quick-scan"] .scan-brief.scan-brief-b { padding-top: 32px; 
 :root { --col-w: 1116px; --col-gutter: 32px; }
 @media (max-width: 720px) { :root { --col-gutter: 18px; } }
 
-/* Selected Works in Quick Scan: the same cards as Deep Dive (live covers and recordings), condensed to
-   cover, role / year, title and the outcome. Long description and tags are Deep Dive only. */
+/* Selected Works in Quick Scan: the same cards, covers and proportions as Deep Dive, with less to read:
+   role / year, title and the outcome. Long description and tags are Deep Dive only. */
 html[data-view-mode="quick-scan"] #work .featured-desc,
 html[data-view-mode="quick-scan"] #work .featured-tags { display: none !important; }
-html[data-view-mode="quick-scan"] #work .featured-title { font-size: clamp(20px, 2vw, 24px); line-height: 1.25; margin-bottom: 16px; }
+html[data-view-mode="quick-scan"] #work .featured-title { margin-bottom: 16px; }
 html[data-view-mode="quick-scan"] #work .featured-outcome-banner { margin: 0 !important; }
-html[data-view-mode="quick-scan"] #work .featured-meta-row { margin-bottom: 12px !important; }
-/* A clear next step for a 30 second skim */
-html[data-view-mode="quick-scan"] #work .featured-card-content::after {
-  content: "View case study  \2192"; margin-top: 16px; font: 600 14px/20px 'Inter', sans-serif; color: var(--gold-bright, #7c5a1a);
-}
-html[data-view-mode="quick-scan"] #work .card-theme-mambo .featured-card-content::after { content: "Open live site  \2192"; }
-html[data-view-mode="quick-scan"] #work .featured-grid { gap: 24px; }
-@media (min-width: 861px) {
-  /* Bigger covers: roughly two thirds of the card, text block centred beside it */
-  html[data-view-mode="quick-scan"] #work .featured-card-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important; }
-  html[data-view-mode="quick-scan"] #work .featured-card-content { justify-content: center !important; gap: 4px; }
-  /* Every cover gets the same 3:2 frame so the four cards read as one even set */
-  html[data-view-mode="quick-scan"] #work .featured-card-preview { aspect-ratio: 3 / 2 !important; height: auto !important; min-height: 0 !important; }
-}
+html[data-view-mode="quick-scan"] #work .featured-card-content { justify-content: center !important; }
+/* With less text the covers would shrink; keep them as large as in Deep Dive. */
+@media (min-width: 861px) { html[data-view-mode="quick-scan"] #work .featured-card-preview { min-height: 352px !important; } }
 
 /* About: Mini Eric introduces me (reuses the site's Mini Eric banner) */
 .scan-brief .mini-eric-banner.is-footer.no-rule { margin: 0 !important; padding: 0 !important; max-width: none !important; border-top: 0 !important; }
