@@ -153,35 +153,26 @@ html[data-view-mode="quick-scan"] .scan-brief.scan-brief-b { padding-top: 32px; 
 :root { --col-w: 1116px; --col-gutter: 32px; }
 @media (max-width: 720px) { :root { --col-gutter: 18px; } }
 
-/* Selected work: one scannable row per case study */
-.scan-work { margin: 0; padding: 0; list-style: none; }
-.scan-work li + li { border-top: 1px solid var(--border-soft, #ede7dc); }
-.scan-work-row {
-  display: grid;
-  grid-template-columns: 160px minmax(0, 1fr) 24px;
-  gap: 20px;
-  align-items: center;
-  margin: 0 -12px;
-  padding: 16px 12px;
-  border-radius: 12px;
-  color: inherit;
-  text-decoration: none;
-  transition: background-color 0.2s ease;
+/* Selected Works in Quick Scan: the same cards as Deep Dive (live covers and recordings), condensed to
+   cover, role / year, title and the outcome. Long description and tags are Deep Dive only. */
+html[data-view-mode="quick-scan"] #work .featured-desc,
+html[data-view-mode="quick-scan"] #work .featured-tags { display: none !important; }
+html[data-view-mode="quick-scan"] #work .featured-title { font-size: clamp(20px, 2vw, 24px); line-height: 1.25; margin-bottom: 16px; }
+html[data-view-mode="quick-scan"] #work .featured-outcome-banner { margin: 0 !important; }
+html[data-view-mode="quick-scan"] #work .featured-meta-row { margin-bottom: 12px !important; }
+/* A clear next step for a 30 second skim */
+html[data-view-mode="quick-scan"] #work .featured-card-content::after {
+  content: "View case study  \2192"; margin-top: 16px; font: 600 14px/20px 'Inter', sans-serif; color: var(--gold-bright, #7c5a1a);
 }
-.scan-work-row:hover, .scan-work-row:focus-visible { background: rgba(154, 116, 40, 0.07); }
-.scan-work-main { display: grid; gap: 4px; }
-.scan-work-main h3 { margin: 0; font: 600 18px/24px 'Plus Jakarta Sans', sans-serif; }
-.scan-work-main p { margin: 0; font-size: 13px; line-height: 20px; }
-.scan-work-main p { font-size: 15px; line-height: 24px; }
-.scan-thumb-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #14110c; border: 1px solid var(--border, #e2d8c7); border-radius: 12px; }
-.is-light .scan-arrow { justify-self: end; font-size: 20px; line-height: 24px; color: var(--gold) !important; transition: transform 0.2s ease; }
-.scan-work-row:hover .scan-arrow { transform: translateX(4px); }
-
-/* Covers keep their whole picture: 16:9 sources fill the frame, the 2:1 ones sit centred on their own dark ground. */
-.scan-thumb-img.is-study-buddy { background: #141020; }
-.scan-thumb-img.is-mambo { object-fit: contain; background: #ffffff; }
-.scan-thumb-img.is-secureid { object-fit: contain; background: #0c0b0a; }
-.scan-thumb-img.is-vextaro { object-fit: contain; background: #0d131a; }
+html[data-view-mode="quick-scan"] #work .card-theme-mambo .featured-card-content::after { content: "Open live site  \2192"; }
+html[data-view-mode="quick-scan"] #work .featured-grid { gap: 24px; }
+@media (min-width: 861px) {
+  /* Bigger covers: roughly two thirds of the card, text block centred beside it */
+  html[data-view-mode="quick-scan"] #work .featured-card-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important; }
+  html[data-view-mode="quick-scan"] #work .featured-card-content { justify-content: center !important; gap: 4px; }
+  /* Every cover gets the same 3:2 frame so the four cards read as one even set */
+  html[data-view-mode="quick-scan"] #work .featured-card-preview { aspect-ratio: 3 / 2 !important; height: auto !important; min-height: 0 !important; }
+}
 
 /* About: Mini Eric introduces me (reuses the site's Mini Eric banner) */
 .scan-brief .mini-eric-banner.is-footer.no-rule { margin: 0 !important; padding: 0 !important; max-width: none !important; border-top: 0 !important; }
@@ -207,14 +198,6 @@ html[data-view-mode="quick-scan"] .scan-brief.scan-brief-b { padding-top: 32px; 
 
 @media (max-width: 720px) {
   .scan-brief { padding: 96px 0 32px; gap: 24px; }
-  /* Cover on top, title row with the arrow at the far right, description below. */
-  .scan-work-row { grid-template-columns: minmax(0, 1fr) 24px; grid-template-areas: "cover cover" "title arrow" "desc desc"; gap: 12px 12px; align-items: start; }
-  .scan-work-row .scan-thumb-img { grid-area: cover; }
-  .scan-work-main { display: contents; }
-  .scan-work-main h3 { grid-area: title; align-self: center; }
-  .scan-work-main p { grid-area: desc; }
-  .scan-work-row .scan-arrow { grid-area: arrow; align-self: center; justify-self: end; }
-  .scan-work-main h3 { font-size: 16px; line-height: 24px; }
   .scan-case { padding-top: 96px; }
   .scan-card-row { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px; }
   .scan-case .scan-metrics { gap: 8px; }

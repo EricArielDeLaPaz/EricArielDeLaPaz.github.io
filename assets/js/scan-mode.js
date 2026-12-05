@@ -127,38 +127,6 @@
     if (first) first.classList.add('sx-btn-primary');
   }
 
-  function projectRow(o) {
-    var li = el('li');
-    var a = el('a', 'scan-work-row');
-    a.href = o.href;
-    if (o.external) { a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-cursor-label', 'Open Website'); }
-    var thumb;
-    if (o.video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      // Live screen recording of the site; the poster shows until it loads.
-      thumb = el('video', 'scan-thumb-img');
-      thumb.poster = o.img; thumb.muted = true; thumb.loop = true; thumb.autoplay = true;
-      thumb.setAttribute('muted', ''); thumb.setAttribute('playsinline', ''); thumb.setAttribute('aria-label', o.alt);
-      thumb.preload = 'metadata';
-      o.video.forEach(function (v) { var src = el('source'); src.src = v[0]; src.type = v[1]; thumb.appendChild(src); });
-    } else {
-      thumb = el('img', 'scan-thumb-img');
-      thumb.src = o.img; thumb.alt = o.alt; thumb.loading = 'lazy';
-    }
-    thumb.width = 160; thumb.height = 90;
-    if (o.slug) thumb.classList.add('is-' + o.slug);
-    a.appendChild(thumb);
-    var main = el('div', 'scan-work-main');
-    main.appendChild(el('h3', null, o.title));
-    main.appendChild(el('p', null, o.line));
-    a.appendChild(main);
-    var arrow = el('span', 'scan-arrow', o.external ? '↗' : '→');
-    arrow.setAttribute('aria-hidden', 'true');
-    a.appendChild(arrow);
-    li.appendChild(a);
-    return li;
-  }
-
-
   /* Experience: the very same cards as Deep Dive (copied, so they can never drift). */
   function buildExperience() {
     var cards = [].slice.call(document.querySelectorAll('#experience .exp-row-card'));
@@ -202,16 +170,7 @@
     head.appendChild(cta);
     brief.appendChild(head);
 
-    var work = section('Selected work');
-    var list = el('ul', 'scan-work');
-    list.appendChild(projectRow({ title: 'Mambo Database', line: '4,000+ tested token hierarchies, font pairings and prompts.',
-      img: 'assets/images/mambo-tour-poster.jpg', alt: 'Mambo Database site tour', slug: 'mambo', video: [['assets/video/mambo-tour.webm', 'video/webm'], ['assets/video/mambo-tour.mp4', 'video/mp4']], href: MAMBO_URL, external: true }));
-    [['Study Buddy', 'study-buddy'], ['SecureID', 'secureid'], ['Vextaro', 'vextaro']].forEach(function (p) {
-      var c = CASES[p[0]];
-      list.appendChild(projectRow({ title: p[0], line: c.line, img: 'assets/images/' + (p[1] === 'study-buddy' ? 'study-buddy-scan.jpg' : c.img), alt: c.alt, slug: p[1], href: 'case-studies/' + p[1] + '.html' }));
-    });
-    work.appendChild(list);
-    brief.appendChild(work);
+    // Selected work is the real #work section, shown condensed in Quick Scan (see scan-mode.css).
     return brief;
   }
 
@@ -305,8 +264,8 @@
         if (how && how.parentNode === wrap) wrap.insertBefore(briefB, how.nextSibling);
         else wrap.appendChild(briefB);
       }
-      // How I Work stays visible in both modes; everything else condenses into the brief.
-      document.querySelectorAll('.sx-hero, #work, #experience, #contact, .sx-wrap > section:not(#how-i-work)').forEach(deepOnly);
+      // How I Work and Selected Works stay visible in both modes (Selected Works is condensed in Quick Scan); everything else condenses into the brief.
+      document.querySelectorAll('.sx-hero, #experience, #contact, .sx-wrap > section:not(#how-i-work):not(#work)').forEach(deepOnly);
     } else if (page === 'about') {
       // About keeps its professional summary; the personal sections are deep-dive only.
       document.querySelectorAll('.about-section').forEach(deepOnly);
