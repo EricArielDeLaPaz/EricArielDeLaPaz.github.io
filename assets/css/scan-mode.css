@@ -123,7 +123,9 @@ html[data-view-mode="quick-scan"] #how-i-work { max-width: 880px; margin: 0 auto
 html[data-view-mode="quick-scan"] .scan-brief.scan-brief-b { padding-top: 32px; }
 
 .scan-brief {
-  max-width: 880px;
+  /* Same column as Deep Dive (--col-w) on every page and device; the .sx-wrap parent supplies the gutters */
+  width: 100%;
+  max-width: var(--col-w, 1116px);
   margin: 0 auto;
   padding: 112px 0 32px;
   gap: 32px;
@@ -146,6 +148,10 @@ html[data-view-mode="quick-scan"] .scan-brief.scan-brief-b { padding-top: 32px; 
   text-transform: uppercase;
   color: var(--gold) !important;
 }
+
+/* One shared content column for Quick Scan and Deep Dive: 1180px wrap minus 2 x 32px gutters; 18px gutters on phones, as in Deep Dive. */
+:root { --col-w: 1116px; --col-gutter: 32px; }
+@media (max-width: 720px) { :root { --col-gutter: 18px; } }
 
 /* Selected work: one scannable row per case study */
 .scan-work { margin: 0; padding: 0; list-style: none; }
@@ -181,7 +187,7 @@ html[data-view-mode="quick-scan"] .scan-brief.scan-brief-b { padding-top: 32px; 
 .scan-brief .mini-eric-banner.is-footer.no-rule { margin: 0 !important; padding: 0 !important; max-width: none !important; border-top: 0 !important; }
 
 /* ---------- One short case-study page: the problem, the outcome, one visual ---------- */
-.scan-case { max-width: 880px; margin: 0 auto; padding: 112px 16px 32px; gap: 24px; }
+.scan-case { width: calc(100% - 2 * var(--col-gutter, 32px)); max-width: var(--col-w, 1116px); margin: 0 auto; padding: 112px 0 32px; gap: 24px; }
 .scan-back { justify-self: start; font: 600 14px/20px 'Inter', sans-serif; color: var(--gold-bright, #7c5a1a); text-decoration: none; }
 .scan-back:hover { text-decoration: underline; text-underline-offset: 4px; }
 .scan-figure { margin: 0; }
@@ -200,7 +206,7 @@ html[data-view-mode="quick-scan"] .scan-brief.scan-brief-b { padding-top: 32px; 
 .scan-case .scan-metrics li { padding: 12px 16px; border: 1px solid var(--border-soft, #ede7dc); border-radius: 12px; background: var(--bg, #faf9f6); }
 
 @media (max-width: 720px) {
-  .scan-brief { padding: 96px 16px 32px; gap: 24px; }
+  .scan-brief { padding: 96px 0 32px; gap: 24px; }
   /* Cover on top, title row with the arrow at the far right, description below. */
   .scan-work-row { grid-template-columns: minmax(0, 1fr) 24px; grid-template-areas: "cover cover" "title arrow" "desc desc"; gap: 12px 12px; align-items: start; }
   .scan-work-row .scan-thumb-img { grid-area: cover; }
