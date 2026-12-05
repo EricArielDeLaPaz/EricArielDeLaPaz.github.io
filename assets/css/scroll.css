@@ -4527,3 +4527,7 @@ video { max-width: 100%; }
 .scan-thumb-img:is(video) { object-fit: contain !important; background: #ffffff; }
 .card-theme-mambo .featured-card-preview { background: #ffffff !important; }
 .card-theme-mambo .featured-card:hover .featured-card-img { transform: none !important; }
+
+/* Playground game card: the recording always shows its whole frame */
+.bd-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #12151c; }
+#lab-birthday-dungeon .sb-showcase-frame { background: #12151c !important; }
