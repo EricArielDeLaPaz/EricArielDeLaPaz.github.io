@@ -487,7 +487,7 @@
   /* Cover videos: play only while visible; reduced motion keeps the still poster. */
   function coverVideos() {
     var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var vids = [].slice.call(document.querySelectorAll('video.featured-card-img, video.scan-thumb-img'));
+    var vids = [].slice.call(document.querySelectorAll('video.featured-card-img, video.scan-thumb-img, video[data-play-in-view]'));
     if (!vids.length) return;
     if (rm) { vids.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); }); return; }
     if (!('IntersectionObserver' in window)) return;
