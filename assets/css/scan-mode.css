@@ -173,6 +173,7 @@ html[data-view-mode="quick-scan"] .scan-brief.scan-brief-b { padding-top: 32px; 
 
 /* Covers keep their whole picture: 16:9 sources fill the frame, the 2:1 ones sit centred on their own dark ground. */
 .scan-thumb-img.is-study-buddy { background: #141020; }
+.scan-thumb-img.is-mambo { object-fit: contain; background: #ffffff; }
 .scan-thumb-img.is-secureid { object-fit: contain; background: #0c0b0a; }
 .scan-thumb-img.is-vextaro { object-fit: contain; background: #0d131a; }
 

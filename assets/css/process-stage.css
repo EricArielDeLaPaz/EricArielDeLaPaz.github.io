@@ -10,7 +10,7 @@
 .featured-card[hidden],
 .featured-card.is-staged { display: none !important; }
 .card-theme-mambo .featured-card-preview { background: #14110c !important; }
-.card-theme-mambo .featured-card-img { object-fit: cover !important; }
+.card-theme-mambo .featured-card-img { object-fit: contain !important; }
 .featured-card.is-flagship { border-color: var(--gold, #7a5a14) !important; }
 
 /* ---------- Section shell ---------- */
