@@ -15,6 +15,7 @@
   var CAM = { x: 480, y: 326 };           // visible centre of the canvas (above the bottom dock)
   var FOCUS = '1280px 720px';             // focus-zoom anchor: the Claude composer
   var PER_CHAR = 10;                      // ms per typed character
+  var SLOW = 1.12;                        // global pacing: a touch slower so each beat is easier to follow
 
   var LABELS = [
     ['Tokens & Scope Audit', 'IA to Rapid Screens', 'The Human Override', 'Prototype Handoff'],
@@ -94,6 +95,46 @@
     }
   };
 
+  /* Aileron v1.0 design system board: foundations, components with variants and states, usage rules. */
+  function sw(name, hex, ratio, bg) {
+    return '<div class="dsx-sw"><b style="background:' + bg + '">Aa</b><span>' + name + '</span><small>' + hex + ' | ' + ratio + '</small></div>';
+  }
+  function nsw(name, hex, bg) {
+    return '<div class="dsx-n"><i style="background:' + bg + '"></i><span>' + name + '</span><small>' + hex + '</small></div>';
+  }
+  function btn(cls, label) { return '<span class="dsx-btn ' + cls + '">' + label + '</span>'; }
+  function dsBoard() {
+    var X0 = -150, W = 440, G = 16;
+    var head = item('hid', X0, -410, 896, 40, '', '<div class="dsx-head"><span class="dsx-logo"></span><b>Aileron Design System</b><em>v1.0</em><span class="dsx-tags"><i>Foundations</i><i>Components</i><i>Usage</i></span></div>', 'data-k="dsh"');
+    var color = '<div class="dsx-p"><div class="dsx-t"><b>Color</b><small>Semantic status tokens. Every text pair passes WCAG AA (4.5:1).</small></div>' +
+      '<div class="dsx-row">' + sw('status/on-time', '#1F6E46', '6.2:1', '#1f6e46') + sw('status/tight', '#8A4B00', '6.8:1', '#8a4b00') + sw('status/delayed', '#B3261E', '6.5:1', '#b3261e') + '</div>' +
+      '<div class="dsx-row dsx-neutrals">' + nsw('ink', '#14181F', '#14181f') + nsw('surface', '#FFFFFF', '#ffffff') + nsw('canvas', '#EFEDE8', '#efede8') + nsw('line', '#E6E2D8', '#e6e2d8') + '</div></div>';
+    var type = '<div class="dsx-p"><div class="dsx-t"><b>Typography</b><small>Inter, two weights. Body never drops below 12.</small></div>' +
+      '<div class="dsx-ty"><div class="dsx-aa">Aa</div><div class="dsx-scale">' +
+      '<div><span style="font:700 20px/24px Inter,sans-serif">Title</span><small>20 / 24 | Bold</small></div>' +
+      '<div><span style="font:400 12px/16px Inter,sans-serif">Body copy for flight details</span><small>12 / 16 | Regular</small></div>' +
+      '<div><span style="font:600 8px/12px Inter,sans-serif;letter-spacing:.04em">LABEL</span><small>8 / 12 | Semibold</small></div></div></div></div>';
+    var found = '<div class="dsx-p"><div class="dsx-t"><b>Spacing, radius, elevation</b><small>Every gap and corner comes from one scale.</small></div>' +
+      '<div class="dsx-sub">Spacing (4 / 8px grid)</div><div class="dsx-spc">' + [4, 8, 12, 16, 24, 32].map(function (n) { return '<div><i style="width:' + n + 'px"></i><span>' + n + '</span></div>'; }).join('') + '</div>' +
+      '<div class="dsx-pair"><div><div class="dsx-sub">Radius</div><div class="dsx-rad">' + [['4', 4], ['8', 8], ['12', 12], ['Pill', 16]].map(function (r) { return '<div><i style="border-radius:' + r[1] + 'px"></i><span>' + r[0] + '</span></div>'; }).join('') + '</div></div>' +
+      '<div><div class="dsx-sub">Elevation</div><div class="dsx-elv"><div><i style="box-shadow:none;border:1px solid #e6e2d8"></i><span>E0 Flat</span></div><div><i style="box-shadow:0 1px 2px rgba(20,24,31,.12)"></i><span>E1 Card</span></div><div><i style="box-shadow:0 8px 16px rgba(20,24,31,.16)"></i><span>E2 Sheet</span></div></div></div></div></div>';
+    var comps = '<div class="dsx-p"><div class="dsx-t"><b>Components</b><small>Variants across the top, states down the side.</small></div>' +
+      '<div class="dsx-grid"><span></span><small>Default</small><small>Pressed</small><small>Disabled</small>' +
+      '<small>Primary</small>' + btn('is-p', 'Book') + btn('is-p is-pr', 'Book') + btn('is-p is-dis', 'Book') +
+      '<small>Secondary</small>' + btn('is-s', 'Details') + btn('is-s is-pr', 'Details') + btn('is-s is-dis', 'Details') +
+      '<small>Ghost</small>' + btn('is-g', 'Skip') + btn('is-g is-pr', 'Skip') + btn('is-g is-dis', 'Skip') + '</div>' +
+      '<div class="dsx-badges"><small>Status badge</small><span class="dsx-b" style="background:#1f6e46">On Time</span><span class="dsx-b" style="background:#8a4b00">Tight</span><span class="dsx-b" style="background:#b3261e">Delayed</span></div></div>';
+    var usage = '<div class="dsx-use"><div><b class="ok">Do</b><span>Use status color only for flight state, always with a text label.</span></div>' +
+      '<div><b class="ok">Do</b><span>Build every gap from the 4 / 8px scale. Touch targets stay 44px.</span></div>' +
+      '<div><b class="no">Don\'t</b><span>Rely on color alone, or set text below 4.5:1 contrast.</span></div></div>';
+    return head +
+      item('hid', X0, -362, W, 190, '01 / Color', '<div class="fg-frame dsx-f" style="height:190px">' + color + '</div>', 'data-k="ds0"') +
+      item('hid', X0 + W + G, -362, W, 190, '02 / Typography', '<div class="fg-frame dsx-f" style="height:190px">' + type + '</div>', 'data-k="ds1"') +
+      item('hid', X0, -148, W, 228, '03 / Foundations', '<div class="fg-frame dsx-f" style="height:228px">' + found + '</div>', 'data-k="ds2"') +
+      item('hid', X0 + W + G, -148, W, 228, '04 / Components', '<div class="fg-frame dsx-f is-comp" style="height:228px">' + comps + '</div>', 'data-k="ds3"') +
+      item('hid', X0, 96, 896, 64, '05 / Usage', '<div class="fg-frame dsx-f" style="height:64px">' + usage + '</div>', 'data-k="dsu"');
+  }
+
   function item(cls, x, y, w, h, label, inner, extra) {
     return '<div class="fg-it ' + (cls || '') + '" ' + (extra || '') + ' style="left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;' + (h ? 'height:' + h + 'px;' : '') + '">' +
       (label ? '<span class="fg-lbl">' + label + '</span>' : '') + inner + '</div>';
@@ -107,15 +148,7 @@
     }).join('');
     var world = '';
     if (p === 0) {
-      var ds = [
-        ['01 / Status Tokens', '<div class="ds-h">Status</div><span class="ds-chip" style="background:#1f6e46">On Time <em>AA</em></span><span class="ds-chip" style="background:#8a4b00">Tight <em>AA</em></span><span class="ds-chip" style="background:#b3261e">Delayed <em>AA</em></span>', ''],
-        ['02 / Type Scale', '<div class="ds-h">Type</div><div class="ds-ty"><b style="font-size:20px;line-height:24px">Aa</b><br><span style="font-size:12px;line-height:16px">Aa Body 12</span><br><span style="font-size:8px;line-height:12px">Aa Label 8</span></div>', ''],
-        ['03 / 8px Spacing', '<div class="ds-h">Spacing</div><div class="ds-sp"><i style="width:8px"></i><i style="width:16px"></i><i style="width:24px"></i><i style="width:32px"></i><i style="width:48px"></i></div>', ''],
-        ['04 / Flight Components', '<div class="fg-comp-h">Component</div><div style="padding:8px"><div class="al-btn" style="margin:0 0 8px">Button</div><span class="al-badge" style="margin:0">Badge</span></div>', ' is-comp']
-      ];
-      ds.forEach(function (d, i) {
-        world += item('hid ds', i * 148, 24, 136, 150, d[0], '<div class="fg-frame' + d[2] + '" style="height:150px">' + d[1] + '</div>', 'data-k="ds' + i + '"');
-      });
+      world += dsBoard();
       world += item('hid', 0, 190, 580, 28, 'IA Map', '<div class="ia-bar" data-k="ia">Trip Home <i>to</i> Connection Timeline <i>to</i> Boarding Pass</div>');
       world += item('hid', 0, 232, 160, 340, 'Active Trip Home', '<div class="fg-frame" style="height:340px">' + SCR.home1() + '</div>', 'data-k="home"');
       world += item('hid', 218, 232, 160, 340, 'Live Connection Timeline', '<div class="fg-frame" style="height:340px">' + SCR.time1() + '</div>', 'data-k="time"');
@@ -158,10 +191,10 @@
 
   function claude(p) {
     var title = p === 0 ? 'Aileron v1 Design System' : 'Aileron Disruption Recovery';
-    return '<div class="ps-claude"><div class="cl-head">' + IC.side + '<span class="cl-title">' + title + '</span><span class="cl-mcp"><i></i>Figma MCP</span></div>' +
+    return '<div class="ps-claude"><div class="cl-head">' + IC.side + '<span class="cl-title">' + title + '</span><span class="cl-mcp"><i></i>Sonnet 5.5 Medium</span></div>' +
       '<div class="cl-thread" id="psThread"></div>' +
       '<div class="cl-comp" id="psComp"><div class="cl-in" id="psIn" data-empty data-ph="Reply to Claude..."><span class="t"></span><i class="cl-caret"></i></div>' +
-      '<div class="cl-bar"><span>+</span><span class="cl-mcp"><i></i>Figma MCP</span><span class="cl-model">Claude Sonnet</span><span class="cl-send" id="psSend">' + IC.up + '</span></div></div></div>';
+      '<div class="cl-bar"><span>+</span><span class="cl-mcp"><i></i>Sonnet 5.5 Medium</span><span class="cl-send" id="psSend">' + IC.up + '</span></div></div></div>';
   }
 
   function dm() {
@@ -196,6 +229,9 @@
     this.runId = 0;
     this.timers = new Set();
     this.running = false;
+    this.paused = false;
+    this.waits = new Set();
+    this.pausedAnims = [];
     this.inView = false;
     this.instant = false;
     this.z = 1;
@@ -247,8 +283,34 @@
   P.sync = function () {
     var should = this.inView && !document.hidden;
     if (this.rm.matches) { if (!this.running) this.start(); return; }
-    if (should && !this.running) this.start();
-    else if (!should && this.running) this.abort();
+    if (!this.running) { if (should) this.start(); return; }
+    // Already playing: leaving the view pauses where it is, coming back resumes from the same beat.
+    if (should) this.resume(); else this.pause();
+  };
+
+  P.pause = function () {
+    if (this.paused || !this.running) return;
+    this.paused = true; this.pauseHit = true;
+    var now = performance.now(), self = this;
+    this.waits.forEach(function (e) {
+      if (e.t) { clearTimeout(e.t); self.timers.delete(e.t); e.left = Math.max(0, e.left - (now - e.at)); e.t = 0; }
+    });
+    this.section.classList.add('ps-paused');
+    this.pausedAnims = [];
+    try {
+      this.section.getAnimations({ subtree: true }).forEach(function (a) {
+        if (a.playState === 'running') { a.pause(); self.pausedAnims.push(a); }
+      });
+    } catch (e) { /* older browsers: transitions simply finish */ }
+  };
+
+  P.resume = function () {
+    if (!this.paused) return;
+    this.paused = false;
+    this.section.classList.remove('ps-paused');
+    this.pausedAnims.forEach(function (a) { try { a.play(); } catch (e) { /* element was removed */ } });
+    this.pausedAnims = [];
+    this.waits.forEach(function (e) { if (!e.t) e.go(); });
   };
 
   P.select = function (i, force) {
@@ -271,6 +333,10 @@
   P.abort = function () {
     this.runId++;
     this.running = false;
+    this.paused = false;
+    this.waits.clear();
+    this.pausedAnims = [];
+    this.section.classList.remove('ps-paused');
     this.timers.forEach(function (t) { clearTimeout(t); });
     this.timers.clear();
     this.resetRail();
@@ -290,30 +356,33 @@
     return new Promise(function (res, rej) {
       if (self.runId !== id) { rej(STALE); return; }
       if (self.instant) { res(); return; }
-      var t = setTimeout(function () {
-        self.timers.delete(t);
-        if (self.runId !== id) rej(STALE); else res();
-      }, ms);
-      self.timers.add(t);
+      var e = { left: ms * SLOW, t: 0, at: 0 };
+      e.go = function () {
+        e.at = performance.now();
+        e.t = setTimeout(function () {
+          self.timers.delete(e.t); self.waits.delete(e);
+          if (self.runId !== id) rej(STALE); else res();
+        }, e.left);
+        self.timers.add(e.t);
+      };
+      self.waits.add(e);
+      if (!self.paused) e.go();
     });
   };
 
   P.runLoop = async function (id) {
-    var A;
-    for (;;) {
-      A = this.api(id);
-      if (this.instant) {
-        await (this.proc === 0 ? this.playZeroToOne(id) : this.playFeatureIntegration(id));
-        return;
-      }
-      this.startMobileBar(id);
+    var A = this.api(id);
+    if (this.instant) {
       await (this.proc === 0 ? this.playZeroToOne(id) : this.playFeatureIntegration(id));
-      this.stage.classList.add('is-fading');
-      await A.w(450);
-      this.build(this.proc);
-      this.stage.classList.remove('is-fading');
-      await A.w(120);
+      return;
     }
+    this.pauseHit = false;
+    this.startMobileBar(id);
+    await (this.proc === 0 ? this.playZeroToOne(id) : this.playFeatureIntegration(id));
+    // Finished: fade out, then hand over to the other process (1 -> 2 -> 1 ...), toggle following.
+    this.stage.classList.add('is-fading');
+    await A.w(450);
+    this.select(1 - this.proc, true);
   };
 
   /* ---- build / reset ---- */
@@ -361,7 +430,7 @@
   P.camSet = function (z, cx, cy, now, ms) {
     this.z = z;
     var c = this.cam;
-    c.style.transition = now ? 'none' : 'transform ' + (ms || 1000) + 'ms var(--ease-camera)';
+    c.style.transition = now ? 'none' : 'transform ' + Math.round((ms || 1000) * SLOW) + 'ms var(--ease-camera)';
     c.style.transform = 'translate3d(' + (CAM.x - cx * z) + 'px,' + (CAM.y - cy * z) + 'px,0) scale(' + z + ')';
     c.style.setProperty('--z', z);
   };
@@ -435,7 +504,7 @@
     var m = this.mbar; if (!m) return;
     m.style.transition = 'none'; m.style.transform = 'scaleX(0)';
     void m.offsetWidth;
-    m.style.transition = 'transform ' + (this.proc === 0 ? this.total0 || 54000 : this.total1 || 42700) + 'ms linear';
+    m.style.transition = 'transform ' + (this.proc === 0 ? this.total0 || 54000 * SLOW : this.total1 || 42700 * SLOW) + 'ms linear';
     m.style.transform = 'scaleX(1)';
   };
   P.mark = function (n, ms) {
@@ -447,7 +516,7 @@
       if (i < n - 1) { b.style.transition = 'transform 0.2s ease'; b.style.transform = 'scaleX(1)'; }
       else if (i === n - 1) {
         b.style.transition = 'none'; b.style.transform = 'scaleX(0)'; void b.offsetWidth;
-        b.style.transition = this.instant ? 'none' : 'transform ' + ms + 'ms linear';
+        b.style.transition = this.instant ? 'none' : 'transform ' + Math.round(ms * SLOW) + 'ms linear';
         b.style.transform = 'scaleX(1)';
       } else { b.style.transition = 'none'; b.style.transform = 'scaleX(0)'; }
     }, this);
@@ -467,7 +536,7 @@
       p = { x: p.x + (o.dx || 0), y: p.y + (o.dy || 0) };
       self.cur = p;
       var ms = o.ms || 800;
-      self.cursor.style.transition = 'transform ' + ms + 'ms var(--ease-cursor)';
+      self.cursor.style.transition = 'transform ' + Math.round(ms * SLOW) + 'ms var(--ease-cursor)';
       self.cursor.style.transform = T(p);
       await w(ms);
     }
@@ -521,7 +590,7 @@
       if (self.instant) { c.style.transform = T(pt); return; }
       var mid = { x: (from.x + pt.x) / 2, y: Math.min(from.y, pt.y) - (arc === undefined ? 28 : arc) };
       var an = c.animate([{ transform: T(from) }, { transform: T(mid), offset: 0.5 }, { transform: T(pt) }],
-        { duration: ms, easing: 'cubic-bezier(0.34,1.56,0.64,1)', fill: 'forwards' });
+        { duration: ms * SLOW, easing: 'cubic-bezier(0.34,1.56,0.64,1)', fill: 'forwards' });
       an.onfinish = function () { c.style.transform = T(pt); try { an.cancel(); } catch (e) { /* ignore */ } };
       await w(ms);
     }
@@ -598,27 +667,38 @@
     await A.w(100);
 
     await this.promptBeat(A, P1);
-    var tool = this.asstMsg('Building the Aileron token system and core components.', 'create_variables & components');
+    var tool = this.asstMsg('Building the Aileron v1.0 design system: foundations, components, usage.', 'create_variables & components');
     await A.w(300);
     A.tinker(true);
-    await A.w(300);
-    await A.creatureGo(this.at(this.byK('ds0')), 600, 36);
+    await A.cam(1, 298, -130, 900);
+    await A.creatureGo(this.at(this.byK('dsh')), 600, 36);
     A.tinker(false);
-    ['ds0', 'ds1', 'ds2', 'ds3'].forEach(function (k, i) {
+    var DSK = ['dsh', 'ds0', 'ds1', 'ds2', 'ds3', 'dsu'];
+    DSK.forEach(function (k, i) {
       var t = setTimeout(function () {
         self.timers.delete(t);
         self.byK(k).classList.remove('hid');
-        self.addRow(k, ['01 / Status Tokens', '02 / Type Scale', '03 / 8px Spacing', '04 / Flight Components'][i], i === 3 ? 'comp' : 'frame', 0);
-      }, self.instant ? 0 : i * 120);
+        self.addRow(k, k, 'frame', 0);
+      }, self.instant ? 0 : i * 140);
       if (!self.instant) self.timers.add(t); else { self.byK(k).classList.remove('hid'); }
     });
-    if (this.instant) { ['ds0', 'ds1', 'ds2', 'ds3'].forEach(function (k, i) { if (!self.rows[k]) self.addRow(k, ['01 / Status Tokens', '02 / Type Scale', '03 / 8px Spacing', '04 / Flight Components'][i], i === 3 ? 'comp' : 'frame', 0); }); }
-    await A.w(500);
-    await A.cam(1.28, 140, 100, 700);
-    A.creatureGo(this.at(this.byK('ds1')), 700, 20);
-    await A.cam(1.28, 440, 100, 850);
+    await A.w(900);
+    await A.cam(1.5, 70, -255, 800);                // Color: tokens with contrast ratios
+    A.creatureGo(this.at(this.byK('ds0')), 600, 20);
+    await A.w(1300);
+    await A.cam(1.5, 526, -255, 800);               // Typography
+    A.creatureGo(this.at(this.byK('ds1')), 600, 20);
+    await A.w(1100);
+    await A.cam(1.4, 70, -34, 800);                 // Spacing, radius, elevation
+    A.creatureGo(this.at(this.byK('ds2')), 600, 20);
+    await A.w(1300);
+    await A.cam(1.5, 526, -34, 800);                // Components: variants and states
+    A.creatureGo(this.at(this.byK('ds3')), 600, 20);
+    await A.w(1500);
+    await A.cam(1.1, 298, -120, 800);               // Back out to the whole documented board
     A.creatureGo(this.claudeHome(), 800, 36);
-    await A.cam(1, 298, 280, 800);
+    await A.w(700);
+    await A.cam(1, 298, 280, 900);
     tool.classList.add('done');
     await A.w(200);
 
@@ -763,7 +843,7 @@
     await A.w(400);
     await A.focus(1, 600);
     await A.w(1300);
-    this.total0 = performance.now() - this.marks[1];
+    if (!this.pauseHit) this.total0 = performance.now() - this.marks[1];
   };
 
   /* ====================================================== PROCESS 2 */
@@ -911,7 +991,7 @@
     await A.moveTo(gate, { dx: -70, dy: 40, ms: 1000 });
     this.say('Ready for Mr. Manager review & handoff');
     await A.w(1800);
-    this.total1 = performance.now() - this.marks[1];
+    if (!this.pauseHit) this.total1 = performance.now() - this.marks[1];
   };
 
   /* ---------------------------------------------------------- init */

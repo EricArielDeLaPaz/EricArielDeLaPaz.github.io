@@ -135,7 +135,8 @@
     if (b.classList.contains('xray-mode') || m === 'xray') return 'xray';
     // scan-mode.js owns data-view-mode when present (body, or <html> before body exists)
     var v = b.getAttribute('data-view-mode') || document.documentElement.getAttribute('data-view-mode');
-    if (v === 'quick-scan' || v === 'deep-dive') return v;
+    // Quick Scan shares the Deep Dive cursor so the pointer feels identical in both views.
+    if (v === 'quick-scan' || v === 'deep-dive') return 'deep-dive';
     return MODES.indexOf(m) > -1 ? m : 'deep-dive';
   }
 

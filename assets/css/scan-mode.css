@@ -167,9 +167,14 @@ html[data-view-mode="quick-scan"] .scan-brief.scan-brief-b { padding-top: 32px; 
 .scan-work-main h3 { margin: 0; font: 600 18px/24px 'Plus Jakarta Sans', sans-serif; }
 .scan-work-main p { margin: 0; font-size: 13px; line-height: 20px; }
 .scan-work-main p { font-size: 15px; line-height: 24px; }
-.scan-thumb-img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border: 1px solid var(--border, #e2d8c7); border-radius: 12px; }
+.scan-thumb-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #14110c; border: 1px solid var(--border, #e2d8c7); border-radius: 12px; }
 .is-light .scan-arrow { justify-self: end; font-size: 20px; line-height: 24px; color: var(--gold) !important; transition: transform 0.2s ease; }
 .scan-work-row:hover .scan-arrow { transform: translateX(4px); }
+
+/* Covers keep their whole picture: 16:9 sources fill the frame, the 2:1 ones sit centred on their own dark ground. */
+.scan-thumb-img.is-study-buddy { background: #141020; }
+.scan-thumb-img.is-secureid { object-fit: contain; background: #0c0b0a; }
+.scan-thumb-img.is-vextaro { object-fit: contain; background: #0d131a; }
 
 /* About: Mini Eric introduces me (reuses the site's Mini Eric banner) */
 .scan-brief .mini-eric-banner.is-footer.no-rule { margin: 0 !important; padding: 0 !important; max-width: none !important; border-top: 0 !important; }
@@ -195,7 +200,13 @@ html[data-view-mode="quick-scan"] .scan-brief.scan-brief-b { padding-top: 32px; 
 
 @media (max-width: 720px) {
   .scan-brief { padding: 96px 16px 32px; gap: 24px; }
-  .scan-work-row { grid-template-columns: 96px minmax(0, 1fr) 24px; gap: 12px; }
+  /* Cover on top, title row with the arrow at the far right, description below. */
+  .scan-work-row { grid-template-columns: minmax(0, 1fr) 24px; grid-template-areas: "cover cover" "title arrow" "desc desc"; gap: 12px 12px; align-items: start; }
+  .scan-work-row .scan-thumb-img { grid-area: cover; }
+  .scan-work-main { display: contents; }
+  .scan-work-main h3 { grid-area: title; align-self: center; }
+  .scan-work-main p { grid-area: desc; }
+  .scan-work-row .scan-arrow { grid-area: arrow; align-self: center; justify-self: end; }
   .scan-work-main h3 { font-size: 16px; line-height: 24px; }
   .scan-case { padding-top: 96px; }
   .scan-card-row { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px; }
