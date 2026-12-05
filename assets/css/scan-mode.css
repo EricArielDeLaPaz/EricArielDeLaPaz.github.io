@@ -161,7 +161,7 @@ html[data-view-mode="quick-scan"] #work .featured-title { margin-bottom: 16px; }
 html[data-view-mode="quick-scan"] #work .featured-outcome-banner { margin: 0 !important; }
 html[data-view-mode="quick-scan"] #work .featured-card-content { justify-content: center !important; }
 /* With less text the covers would shrink; keep them as large as in Deep Dive. */
-@media (min-width: 861px) { html[data-view-mode="quick-scan"] #work .featured-card-preview { min-height: 352px; } }
+@media (min-width: 861px) { html[data-view-mode="quick-scan"] #work .featured-card-preview { min-height: 352px !important; } }
 
 /* About: Mini Eric introduces me (reuses the site's Mini Eric banner) */
 .scan-brief .mini-eric-banner.is-footer.no-rule { margin: 0 !important; padding: 0 !important; max-width: none !important; border-top: 0 !important; }
