@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | Eric Ariel De La Paz</title>
+  <meta name="description" content="How Eric Ariel De La Paz's portfolio handles cookies, analytics and your privacy choices.">
+  <link rel="canonical" href="https://ericarieldelapaz.tech/privacy.html">
+  <link rel="icon" type="image/png" href="assets/images/profile.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/scroll.css?v=2.3">
+  <link rel="stylesheet" href="assets/css/cursor.css?v=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="assets/js/consent.js?v=1.0" defer></script>
+  <style>
+    /* Privacy page. Spacing on the 4-point scale; text colours pass WCAG AA on --bg. */
+    .pv{ max-width:760px; padding-top:32px; padding-bottom:32px; }
+    .pv-hero{ padding-bottom:32px; border-bottom:1px solid var(--border); margin-bottom:32px; }
+    .pv-title{ font-family:var(--font-display); font-size:clamp(32px,5vw,48px); line-height:1.1; margin:12px 0 16px; color:var(--text); }
+    .pv-lede{ font-size:18px; line-height:1.6; color:var(--text-dim); margin:0 0 16px; max-width:var(--measure); }
+    .pv-meta{ font-size:14px; color:var(--text-dim); margin:0 0 24px; }
+    .pv-actions{ margin:0; }
+    .pv-btn{ display:inline-flex; align-items:center; min-height:44px; padding:12px 20px; border:0; border-radius:999px; background:#171512; color:#ffffff; font:700 14px/1 var(--font-body); cursor:pointer; transition:background-color .16s ease; }
+    .pv-btn:hover{ background:#3d3933; }
+    .pv-btn:focus-visible{ outline:2px solid #7a5b1c; outline-offset:2px; }
+    .pv-section{ margin:0 0 32px; }
+    .pv-section h2{ font-family:var(--font-display); font-size:24px; line-height:1.25; margin:0 0 12px; color:var(--text); }
+    .pv-section h3{ font-family:var(--font-display); font-size:18px; line-height:1.3; margin:24px 0 8px; color:var(--text); }
+    .pv-section p, .pv-section li{ font-size:16px; line-height:1.65; color:var(--text-dim); max-width:var(--measure); }
+    .pv-section p{ margin:0 0 12px; }
+    .pv-section ul{ margin:0 0 12px; padding-left:20px; }
+    .pv-section li{ margin:0 0 8px; }
+    .pv-section strong{ color:var(--text); }
+    .pv a:not(.sx-btn){ color:#7a5b1c; text-decoration:underline; text-underline-offset:2px; }
+    .pv a:not(.sx-btn):hover{ color:var(--text); }
+    .pv-table-wrap{ overflow-x:auto; margin:16px 0; border:1px solid var(--border-strong); border-radius:var(--radius-sm,8px); background:var(--card); }
+    .pv-table-wrap:focus-visible{ outline:2px solid #7a5b1c; outline-offset:2px; }
+    .pv-table{ width:100%; min-width:640px; border-collapse:collapse; font-size:14px; line-height:1.5; }
+    .pv-table th, .pv-table td{ text-align:left; vertical-align:top; padding:12px 16px; border-bottom:1px solid var(--border); color:var(--text-dim); }
+    .pv-table th{ color:var(--text); font-weight:700; background:var(--bg-subtle); }
+    .pv-table tr:last-child td{ border-bottom:0; }
+    .pv-table code{ font-family:var(--font-mono); font-size:13px; color:var(--text); }
+    @media (max-width:600px){ .pv{ padding-top:24px; } .pv-lede{ font-size:16px; } }
+  </style>
+</head>
+<body class="sx-page is-light" data-nav="privacy">
+  <header class="sx-nav-wrap">
+  <a class="sx-skip" href="#main">Skip to content</a>
+    <nav class="sx-nav" aria-label="Main navigation">
+<a href="index.html" class="sx-nav-link">Home</a>
+      <a href="about.html" class="sx-nav-link">About</a>
+      <a href="playground.html" class="sx-nav-link">Playground</a>
+      <button type="button" class="sx-nav-info-btn" id="infoBtn" aria-expanded="false" aria-controls="infoPopover" title="Open Quick Contact & Info">
+        <span>Info</span>
+        <svg class="sx-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+    </nav>
+
+    <!-- Floating Info Dropdown Drawer -->
+    <div class="sx-info-popover" id="infoPopover" role="dialog" aria-modal="false" aria-label="Quick contact & information" hidden>
+      <div class="info-card">
+        <div class="info-header">
+          <div class="info-avatar-row">
+            <img src="assets/images/profile.png" alt="Eric Ariel De La Paz" class="info-avatar">
+            <div>
+              <strong class="info-name">Eric Ariel De La Paz</strong>
+              <span class="info-role">Product Designer</span>
+            </div>
+          </div>
+        </div>
+        <p class="info-bio">Building tokenized Figma systems, interaction prototypes, and engineering-ready workflows. Texas-based, open to remote and relocation.</p>
+        <div class="info-actions">
+          <button type="button" class="info-btn info-btn-copy" id="copyEmailBtn" data-email="ericforall247@gmail.com" title="Click to copy email">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span class="btn-label">Copy Email</span>
+            <span class="copy-toast" id="copyToast" aria-live="polite">Copied!</span>
+          </button>
+          <a href="https://www.linkedin.com/in/eric-ariel-de-la-paz/" target="_blank" rel="noopener" class="info-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="https://github.com/EricArielDeLaPaz" target="_blank" rel="noopener" class="info-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            <span>GitHub</span>
+          </a>
+          <a href="assets/Eric_De_La_Paz_Resume.pdf" target="_blank" rel="noopener" class="info-btn info-btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>
+            <span>Resume</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="sx-main" id="main">
+    <div class="sx-wrap pv">
+
+      <header class="pv-hero">
+        <p class="sx-kicker"><i class="sx-dot" aria-hidden="true"></i> Privacy &amp; cookies</p>
+        <h1 class="pv-title">Privacy policy</h1>
+        <p class="pv-lede">This is a personal portfolio. I don't sell anything, I don't run ads, and I don't ask you to sign up. This page explains the little data the site touches and how you stay in control of it.</p>
+        <p class="pv-meta">Effective December 7, 2026 · Eric Ariel De La Paz, Texas, USA</p>
+        <p class="pv-actions"><button type="button" class="pv-btn" data-consent-open>Change cookie settings</button></p>
+      </header>
+
+      <section class="pv-section" aria-labelledby="pv-short">
+        <h2 id="pv-short">The short version</h2>
+        <ul>
+          <li><strong>Analytics is off until you say yes.</strong> If you click Accept, Microsoft Clarity records how you use the site so I can improve it. If you click Reject, or never choose, it never loads.</li>
+          <li><strong>Global Privacy Control is honored.</strong> If your browser sends a GPC signal, I treat it as Reject automatically.</li>
+          <li><strong>No selling, no targeted ads.</strong> I don't sell or share your personal data for advertising, and I tell Clarity not to use ad storage.</li>
+          <li><strong>You can change your mind any time</strong> with the "Cookie settings" link at the bottom of every page.</li>
+        </ul>
+      </section>
+
+      <section class="pv-section" aria-labelledby="pv-collect">
+        <h2 id="pv-collect">What's collected</h2>
+
+        <h3>Only if you accept: Microsoft Clarity</h3>
+        <p>Clarity is a free analytics tool from Microsoft. When it's on, it collects:</p>
+        <ul>
+          <li>Pages you visit, how long you stay, clicks, taps, scrolling and mouse movement, used to build heatmaps and session replays</li>
+          <li>Device and browser details such as screen size, browser type and operating system</li>
+          <li>Approximate location (country or region) based on your IP address</li>
+        </ul>
+        <p>I use this only to see which case studies people read and where the site is confusing. There are no forms on this site, so it never asks for your name, email or anything you type. Microsoft processes this data under the <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener">Microsoft Privacy Statement</a>. You can read how Clarity works in <a href="https://learn.microsoft.com/clarity/" target="_blank" rel="noopener">Microsoft's Clarity documentation</a>.</p>
+
+        <h3>Always, because the site has to load</h3>
+        <ul>
+          <li><strong>Hosting.</strong> The site is hosted on GitHub Pages. Like any web server, GitHub receives your IP address and browser details when you load a page, and may log them for security. See the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.</li>
+          <li><strong>Fonts.</strong> The typefaces (Inter, Plus Jakarta Sans, Space Mono and, on one page, Cinzel and Raleway) load from Google Fonts, so your browser sends your IP address to Google to fetch them. See the <a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener">Google Fonts privacy FAQ</a>.</li>
+        </ul>
+      </section>
+
+      <section class="pv-section" aria-labelledby="pv-cookies">
+        <h2 id="pv-cookies">Cookies and browser storage</h2>
+        <p>"Strictly necessary" items stay in your own browser, are never sent anywhere, and only make the site work the way you left it. They don't need consent.</p>
+        <div class="pv-table-wrap" role="region" aria-label="Cookies and storage used on this site" tabindex="0">
+          <table class="pv-table">
+            <thead>
+              <tr><th scope="col">Name</th><th scope="col">Set by</th><th scope="col">What it's for</th><th scope="col">How long</th><th scope="col">Type</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>eric_consent</code></td><td>This site</td><td>Remembers whether you accepted or rejected analytics</td><td>12 months, then I ask again</td><td>Strictly necessary</td></tr>
+              <tr><td><code>eric_view_mode</code></td><td>This site</td><td>Remembers Quick Scan or Deep Dive reading mode</td><td>Until you close the tab</td><td>Strictly necessary</td></tr>
+              <tr><td><code>hw-found-2</code></td><td>This site</td><td>Saves which ghosts you found in the Halloween ghost hunt</td><td>Until you clear site data</td><td>Strictly necessary</td></tr>
+              <tr><td><code>_clck</code></td><td>Microsoft Clarity</td><td>Recognizes a returning visitor across visits</td><td>1 year</td><td>Analytics, only if you accept</td></tr>
+              <tr><td><code>_clsk</code></td><td>Microsoft Clarity</td><td>Links page views into one session</td><td>1 day</td><td>Analytics, only if you accept</td></tr>
+              <tr><td>Other Microsoft cookies (for example <code>CLID</code>, <code>MUID</code>)</td><td>Microsoft</td><td>Used by Clarity to identify the browser across Microsoft services</td><td>Up to 1 year</td><td>Analytics, only if you accept</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>If you switch from Accept to Reject, the site tells Clarity consent was withdrawn, which makes Clarity delete its cookies, and it won't load again on later pages.</p>
+      </section>
+
+      <section class="pv-section" aria-labelledby="pv-dont">
+        <h2 id="pv-dont">What I don't do</h2>
+        <ul>
+          <li>I don't sell personal data or share it for targeted advertising.</li>
+          <li>I don't collect sensitive data such as health, precise location or biometric information.</li>
+          <li>I don't use the data to make decisions about you.</li>
+          <li>This site isn't directed at children under 13, and I don't knowingly collect their data.</li>
+        </ul>
+      </section>
+
+      <section class="pv-section" aria-labelledby="pv-rights">
+        <h2 id="pv-rights">Your choices and rights</h2>
+        <ul>
+          <li><strong>Cookie settings.</strong> Use the button at the top of this page or the "Cookie settings" link in any footer.</li>
+          <li><strong>Global Privacy Control.</strong> Turn on GPC in your browser or a privacy extension and analytics stays off without you clicking anything.</li>
+          <li><strong>Your browser.</strong> You can also block or clear cookies and site data in your browser settings.</li>
+          <li><strong>Access, correction and deletion.</strong> Depending on where you live (including Texas and California), you may have the right to know what data about you is processed, get a copy, have it corrected or deleted, and opt out of sale or targeted advertising. Email me at <a href="mailto:ericforall247@gmail.com?subject=Privacy%20request">ericforall247@gmail.com</a> and I'll respond within 45 days. Clarity data is anonymized and held by Microsoft, so I may need help from Microsoft to find or delete a specific session.</li>
+          <li><strong>Appeals.</strong> If I turn down a request, you can reply to appeal and I'll explain my decision in writing. Texas residents can also contact the <a href="https://www.texasattorneygeneral.gov/consumer-protection" target="_blank" rel="noopener">Texas Attorney General</a>.</li>
+        </ul>
+      </section>
+
+      <section class="pv-section" aria-labelledby="pv-links">
+        <h2 id="pv-links">Links to other sites</h2>
+        <p>Case studies link to LinkedIn, GitHub, Figma prototypes and my other projects. Those sites have their own privacy policies and cookies, which this policy doesn't cover.</p>
+      </section>
+
+      <section class="pv-section" aria-labelledby="pv-changes">
+        <h2 id="pv-changes">Changes and contact</h2>
+        <p>If I add or change any tool that collects data, I'll update this page and the date at the top, and ask for your consent again where it's needed. Questions? Email <a href="mailto:ericforall247@gmail.com">ericforall247@gmail.com</a>.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="sx-footer sx-wrap">
+    <span>© 2026 Eric Ariel De La Paz</span>
+    <div>
+      <a href="mailto:ericforall247@gmail.com"><svg class="sx-footer-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Email</span></a>
+      <a href="https://www.linkedin.com/in/eric-ariel-de-la-paz/" target="_blank" rel="noopener"><svg class="sx-footer-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn</span></a>
+      <a href="https://github.com/EricArielDeLaPaz" target="_blank" rel="noopener"><svg class="sx-footer-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg><span>GitHub</span></a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <button type="button" class="ec-footer-btn" data-consent-open>Cookie settings</button>
+    </div>
+  </footer>
+  <script src="assets/js/scroll.js"></script>
+  <script src="assets/js/cursor.js?v=1.0" defer></script>
+</body>
+</html>

@@ -2,6 +2,18 @@
  * Portfolio 2.0 Engine
  * Handles: Pure JS Smooth Scroll, Info Popover, Nintendo DS Lite, Mini Eric Emotes, Token Sandbox
  */
+// 0. CONSENT LOADER: every page should load assets/js/consent.js in <head>.
+// Pages that don't (the locked devtective.html) get it from here, so the
+// cookie banner, footer links and Clarity consent work site-wide.
+(function () {
+  if (document.querySelector('script[src*="consent.js"]')) return;
+  var me = document.currentScript;
+  if (!me || !me.src) return;
+  var s = document.createElement('script');
+  s.src = new URL('consent.js?v=1.0', me.src).href;
+  document.head.appendChild(s);
+})();
+
 (function() {
   'use strict';
 
