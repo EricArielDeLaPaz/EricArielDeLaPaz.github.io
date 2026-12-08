@@ -53,7 +53,6 @@ html[data-view-mode="quick-scan"] .sx-section { padding-top: 64px; padding-botto
 }
 .scan-thumb { display: none; }
 .scan-opt { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; }
-.scan-opt svg { flex: none; }
 .scan-opt:focus-visible { outline: 3px solid var(--gold-bright, #7a5a14); outline-offset: 2px; }
 
 .scan-toggle[data-placement="dock"] .scan-opt {

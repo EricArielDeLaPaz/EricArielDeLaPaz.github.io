@@ -310,8 +310,6 @@
   /* ----------------------------------------------------------- toggle */
   var toggle = null, live = null, mq = null;
 
-  var BOLT = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>';
-
   function buildToggle() {
     toggle = el('div', 'scan-toggle');
     toggle.setAttribute('role', 'group');
@@ -324,7 +322,7 @@
     a.href = '#'; a.setAttribute('role', 'button');
     a.setAttribute('data-mode', SCAN);
     a.title = 'Condensed view for a quick scan';
-    a.innerHTML = BOLT + '<span>Quick Scan</span>';
+    a.innerHTML = '<span>Quick Scan</span>';
 
     var b = el('a', 'sx-nav-link scan-opt');
     b.href = '#'; b.setAttribute('role', 'button');
