@@ -23,7 +23,7 @@
   var ctx = null, colorCache = {};
 
   var SKIP = /^(SCRIPT|STYLE|LINK|META|NOSCRIPT|BR|HEAD|TITLE|PATH|CIRCLE|RECT|LINE|POLYLINE|POLYGON|G|DEFS|USE)$/i;
-  var IGNORE = '[data-xray-ignore], .pc, .xr-ov';
+  var IGNORE = '[data-xray-ignore], .pc, .xr-ov, .ps-stage';
 
   /* ------------------------------------------------------------ colour */
   function rgba(css) {
@@ -130,7 +130,7 @@
     var list = document.body.querySelectorAll('*');
     for (var i = 0; i < list.length; i++) {
       var el = list[i];
-      if (SKIP.test(el.tagName) || el.closest('.pc, .xr-ov')) continue;
+      if (SKIP.test(el.tagName) || el.closest('.pc, .xr-ov, .ps-stage')) continue;
       if (!el.getClientRects().length) continue;
       capture(el);
     }

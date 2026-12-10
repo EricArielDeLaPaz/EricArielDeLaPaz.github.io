@@ -35,7 +35,11 @@
       if (q === 'deep' || q === 'deep-dive') { store(false, DEEP); return DEEP; }
     }
     var s = store(true);
-    return s === SCAN ? SCAN : DEEP;
+    if (s === DEEP || s === SCAN) return s;   // whatever they were last in sticks while they move between pages
+    // First arrival (e.g. from a shared link): Home opens in Quick Scan, About and Playground in Deep Dive.
+    var first = /\/(about|playground)(\.html)?\/?$/i.test(window.location.pathname) ? DEEP : SCAN;
+    store(false, first);                       // remember it so the next page matches instead of resetting
+    return first;
   }
 
   var mode = initialMode();
@@ -123,23 +127,35 @@
     if (first) first.classList.add('sx-btn-primary');
   }
 
-  function projectRow(o) {
-    var li = el('li');
-    var a = el('a', 'scan-work-row');
-    a.href = o.href;
-    if (o.external) { a.target = '_blank'; a.rel = 'noopener'; a.setAttribute('data-cursor-label', 'Open Website'); }
-    var img = el('img', 'scan-thumb-img');
-    img.src = o.img; img.alt = o.alt; img.width = 160; img.height = 100; img.loading = 'lazy';
-    a.appendChild(img);
-    var main = el('div', 'scan-work-main');
-    main.appendChild(el('h3', null, o.title));
-    main.appendChild(el('p', null, o.line));
-    a.appendChild(main);
-    var arrow = el('span', 'scan-arrow', o.external ? '↗' : '→');
-    arrow.setAttribute('aria-hidden', 'true');
-    a.appendChild(arrow);
-    li.appendChild(a);
-    return li;
+  /* Experience: the very same cards as Deep Dive (copied, so they can never drift). */
+  function buildExperience() {
+    var cards = [].slice.call(document.querySelectorAll('#experience .exp-row-card'));
+    if (!cards.length) return null;
+    var block = section(txt('#experience-title') || 'Experience');
+    var list = el('div', 'experience-list');
+    cards.forEach(function (c) { list.appendChild(c.cloneNode(true)); });
+    block.appendChild(list);
+    return block;
+  }
+
+  /* About: Mini Eric introduces me, the same words as the About page. */
+  var ABOUT = 'I am a Product Designer with a background in tokenized design systems, clickable high-fidelity prototyping, and engineering handoffs. Born and raised in Texas of Mexican heritage, my foundation is built on discipline, craft, and an obsession with how complex software fits together.';
+
+  function buildAbout() {
+    var block = section('About me');
+    var aside = el('aside', 'mini-eric-banner is-footer no-rule');
+    aside.setAttribute('aria-label', 'Mini Eric introduction');
+    aside.setAttribute('data-static', '');
+    var ch = el('div', 'mini-eric-char');
+    var img = el('img', 'mini-eric-img');
+    img.src = 'assets/images/mini-eric-thumbsup.png'; img.alt = 'Mini Eric chibi avatar'; img.width = 80; img.height = 120;
+    ch.appendChild(img);
+    var bub = el('div', 'mini-eric-bubble');
+    bub.appendChild(el('div', 'mini-eric-name', 'Mini Eric'));
+    bub.appendChild(el('p', 'mini-eric-text', ABOUT));
+    aside.appendChild(ch); aside.appendChild(bub);
+    block.appendChild(aside);
+    return block;
   }
 
   function buildBrief() {
@@ -154,26 +170,36 @@
     head.appendChild(cta);
     brief.appendChild(head);
 
-    var work = section('Selected work');
-    var list = el('ul', 'scan-work');
-    list.appendChild(projectRow({ title: 'Mambo Database', line: '1,480+ tested token hierarchies, font pairings and prompts.',
-      img: 'assets/images/mambo-database-cover.png', alt: 'Mambo Database preview', href: MAMBO_URL, external: true }));
-    [['Study Buddy', 'study-buddy'], ['SecureID', 'secureid']].forEach(function (p) {
-      var c = CASES[p[0]];
-      list.appendChild(projectRow({ title: p[0], line: c.line, img: 'assets/images/' + c.img, alt: c.alt, href: 'case-studies/' + p[1] + '.html' }));
-    });
-    work.appendChild(list);
-    brief.appendChild(work);
+    // Selected work is the real #work section, shown condensed in Quick Scan (see scan-mode.css).
     return brief;
   }
 
-  /* One short page per case study: the problem, the outcome, one visual. */
+  /* Second half of the brief. "How I Work" (a real, always-visible section) sits between the two halves. */
+  function buildBriefB() {
+    var brief = el('div', 'scan-brief scan-brief-b');
+    brief.setAttribute('data-scan-only', '');
+    var exp = buildExperience();
+    if (exp) brief.appendChild(exp);
+    brief.appendChild(buildAbout());
+    return brief;
+  }
+
+  function figure(data) {
+    var fig = el('figure', 'scan-figure');
+    var img = el('img');
+    img.src = '../assets/images/' + data.img; img.alt = data.alt; img.width = 1200; img.height = 675;
+    fig.appendChild(img);
+    return fig;
+  }
+
+  /* One short page per case study: the app, the problem, the outcome. */
   function buildCase(name, data) {
     var box = el('article', 'scan-case');
     box.setAttribute('data-scan-only', '');
     var back = el('a', 'scan-back', '← Home');
     back.href = '../index.html';
     box.appendChild(back);
+    box.appendChild(figure(data));
     box.appendChild(el('h1', 'scan-name', name));
     box.appendChild(el('p', 'scan-lede', data.line));
 
@@ -198,12 +224,6 @@
     o.appendChild(dd);
     card.appendChild(o);
     box.appendChild(card);
-
-    var fig = el('figure', 'scan-figure');
-    var img = el('img');
-    img.src = '../assets/images/' + data.img; img.alt = data.alt; img.width = 1200; img.height = 675;
-    fig.appendChild(img);
-    box.appendChild(fig);
 
     var link = document.querySelector('.cs-action-row a[href^="http"]');
     if (link) {
@@ -239,15 +259,19 @@
       if (wrap && !document.querySelector('.scan-brief')) {
         var brief = buildBrief();
         wrap.insertBefore(brief, wrap.firstChild);
+        var how = document.getElementById('how-i-work');
+        var briefB = buildBriefB();
+        if (how && how.parentNode === wrap) wrap.insertBefore(briefB, how.nextSibling);
+        else wrap.appendChild(briefB);
       }
-      document.querySelectorAll('.sx-hero, #work, #experience, #contact, .sx-wrap > section').forEach(deepOnly);
+      // How I Work and Selected Works stay visible in both modes (Selected Works is condensed in Quick Scan); everything else condenses into the brief.
+      document.querySelectorAll('.sx-hero, #experience, #contact, .sx-wrap > section:not(#how-i-work):not(#work)').forEach(deepOnly);
     } else if (page === 'about') {
       // About keeps its professional summary; the personal sections are deep-dive only.
       document.querySelectorAll('.about-section').forEach(deepOnly);
     } else if (page === 'playground') {
-      // Playground keeps Mambo Database only.
-      document.querySelectorAll('.about-section').forEach(function (s) { if (s.id !== 'lab-ai-teaser') deepOnly(s); });
-      document.querySelectorAll('#lab-ai-teaser .sb-showcase-frame').forEach(deepOnly);
+      // Playground keeps the Mythic Dungeon project (cover included) only.
+      document.querySelectorAll('.about-section').forEach(function (s) { if (s.id !== 'lab-birthday-dungeon') deepOnly(s); });
     }
   }
 
@@ -286,8 +310,6 @@
   /* ----------------------------------------------------------- toggle */
   var toggle = null, live = null, mq = null;
 
-  var BOLT = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>';
-
   function buildToggle() {
     toggle = el('div', 'scan-toggle');
     toggle.setAttribute('role', 'group');
@@ -300,7 +322,7 @@
     a.href = '#'; a.setAttribute('role', 'button');
     a.setAttribute('data-mode', SCAN);
     a.title = 'Condensed view for a quick scan';
-    a.innerHTML = BOLT + '<span>Quick Scan</span>';
+    a.innerHTML = '<span>Quick Scan</span>';
 
     var b = el('a', 'sx-nav-link scan-opt');
     b.href = '#'; b.setAttribute('role', 'button');
@@ -417,6 +439,22 @@
     getMode: function () { return mode; },
     toggle: function () { setMode(mode === SCAN ? DEEP : SCAN); }
   };
+
+  /* Cover videos: play only while visible; reduced motion keeps the still poster. */
+  function coverVideos() {
+    var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var vids = [].slice.call(document.querySelectorAll('video.featured-card-img, video.scan-thumb-img, video[data-play-in-view]'));
+    if (!vids.length) return;
+    if (rm) { vids.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); }); return; }
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { var p = e.target.play && (e.isIntersecting ? e.target.play() : e.target.pause()); if (p && p.catch) p.catch(function () {}); });
+    }, { threshold: 0.25 });
+    vids.forEach(function (v) { io.observe(v); });
+  }
+  window.addEventListener('viewmodechange', function () { window.setTimeout(coverVideos, 60); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { window.setTimeout(coverVideos, 200); });
+  else window.setTimeout(coverVideos, 200);
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

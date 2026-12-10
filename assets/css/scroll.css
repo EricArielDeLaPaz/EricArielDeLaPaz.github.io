@@ -4156,10 +4156,12 @@ body[data-nav="playground"] .info-btn-primary:hover {
   font-weight: 700 !important;
 }
 .exp-badge.active {
-  background: rgba(21, 128, 61, 0.1) !important;
-  border: 1px solid rgba(21, 128, 61, 0.25) !important;
-  color: #146c34 !important;
+  background: rgba(217, 172, 84, 0.14) !important;
+  border: 1px solid var(--gold-bright) !important;
+  color: var(--gold-bright) !important;           /* the nav's selected gold, >= 5:1 on the tint */
 }
+.exp-badge.active .sx-dot { background: var(--gold-bright); }
+.exp-badge.active .sx-dot::after { border-color: var(--gold-bright); }
 .exp-badge.completed {
   background: var(--bg-subtle) !important;
   border: 1px solid var(--border) !important;
@@ -4501,3 +4503,31 @@ button,input,select,textarea{ font-family:inherit; }
   }
 }
 
+
+
+/* ---- Mobile polish: covers always scale to their column, Active badge + dot sit together ---- */
+.featured-card-preview > :is(img, video) { width: 100% !important; height: 100% !important; object-fit: cover !important; }
+.exp-badge { display: inline-flex !important; align-items: center !important; gap: 8px !important; flex: none !important; white-space: nowrap !important; line-height: 16px !important; }
+.exp-badge .sx-dot { flex: none; margin: 0; }
+@media (max-width: 860px) {
+  .featured-card-preview { aspect-ratio: 16 / 9 !important; min-height: 0 !important; height: auto !important; border-radius: 0 !important; }
+  .card-theme-secureid .featured-card-img,
+  .card-theme-vextaro .featured-card-img { object-fit: contain !important; }
+  .featured-card-content { padding: 20px 16px !important; }
+}
+@media (max-width: 560px) {
+  .exp-header { align-items: flex-start !important; }
+  .exp-header > div { min-width: 0; }
+  .exp-badge { padding: 4px 12px 4px 10px !important; }
+}
+
+/* ---- Videos always show their whole frame, never cropped ---- */
+video { max-width: 100%; }
+.featured-card-preview > video,
+.scan-thumb-img:is(video) { object-fit: contain !important; background: #ffffff; }
+.card-theme-mambo .featured-card-preview { background: #ffffff !important; }
+.card-theme-mambo .featured-card:hover .featured-card-img { transform: none !important; }
+
+/* Playground game card: the recording always shows its whole frame */
+.bd-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #12151c; }
+#lab-birthday-dungeon .sb-showcase-frame { background: #12151c !important; }

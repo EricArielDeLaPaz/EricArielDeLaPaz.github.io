@@ -53,7 +53,6 @@ html[data-view-mode="quick-scan"] .sx-section { padding-top: 64px; padding-botto
 }
 .scan-thumb { display: none; }
 .scan-opt { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; }
-.scan-opt svg { flex: none; }
 .scan-opt:focus-visible { outline: 3px solid var(--gold-bright, #7a5a14); outline-offset: 2px; }
 
 .scan-toggle[data-placement="dock"] .scan-opt {
@@ -117,8 +116,15 @@ html[data-view-mode="quick-scan"] .sx-section { padding-top: 64px; padding-botto
    ============================================================ */
 html[data-view-mode="quick-scan"] :is(.scan-brief, .scan-case)[data-scan-only] { display: grid !important; }
 
+/* Second half of the brief sits under "How I Work": no extra top offset, and the work block above gets less bottom room. */
+.scan-brief.scan-brief-b { padding-top: 0; }
+html[data-view-mode="quick-scan"] #how-i-work { width: 100%; max-width: var(--col-w, 1116px); box-sizing: border-box; margin: 0 auto; padding-top: 32px; padding-bottom: 32px; border-top: 0; }
+html[data-view-mode="quick-scan"] .scan-brief.scan-brief-b { padding-top: 32px; }
+
 .scan-brief {
-  max-width: 880px;
+  /* Same column as Deep Dive (--col-w) on every page and device; the .sx-wrap parent supplies the gutters */
+  width: 100%;
+  max-width: var(--col-w, 1116px);
   margin: 0 auto;
   padding: 112px 0 32px;
   gap: 32px;
@@ -142,32 +148,25 @@ html[data-view-mode="quick-scan"] :is(.scan-brief, .scan-case)[data-scan-only] {
   color: var(--gold) !important;
 }
 
-/* Selected work: one scannable row per case study */
-.scan-work { margin: 0; padding: 0; list-style: none; }
-.scan-work li + li { border-top: 1px solid var(--border-soft, #ede7dc); }
-.scan-work-row {
-  display: grid;
-  grid-template-columns: 160px minmax(0, 1fr) 24px;
-  gap: 20px;
-  align-items: center;
-  margin: 0 -12px;
-  padding: 16px 12px;
-  border-radius: 12px;
-  color: inherit;
-  text-decoration: none;
-  transition: background-color 0.2s ease;
-}
-.scan-work-row:hover, .scan-work-row:focus-visible { background: rgba(154, 116, 40, 0.07); }
-.scan-work-main { display: grid; gap: 4px; }
-.scan-work-main h3 { margin: 0; font: 600 18px/24px 'Plus Jakarta Sans', sans-serif; }
-.scan-work-main p { margin: 0; font-size: 13px; line-height: 20px; }
-.scan-work-main p { font-size: 15px; line-height: 24px; }
-.scan-thumb-img { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; border: 1px solid var(--border, #e2d8c7); border-radius: 12px; }
-.is-light .scan-arrow { justify-self: end; font-size: 20px; line-height: 24px; color: var(--gold) !important; transition: transform 0.2s ease; }
-.scan-work-row:hover .scan-arrow { transform: translateX(4px); }
+/* One shared content column for Quick Scan and Deep Dive: 1180px wrap minus 2 x 32px gutters; 18px gutters on phones, as in Deep Dive. */
+:root { --col-w: 1116px; --col-gutter: 32px; }
+@media (max-width: 720px) { :root { --col-gutter: 18px; } }
+
+/* Selected Works in Quick Scan: the same cards, covers and proportions as Deep Dive, with less to read:
+   role / year, title and the outcome. Long description and tags are Deep Dive only. */
+html[data-view-mode="quick-scan"] #work .featured-desc,
+html[data-view-mode="quick-scan"] #work .featured-tags { display: none !important; }
+html[data-view-mode="quick-scan"] #work .featured-title { margin-bottom: 16px; }
+html[data-view-mode="quick-scan"] #work .featured-outcome-banner { margin: 0 !important; }
+html[data-view-mode="quick-scan"] #work .featured-card-content { justify-content: center !important; }
+/* With less text the covers would shrink; keep them as large as in Deep Dive. */
+@media (min-width: 861px) { html[data-view-mode="quick-scan"] #work .featured-card-preview { min-height: 352px !important; } }
+
+/* About: Mini Eric introduces me (reuses the site's Mini Eric banner) */
+.scan-brief .mini-eric-banner.is-footer.no-rule { margin: 0 !important; padding: 0 !important; max-width: none !important; border-top: 0 !important; }
 
 /* ---------- One short case-study page: the problem, the outcome, one visual ---------- */
-.scan-case { max-width: 880px; margin: 0 auto; padding: 112px 16px 32px; gap: 24px; }
+.scan-case { width: calc(100% - 2 * var(--col-gutter, 32px)); max-width: var(--col-w, 1116px); margin: 0 auto; padding: 112px 0 32px; gap: 24px; }
 .scan-back { justify-self: start; font: 600 14px/20px 'Inter', sans-serif; color: var(--gold-bright, #7c5a1a); text-decoration: none; }
 .scan-back:hover { text-decoration: underline; text-underline-offset: 4px; }
 .scan-figure { margin: 0; }
@@ -186,9 +185,7 @@ html[data-view-mode="quick-scan"] :is(.scan-brief, .scan-case)[data-scan-only] {
 .scan-case .scan-metrics li { padding: 12px 16px; border: 1px solid var(--border-soft, #ede7dc); border-radius: 12px; background: var(--bg, #faf9f6); }
 
 @media (max-width: 720px) {
-  .scan-brief { padding: 96px 16px 32px; gap: 24px; }
-  .scan-work-row { grid-template-columns: 96px minmax(0, 1fr) 24px; gap: 12px; }
-  .scan-work-main h3 { font-size: 16px; line-height: 24px; }
+  .scan-brief { padding: 96px 0 32px; gap: 24px; }
   .scan-case { padding-top: 96px; }
   .scan-card-row { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px; }
   .scan-case .scan-metrics { gap: 8px; }
