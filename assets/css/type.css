@@ -1,0 +1,46 @@
+/* Type roles. Loaded last so display headings win over older per-section rules.
+   Tokens (--font-display / --font-sans / --font-mono) live in style.css. */
+:is(.sx-hero h1, h1.about-title, .cs-hero h1, h1.scan-name, #hero-title,
+  .sx-section h2, .sx-wrap > h2, h2.section-heading, .cs-section h2, h3.featured-title):not(#_):not(#_) {
+  font-family: var(--font-display) !important;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+.sx-page :is(.impact-stat .n, .scan-metrics b, .timeline-table, .exp-meta-line, .role-compare) {
+  font-variant-numeric: tabular-nums;
+}
+.sx-page code { font-family: var(--font-mono); }
+.sx-page .cs-section :is(p, li) { font-size: 16px; line-height: 1.6; }
+
+/* SecureID: two-role comparison card (4-point spacing) */
+.role-compare { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:24px; }
+.role-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; }
+.sx-page .role-card h3 { margin:0 0 12px; font-size:16px; }
+.role-card dl { margin:0; }
+.role-card dl > div { padding:12px 0; border-top:1px solid var(--border); }
+.role-card dt { font:500 12px/16px var(--font-mono); letter-spacing:.04em; text-transform:uppercase; color:var(--gold); }
+.role-card dd { margin:4px 0 0; color:var(--text); font-size:14px; line-height:20px; }
+@media (max-width:720px) { .role-compare { grid-template-columns:minmax(0,1fr); } }
+
+/* Study Buddy video showcase */
+.sbv { margin:24px 0 0; }
+.sbv-frame { position:relative; border:1px solid var(--border); border-radius:12px; overflow:hidden; background:#171322; aspect-ratio:16/10; }
+.sbv video { display:block; width:100%; height:100%; object-fit:cover; }
+.sbv-toggle { position:absolute; right:12px; bottom:12px; min-width:64px; min-height:32px; padding:8px 12px; border:1px solid rgba(255,255,255,.55); border-radius:999px; background:rgba(10,9,8,.82); color:#ece6da; font:600 12px/16px var(--font-sans); cursor:pointer; }
+.sbv-toggle[hidden] { display:none; }
+.sbv figcaption { margin-top:12px; color:var(--text-dim); font-size:14px; line-height:20px; }
+.sbv code { font-size:12px; overflow-wrap:anywhere; }
+.cs-stack { margin:24px 0 0; max-width:68ch; color:var(--text-dim); font-size:14px; line-height:20px; }
+
+/* About / Playground: technical depth */
+.depth-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:24px; }
+.depth-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; }
+.sx-page .depth-card h3 { margin:0 0 8px; font-size:16px; }
+.depth-card p { margin:0; color:var(--text-dim); font-size:14px; line-height:24px; }
+.depth-card .depth-path { margin-top:8px; font:500 12px/20px var(--font-mono); color:var(--gold); }
+#about-experience .experience-list { margin-top:24px; }
+@media (max-width:900px) { .depth-grid { grid-template-columns:minmax(0,1fr); } }
+
+/* Quick Scan keeps its small section label in the UI face, as on the original. */
+html[data-view-mode="quick-scan"] #work-title:not(#_):not(#_):not(#_) { font-family: var(--font-sans) !important; font-weight: 700; }

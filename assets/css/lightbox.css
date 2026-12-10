@@ -44,7 +44,7 @@ html.lb-open { overflow: hidden; }
   height: auto;
   object-fit: contain;
 }
-.lb-cap { margin: 0; padding: 0 8px 4px; font: 500 13px/20px 'Inter', sans-serif; color: #5b5346; }   /* 7.2:1 on white */
+.lb-cap { margin: 0; padding: 0 8px 4px; font: 500 13px/20px var(--font-sans); color: #5b5346; }   /* 7.2:1 on white */
 .lb-cap[hidden] { display: none; }
 
 .lb-close {

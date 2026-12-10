@@ -43,6 +43,16 @@
   }
 
   var mode = initialMode();
+
+  // ?mode= is a one-time instruction. Left in the address bar it would override a later choice on Back or refresh.
+  (function () {
+    try {
+      var url = new URL(window.location.href);
+      if (!url.searchParams.has('mode')) return;
+      url.searchParams.delete('mode');
+      window.history.replaceState(window.history.state, '', url.href);
+    } catch (e) { /* old browser or file:// */ }
+  })();
   root.setAttribute('data-view-mode', mode);
   // Hide <main> until tagging is done so scan loads never flash the long page.
   if (mode === SCAN) root.setAttribute('data-scan-pending', '');
@@ -52,11 +62,11 @@
   // Every line restates something already on the page it summarises.
   var CASES = {
     'Study Buddy': {
-      line: 'A desktop focus companion, shipped on 3 operating systems.',
+      line: 'A desktop focus companion with installers for 3 operating systems.',
       img: 'study-buddy.png',
       alt: 'Study Buddy desktop focus companion',
       problem: 'I kept drifting to YouTube mid-study and wanted gentle help with focus and breaks, not a screen lock.',
-      result: 'Working installers for Windows, Mac and Linux, used daily to find edge cases.',
+      result: 'Working installers for Windows, Mac and Linux, used daily to find edge cases. Designed in Figma; built with AI-assisted React, TypeScript and Electron.',
       metrics: [['~14 hrs', 'build time'], ['40+', 'commits'], ['3', 'OS installers']]
     },
     'SecureID': {
@@ -65,23 +75,15 @@
       alt: 'SecureID identity verification platform',
       problem: 'The first analyst screen showed every action at once, slowing edge-case review, while end users needed one calm job per screen.',
       result: 'Review cut to three actions (Reject, Escalate, Approve) on one shared system.',
-      metrics: [['2', 'interfaces'], ['3', 'review actions'], ['4', 'personas']]
-    },
-    'DevTective': {
-      line: 'A gamified coding-education concept that treats every bug as a case.',
-      img: 'devtective.png',
-      alt: 'DevTective gamified coding education app',
-      problem: '5–15% of people who start a free coding course never finish it.',
-      result: 'Three personas and hi-fi wireframes, ready for usability testing.',
-      metrics: [['5–15%', 'never finish'], ['3', 'personas'], ['Hi-fi', 'wireframes']]
+      metrics: [['2', 'interfaces'], ['1', 'token system'], ['3', 'review actions']]
     },
     'Vextaro': {
       line: 'A luxury formalwear rental app with a fit-confirmation step.',
       img: 'vextaro.png',
       alt: 'Vextaro formalwear rental app',
       problem: "Renters can't try garments on before they ship, so fit uncertainty blocks booking.",
-      result: 'A fit-confirmation checkpoint in booking; all 15 WCAG 2.2 AA checks pass.',
-      metrics: [['15/15', 'WCAG AA checks'], ['7', 'IA sections'], ['35', 'component variants']]
+      result: 'A fit-confirmation checkpoint in booking. 15 WCAG 2.2 AA checks audited: 7 passed initially, 5 failures fixed (secondary text went from 4.29:1 to 8.31:1 at the token level), 3 notes documented.',
+      metrics: [['7 + 5 + 3', 'AA checks: passed, fixed, noted'], ['9', 'components'], ['35', 'variants']]
     },
     'Honda of Clear Lake': {
       line: 'A heuristic usability audit with a ranked fix list.',
@@ -433,6 +435,27 @@
     root.removeAttribute('data-scan-pending');
     window.dispatchEvent(new CustomEvent('viewmodechange', { detail: { mode: mode } }));
   }
+
+  /* New tabs do not reliably inherit sessionStorage, so internal page links carry the current mode with them. */
+  function carryMode(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || a.getAttribute('href').charAt(0) === '#') return;
+    try {
+      var url = new URL(a.href);
+      if (url.origin !== window.location.origin || !/(\.html|\/)$/.test(url.pathname) || /\/mambo-database\//.test(url.pathname)) return;
+      url.searchParams.set('mode', mode === SCAN ? 'scan' : 'deep');
+      a.href = url.href;
+    } catch (err) { /* leave the link as it is */ }
+  }
+  ['pointerdown', 'keydown', 'contextmenu', 'click'].forEach(function (type) {
+    document.addEventListener(type, carryMode, true);
+  });
+
+  // A page restored by the Back button keeps its old view; bring it up to the latest choice.
+  window.addEventListener('pageshow', function (e) {
+    var s = e.persisted ? store(true) : null;
+    if (s) setMode(s, true);
+  });
 
   window.PortfolioScan = {
     setMode: function (m) { setMode(m); },

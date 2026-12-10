@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vextaro — Internship Capstone · Eric Ariel De La Paz</title>
-<meta name="description" content="A token-based design system, research-backed IA, a high-fidelity prototype, and an engineering hand-off for a men's luxury formalwear rental app, built during a UX/UI design internship.">
+<title>Vextaro — Design System &amp; Checkout UX Case Study | Eric Ariel De La Paz</title>
+<meta name="description" content="A token-based design system, research-backed IA, a high-fidelity prototype, and an engineering hand-off for a men's luxury formalwear rental app, built during a UI/UX design internship.">
 <link rel="canonical" href="https://ericarieldelapaz.tech/case-studies/vextaro.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Vextaro — Internship Capstone · Eric Ariel De La Paz">
-<meta property="og:description" content="A token-based design system, research-backed IA, a high-fidelity prototype, and an engineering hand-off for a men's luxury formalwear rental app, built during a UX/UI design internship.">
+<meta property="og:title" content="Vextaro — Design System &amp; Checkout UX Case Study | Eric Ariel De La Paz">
+<meta property="og:description" content="A token-based design system, research-backed IA, a high-fidelity prototype, and an engineering hand-off for a men's luxury formalwear rental app, built during a UI/UX design internship.">
 <meta property="og:url" content="https://ericarieldelapaz.tech/case-studies/vextaro.html">
 <meta property="og:image" content="https://ericarieldelapaz.tech/assets/images/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,13 +17,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="../assets/css/scroll.css?v=2.4">
-<link rel="stylesheet" href="../assets/css/cursor.css?v=1.0">
-<link rel="stylesheet" href="../assets/css/scan-mode.css?v=1.0">
-<link rel="stylesheet" href="../assets/css/xray.css?v=1.3">
+<link rel="stylesheet" href="../assets/css/style.css?v=3">
+<link rel="stylesheet" href="../assets/css/scroll.css?v=3.1">
+<link rel="stylesheet" href="../assets/css/cursor.css?v=2.0">
+<link rel="stylesheet" href="../assets/css/scan-mode.css?v=2.0">
+<link rel="stylesheet" href="../assets/css/xray.css?v=2.0">
 <link rel="stylesheet" href="../assets/css/lightbox.css?v=1.0">
-<script src="../assets/js/scan-mode.js?v=1.0"></script>
+<script src="../assets/js/scan-mode.js?v=2.2"></script>
 <link rel="stylesheet" href="../assets/css/vextaro-stageshow.css?v=2.2">
 <style>
 :root{ --accent:var(--vextaro); }
@@ -42,17 +42,17 @@
 .ai-tools-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:16px 0; }
 .ai-card{ border:1px solid var(--border); border-radius:var(--radius-sm); padding:16px; background:var(--card); }
 .ai-badge{ display:inline-block; font-size:11px; text-transform:uppercase; font-weight:700; letter-spacing:0.05em; color:var(--accent,var(--gold-bright)); margin-bottom:8px; }
-.ai-card h3{ font-size:15px; margin:0 0 6px; color:var(--text); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+.ai-card h3{ font-size:15px; margin:0 0 6px; color:var(--text); font-family: var(--font-sans); }
 .ai-card p{ font-size:13px; line-height:1.5; color:var(--text-dim); margin:0; }
 .ai-lesson-box{ border:1px solid rgba(239,68,68,0.3); background:rgba(239,68,68,0.05); border-radius:var(--radius-sm); padding:14px 18px; margin-top:14px; }
 .ai-lesson-box h4{ margin:0 0 6px; font-size:14px; color:#a61f1f; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
 .ai-lesson-box p{ margin:0; font-size:13px; line-height:1.55; color:var(--text-dim); }
 .reflection-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:16px 0; }
 .reflection-card{ border:1px solid var(--border); border-radius:var(--radius-sm); padding:16px; background:var(--card); }
-.reflection-card h3{ font-size:15px; margin:0 0 6px; color:var(--accent,var(--gold-bright)); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+.reflection-card h3{ font-size:15px; margin:0 0 6px; color:var(--accent,var(--gold-bright)); font-family: var(--font-sans); }
 .reflection-card p{ font-size:13px; line-height:1.5; color:var(--text-dim); margin:0; }
 .challenge-box{ border:1px solid var(--border); border-left:3px solid var(--accent,var(--gold-bright)); border-radius:var(--radius-sm); padding:16px 20px; background:var(--card); margin-top:16px; }
-.challenge-box h3{ font-size:16px; margin:0 0 8px; color:var(--text); font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+.challenge-box h3{ font-size:16px; margin:0 0 8px; color:var(--text); font-family: var(--font-sans); }
 .challenge-box p{ font-size:13.5px; line-height:1.6; color:var(--text-dim); margin:0 0 8px; }
 .challenge-box p:last-child{ margin-bottom:0; }
 @media (max-width:768px){
@@ -62,9 +62,10 @@
 </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
   <!-- Analytics (Microsoft Clarity) loads only after the visitor accepts. See assets/js/consent.js -->
-  <script src="../assets/js/consent.js?v=1.0" defer></script>
+  <script src="../assets/js/consent.js?v=2.0" defer></script>
+  <link rel="stylesheet" href="../assets/css/type.css?v=3">
 </head>
 <body class="sx-page sx-case is-light" data-case-study="Vextaro" data-accent="vextaro">
 
@@ -149,7 +150,7 @@
       <a target="_blank" rel="noopener" href="../assets/Vextaro_Impact_Project.pdf"><span>View 7-Slide Capstone Deck (PDF) <svg class="sx-btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="14" x="3" y="3" rx="2"/><path d="M3 12h18"/><path d="m12 17-3 4h6l-3-4"/></svg></span></a>
     </div>
     <dl class="cs-meta">
-      <div><dt>Role</dt><dd>UX/UI Design Intern</dd></div>
+      <div><dt>Role</dt><dd>UI/UX Design Intern</dd></div>
       <div><dt>Team</dt><dd>Flyrank AI</dd></div>
       <div><dt>Status</dt><dd>Completed</dd></div>
       <div><dt>Tools</dt><dd>Figma, Claude</dd></div>
@@ -158,11 +159,174 @@
 
   <section class="cs-body container">
     <div class="cs-section">
-      <h2>Fit anxiety, not selection</h2>
-      <ul><li>10+ competitive audits and desk research (reviews, return rates)</li><li>Renters wanted a second opinion on fit, not more options</li><li>An outfit is a connected system, so fit became the product opportunity</li></ul>
+      <h2>Executive impact &amp; system architecture</h2>
+      <p>One token-based system under the whole rental and checkout flow, with the fixes made where every screen inherits them.</p>
+      <div class="impact-grid system-metrics">
+        <div class="impact-stat"><div class="n">50%+</div><div class="stat-title">Fewer UI elements</div><div class="l">Components and styles consolidated into one library</div></div>
+        <div class="impact-stat"><div class="n">9 / 35</div><div class="stat-title">Components / variants</div><div class="l">Built on a 4-color semantic token palette</div></div>
+        <div class="impact-stat"><div class="n">5</div><div class="stat-title">WCAG 2.2 AA fixes</div><div class="l">Token and component level; secondary text 4.29:1 → 8.31:1</div></div>
+      </div>
+      <ul>
+        <li><strong>Token architecture:</strong> Figma variables map raw hex values to semantic roles (surface, brand, text, interactive states), so one rebind updates every component that uses it.</li>
+        <li><strong>Accessibility:</strong> 15 checks audited: 7 passed initially, 5 failures fixed, 3 notes documented.</li>
+        <li><strong>Automation:</strong> Scripter scripts (JavaScript, Figma Plugin API) assembled screens from master components. When an AI-written script crashed on <code>figma.createAutoLayout</code>, I debugged it and replaced the call with a <code>createFrame</code> helper.</li>
+      </ul>
     </div>
 
-    
+    <div class="cs-section">
+      <h2>Fit anxiety, not selection</h2>
+      <p>10+ competitive audits and desk research (reviews, return rates) showed renters wanted a second opinion on fit, not more options. An outfit is a connected system, so fit became the product opportunity.</p>
+      <div class="cs-figure-row cols-2">
+        <figure><a class="cs-zoom" href="../assets/images/case-studies/vextaro/Marcus.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/vextaro/Marcus.png" alt="Persona card for Marcus, the primary Vextaro persona" loading="lazy"></a><figcaption>Marcus, primary persona: high style expectations, low sizing tolerance.</figcaption></figure>
+        <figure><a class="cs-zoom" href="../assets/images/case-studies/vextaro/Emotional%20Journey%20Map.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/vextaro/Emotional%20Journey%20Map.png" alt="Emotional journey map for Marcus across the rental experience" loading="lazy"></a><figcaption>Emotional journey map: pinpointing anxiety spikes at fit submission and unboxing.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-split">
+        <div class="cs-split-text">
+          <h2>From complaint to checkpoint</h2>
+                <div class="reasoning-chain compact">
+                  <div class="chain-step">
+                    <span class="k">I learned</span>
+                    <span class="v">No competitor offered a human-backed fit check before checkout; reviews named the gap.</span>
+                  </div>
+                  <div class="chain-step">
+                    <span class="k">So I changed</span>
+                    <span class="v">A specialist fit-confirmation checkpoint in booking, plus a 7-section IA and 3 annotated flows (primary, onboarding, recovery).</span>
+                  </div>
+                  <div class="chain-step">
+                    <span class="k">Evaluated via</span>
+                    <span class="v">Cognitive walkthroughs confirming the checkpoint is reachable across primary booking and recovery flows without dead ends.</span>
+                  </div>
+                </div>
+        </div>
+        <div class="cs-split-media">
+          <div class="cs-figure-row flex" style="--h:320px">
+          <figure><a class="cs-zoom" href="../assets/images/case-studies/vextaro/fit-check%20wireframe.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/vextaro/fit-check%20wireframe.png" alt="Wireframe of onboarding step 2 of 4, add your measurements, with a link to find a nearby measuring specialist" loading="lazy"></a><figcaption>Onboarding step 2 of 4: add measurements, or find a nearby measuring specialist.</figcaption></figure>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <h2>High-fidelity screens prototype</h2>
+      <p>From welcome to checkout, built on the token system: onboarding with a fit quiz, occasion-first discovery, rent-or-buy product pages with a sticky action bar, and verified cart checkout.</p>
+      <div class="stageshow-mount vextaro-stageshow-hifi" data-demo="vextaro-hifi"></div>
+    </div>
+
+    <div class="cs-section">
+      <h2>Accessibility pass, fixed at the token level</h2>
+      <p>15 checks against WCAG 2.2 AA: 7 passed initially, 5 failures fixed (text contrast, color-only selection, link target size, focus states, form errors), 3 notes documented.</p>
+      <div class="reasoning-chain compact">
+        <div class="chain-step">
+          <span class="k">I discovered</span>
+          <span class="v">The disabled gray (#8C8C8C) on the default surface (#1C2B3A) measured 4.29:1, under the 4.5:1 minimum, and was reused for 12px secondary labels.</span>
+        </div>
+        <div class="chain-step">
+          <span class="k">So I changed</span>
+          <span class="v">Added a color/text/secondary token (#B3C7DA, 8.31:1) and rebound it once instead of screen by screen. Separately, padded 16px text-link rows to 40px.</span>
+        </div>
+        <div class="chain-step">
+          <span class="k">Evaluated via</span>
+          <span class="v">Contrast calculated from token hex values with the WCAG relative-luminance formula.</span>
+        </div>
+      </div>
+      <div class="cs-figure-row cols-1">
+        <figure><a class="cs-zoom" href="../assets/images/case-studies/vextaro/ui-accessibility-audit.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/vextaro/ui-accessibility-audit.png" alt="Vextaro accessibility audit table: 15 checks with result, evidence and fix" loading="lazy"></a><figcaption>Accessibility audit table: 15 WCAG 2.2 AA checks documented with specific token-level resolutions.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <h2>Engineering hand-off</h2>
+      <p>Five key screens carry numbered redlines, responsive behavior and edge cases, alongside a component index and 1x to 3x asset exports.</p>
+      <div class="cs-figure-row cols-2">
+        <figure><a class="cs-zoom" href="../assets/images/case-studies/vextaro/handoff-annotated-product.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/vextaro/handoff-annotated-product.png" alt="Annotated Vextaro product page with numbered markers and a table of size, spacing, behavior and edge cases" loading="lazy"></a><figcaption>Product page spec: numbered markers, spacing, behavior, and edge cases.</figcaption></figure>
+        <figure><a class="cs-zoom" href="../assets/images/case-studies/vextaro/handoff-annotated-fit-check.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/vextaro/handoff-annotated-fit-check.png" alt="Annotated Vextaro AI fit check screen with a table of size, spacing and behavior" loading="lazy"></a><figcaption>Fit check spec: AI estimate is labeled, correctable, and never a single point of failure.</figcaption></figure>
+      </div>
+      <div class="cs-figure-row cols-1">
+        <figure><a class="cs-zoom" href="../assets/images/case-studies/vextaro/handoff-component-index.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/vextaro/handoff-component-index.png" alt="Vextaro component index table: component, variants, states, usage" loading="lazy"></a><figcaption>Component index: variant architecture and state usage guidelines.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <h2>Information architecture &amp; recovery flows</h2>
+      <p>Seven sections cover catalog, fitting and booking. The recovery flow escalates a sizing mismatch to a specialist.</p>
+      <div class="cs-figure-row cols-1">
+        <figure><a class="cs-zoom" href="../assets/images/case-studies/vextaro/IA.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/vextaro/IA.png" alt="Vextaro seven-section information architecture" loading="lazy"></a><figcaption>Information architecture: 7 core product sections mapping the renter journey.</figcaption></figure>
+      </div>
+      <div class="cs-figure-row cols-1" style="margin-top: 16px;">
+        <figure><a class="cs-zoom" href="../assets/images/case-studies/vextaro/recovery%20flow.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/vextaro/recovery%20flow.png" alt="Vextaro recovery user flow with escalation" loading="lazy"></a><figcaption>Recovery user flow: handling sizing mismatches with specialist escalation.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-split" style="--split: 1fr; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center;">
+        <div class="cs-split-text">
+          <h2>Measurements, sized the way clothes are</h2>
+          <p>Plus and minus steppers replace typing: eight measurements, each stepping the way that item is sized (1 inch, 0.5 for neck and shoe, 1/8 for hat).</p>
+        </div>
+        <div class="cs-split-media" style="overflow: visible; width: 100%; display: flex; justify-content: center;">
+          <div class="stageshow-mount vextaro-stageshow-measurements" data-demo="vextaro-measurements" style="width: 100%; min-height: 700px; display: flex; justify-content: center;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <div class="cs-split" style="--split: 1fr; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center;">
+        <div class="cs-split-text">
+          <h2>An AI fit estimate, as a concept</h2>
+          <p>Vextaro has no automated sizing today. I designed a labeled concept to test whether transparency, not authority, earns trust. It has not been tested with renters, so trust is still a hypothesis.</p>
+          <div class="reasoning-chain compact">
+            <div class="chain-step">
+              <span class="k">I learned</span>
+              <span class="v">Renters distrust automated sizing when presented as definitive truth; wrong sizes for milestone events carry high emotional stakes.</span>
+            </div>
+            <div class="chain-step">
+              <span class="k">So I changed</span>
+              <span class="v">Labeled the recommendation as an "AI estimate" with confidence scores, transparent rationale ("Why this size?"), and an escape hatch to specialist review.</span>
+            </div>
+          </div>
+        </div>
+        <div class="cs-split-media" style="overflow: visible; width: 100%; display: flex; justify-content: center;">
+          <div class="stageshow-mount vextaro-stageshow-cart" data-demo="vextaro-cart" style="width: 100%; display: flex; justify-content: center;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-section">
+      <h2>Designed for the unhappy path</h2>
+      <p>Catalog, cart and wardrobe have 9 loading, empty and error states wired into the prototype, including offline retry, filter reset, reservation expiry and payment retry.</p>
+    </div>
+
+    <div class="cs-section">
+      <h2>AI integration log: three time-savers, one failure</h2>
+      <p>I used Claude and Scripter scripts for repetitive production work, then checked the output by hand.</p>
+      
+      <div class="ai-tools-grid">
+        <div class="ai-card">
+          <span class="ai-badge">Time-Saver 1</span>
+          <h3>Assemble screens from components</h3>
+          <p>A script assembled 4 views and 9 state screens from master components; I design-QA’d every one.</p>
+        </div>
+        <div class="ai-card">
+          <span class="ai-badge">Time-Saver 2</span>
+          <h3>Semantic layer renaming for hand-off</h3>
+          <p>Consistent layer names across the file, so developers get a readable frame tree.</p>
+        </div>
+        <div class="ai-card">
+          <span class="ai-badge">Time-Saver 3</span>
+          <h3>Automated token contrast audit</h3>
+          <p>Claude calculated contrast from token hex values and exposed the 4.29:1 secondary text.</p>
+        </div>
+      </div>
+
+      <div class="ai-lesson-box">
+        <h4><span class="alert-icon">⚠</span> The Failed Prompt &amp; Technical Lesson</h4>
+        <p><code>figma.createAutoLayout</code> is not part of the Plugin API, and the generated script crashed on it. <strong>Lesson:</strong> test automation on isolated sandbox frames before running it file-wide.</p>
+      </div>
+    </div>
+
     <div class="cs-section">
       <h2>Eight weeks: from blank canvas to engineering hand-off</h2>
       <p>I structured the 8-week capstone around staged milestones, collaborating with Claude and custom tooling each week:</p>
@@ -186,245 +350,13 @@
     </div>
 
     <div class="cs-section">
-      <h2>Marcus and his journey</h2>
-      <p>Built from desk research: competitor reviews, return-rate data, style guides.</p>
-      <div class="cs-figure-row cols-2">
-        <figure><a class="cs-zoom" href="../assets/images/case-studies/vextaro/Marcus.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/vextaro/Marcus.png" alt="Persona card for Marcus, the primary Vextaro persona" loading="lazy"></a><figcaption>Marcus, primary persona: high style expectations, low sizing tolerance.</figcaption></figure>
-        <figure><a class="cs-zoom" href="../assets/images/case-studies/vextaro/Emotional%20Journey%20Map.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/vextaro/Emotional%20Journey%20Map.png" alt="Emotional journey map for Marcus across the rental experience" loading="lazy"></a><figcaption>Emotional journey map: pinpointing anxiety spikes at fit submission and unboxing.</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="cs-section">
-      <div class="cs-split">
-        <div class="cs-split-text">
-          <h2>From complaint to checkpoint</h2>
-                <div class="reasoning-chain compact">
-                  <div class="chain-step">
-                    <span class="k">I learned</span>
-                    <span class="v">No competitor offered a human-backed fit check before checkout; reviews named the gap.</span>
-                  </div>
-                  <div class="chain-step">
-                    <span class="k">So I changed</span>
-                    <span class="v">A specialist fit-confirmation checkpoint in booking, plus a 7-section IA and 3 annotated flows (primary, onboarding, recovery with escalation).</span>
-                  </div>
-                  <div class="chain-step">
-                    <span class="k">Evaluated via</span>
-                    <span class="v">Cognitive walkthroughs confirming the checkpoint is reachable across primary booking and recovery flows without dead ends.</span>
-                  </div>
-                </div>
-        </div>
-        <div class="cs-split-media">
-          <div class="cs-figure-row flex" style="--h:320px">
-          <figure><a class="cs-zoom" href="../assets/images/case-studies/vextaro/fit-check%20wireframe.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/vextaro/fit-check%20wireframe.png" alt="Wireframe of onboarding step 2 of 4, add your measurements, with a link to find a nearby measuring specialist" loading="lazy"></a><figcaption>Onboarding step 2 of 4: add measurements, or find a nearby measuring specialist.</figcaption></figure>
-        </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="cs-section">
-      <h2>Information architecture &amp; recovery flows</h2>
-      <p>I structured a 7-section information architecture to organize formalwear cataloging, fitting appointments, and booking milestones, paired with a dedicated recovery user flow with specialist escalation paths.</p>
-      <div class="cs-figure-row cols-1">
-        <figure><a class="cs-zoom" href="../assets/images/case-studies/vextaro/IA.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/vextaro/IA.png" alt="Vextaro seven-section information architecture" loading="lazy"></a><figcaption>Information architecture: 7 core product sections mapping the renter journey.</figcaption></figure>
-      </div>
-      <div class="cs-figure-row cols-1" style="margin-top: 16px;">
-        <figure><a class="cs-zoom" href="../assets/images/case-studies/vextaro/recovery%20flow.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/vextaro/recovery%20flow.png" alt="Vextaro recovery user flow with escalation" loading="lazy"></a><figcaption>Recovery user flow: handling sizing mismatches with specialist escalation.</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="cs-section">
-      <h2>High-fidelity screens prototype</h2>
-      <p>From welcome to checkout, built on the token system: onboarding with a fit quiz, occasion-first discovery, rent-or-buy product pages with a sticky action bar, and verified cart checkout.</p>
-      <div class="stageshow-mount vextaro-stageshow-hifi" data-demo="vextaro-hifi"></div>
-    </div>
-
-    <div class="cs-section">
-      <div class="cs-split" style="--split: 1fr; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center;">
-        <div class="cs-split-text">
-          <h2>Measurements, sized the way clothes are</h2>
-          <p>A measurements editor replaces typing numbers. Each field steps the way that item is actually sized.</p>
-          <ul>
-            <li>Eight measurements: height, chest, neck, sleeve, waist, inseam, shoe size, hat size</li>
-            <li>Steps of 1 inch, 0.5 for neck and shoe size, 1/8 for hat size</li>
-            <li>Minus and plus buttons with a clear Cancel and Confirm</li>
-          </ul>
-        </div>
-        <div class="cs-split-media" style="overflow: visible; width: 100%; display: flex; justify-content: center;">
-          <div class="stageshow-mount vextaro-stageshow-measurements" data-demo="vextaro-measurements" style="width: 100%; min-height: 700px; display: flex; justify-content: center;"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="cs-section">
-      <div class="cs-split" style="--split: 1fr; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center;">
-        <div class="cs-split-text">
-          <h2>An AI fit estimate, as a concept</h2>
-          <p>Vextaro has no automated AI sizing today. I designed one as a labeled concept to explore how algorithmic suggestions can build user trust through transparency rather than unearned authority.</p>
-          <div class="reasoning-chain compact">
-            <div class="chain-step">
-              <span class="k">I learned</span>
-              <span class="v">Renters distrust automated sizing when presented as definitive truth; wrong sizes for milestone events carry high emotional stakes.</span>
-            </div>
-            <div class="chain-step">
-              <span class="k">So I changed</span>
-              <span class="v">Labeled the recommendation as an "AI estimate" with confidence scores, transparent rationale ("Why this size?"), and an escape hatch to specialist review.</span>
-            </div>
-            <div class="chain-step">
-              <span class="k">Evaluated via</span>
-              <span class="v">Flow walkthroughs ensuring renters can edit measurements or request human specialist confirmation at any stage without dead ends.</span>
-            </div>
-          </div>
-        </div>
-        <div class="cs-split-media" style="overflow: visible; width: 100%; display: flex; justify-content: center;">
-          <div class="stageshow-mount vextaro-stageshow-cart" data-demo="vextaro-cart" style="width: 100%; display: flex; justify-content: center;"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="cs-section">
-      <h2>Designed for the unhappy path</h2>
-      <p>Catalog, cart, and wardrobe each have dedicated loading, empty, and error states so no user journey ends at a dead-end blank screen:</p>
-      <ul>
-        <li><strong>Catalog states:</strong> Skeleton shimmer loading, zero-results filter reset, and API network failure with offline retry.</li>
-        <li><strong>Cart &amp; Wardrobe states:</strong> Empty garment shelf with direct CTA to occasion-based browsing, reserved-item expiration timer, and payment retry.</li>
-        <li><strong>Prototype coverage:</strong> All 9 states wired into a clickable high-fidelity Figma flow: welcome, quiz, occasion home, filtered catalog, product details, fit-check, and cart.</li>
-      </ul>
-    </div>
-
-    <div class="cs-section">
-      <h2>Accessibility pass, fixed at the token level</h2>
-      <p>I computed contrast from token hex values, then audited 15 checks against WCAG 2.2 AA standards: 7 passed initially, 5 were resolved at the token level, and 3 engineering edge cases were documented.</p>
-      <div class="reasoning-chain compact">
-        <div class="chain-step">
-          <span class="k">I discovered</span>
-          <span class="v">Disabled gray (#9CA3AF) on white produced a 4.29:1 contrast ratio, failing WCAG 2.2 AA (4.5:1 minimum) when reused for secondary labels.</span>
-        </div>
-        <div class="chain-step">
-          <span class="k">So I changed</span>
-          <span class="v">Created a dedicated secondary-text token (#52525B at 8.31:1 ratio) and expanded interactive row heights from 16px to 40px touch targets.</span>
-        </div>
-        <div class="chain-step">
-          <span class="k">Evaluated via</span>
-          <span class="v">Automated hex-to-contrast calculations across all token variables and component states.</span>
-        </div>
-      </div>
-      <div class="cs-figure-row cols-1">
-        <figure><a class="cs-zoom" href="../assets/images/case-studies/vextaro/ui-accessibility-audit.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/vextaro/ui-accessibility-audit.png" alt="Vextaro accessibility audit table: 15 checks with result, evidence and fix" loading="lazy"></a><figcaption>Accessibility audit table: 15 WCAG 2.2 AA checks documented with specific token-level resolutions.</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="cs-section">
-      <h2>Engineering hand-off</h2>
-      <p>The final design deliverable is an engineering hand-off specification package built so developers can implement screens without ambiguity. Five key screens are annotated with numbered redlines, responsive behavior, and edge cases:</p>
-      <div class="cs-figure-row cols-2">
-        <figure><a class="cs-zoom" href="../assets/images/case-studies/vextaro/handoff-annotated-product.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/vextaro/handoff-annotated-product.png" alt="Annotated Vextaro product page with numbered markers and a table of size, spacing, behavior and edge cases" loading="lazy"></a><figcaption>Product page spec: numbered markers, spacing, behavior, and edge cases.</figcaption></figure>
-        <figure><a class="cs-zoom" href="../assets/images/case-studies/vextaro/handoff-annotated-fit-check.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/vextaro/handoff-annotated-fit-check.png" alt="Annotated Vextaro AI fit check screen with a table of size, spacing and behavior" loading="lazy"></a><figcaption>Fit check spec: AI estimate is labeled, correctable, and never a single point of failure.</figcaption></figure>
-      </div>
-      <ul>
-        <li><strong>Annotated screens:</strong> Product page, fit check, measurements editor, sign-in (with error state), and cart checkout.</li>
-        <li><strong>Component index:</strong> Comprehensive table documenting 9 master components and 35 variants with interaction guidelines.</li>
-        <li><strong>Production asset exports:</strong> Vector SVGs and raster PNGs configured at 1x, 2x, and 3x densities.</li>
-        <li><strong>Prototype QA:</strong> Complete navigation flow validated with zero dead-ends or broken transitions across all branches.</li>
-        <li><strong>Documented edge cases:</strong> Open architectural decisions explicitly logged in Figma for engineering review.</li>
-      </ul>
-      <div class="cs-figure-row cols-1">
-        <figure><a class="cs-zoom" href="../assets/images/case-studies/vextaro/handoff-component-index.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/vextaro/handoff-component-index.png" alt="Vextaro component index table: component, variants, states, usage" loading="lazy"></a><figcaption>Component index: variant architecture and state usage guidelines.</figcaption></figure>
-      </div>
-    </div>
-
-    
-    <div class="cs-section">
-      <h2>AI integration log: Three scripts that saved hours, one that taught me more</h2>
-      <p>Rather than letting AI generate arbitrary designs, I wrote Scripter scripts (JavaScript via the Figma Plugin API) and directed Claude to automate repetitive, error-prone production tasks:</p>
-      
-      <div class="ai-tools-grid">
-        <div class="ai-card">
-          <span class="ai-badge">Time-Saver 1</span>
-          <h3>Assemble screens from components</h3>
-          <p>Wrote a Scripter script to programmatically assemble 4 new views and 9 state screens directly from master components, followed by manual design QA on every screen.</p>
-        </div>
-        <div class="ai-card">
-          <span class="ai-badge">Time-Saver 2</span>
-          <h3>Semantic layer renaming for hand-off</h3>
-          <p>Automated consistent layer naming across the entire file so developers receive clean, semantic frame trees without hours of manual renaming.</p>
-        </div>
-        <div class="ai-card">
-          <span class="ai-badge">Time-Saver 3</span>
-          <h3>Automated token contrast audit</h3>
-          <p>Extracted token hex values into Claude to calculate WCAG contrast ratios. Exposed a failing light-mode secondary text value (4.29:1) and resolved it at the token level (8.31:1).</p>
-        </div>
-      </div>
-
-      <div class="ai-lesson-box">
-        <h4><span class="alert-icon">⚠</span> The Failed Prompt &amp; Technical Lesson</h4>
-        <p>An AI-generated script called <code>figma.createAutoLayout</code>, which does not exist in the Figma Plugin API, causing a runtime crash. I diagnosed the error, debugged the script, and replaced it with a custom <code>createFrame</code> helper. <strong>Lesson:</strong> Always test automation scripts on isolated sandbox frames before running them globally.</p>
-      </div>
-    </div>
-
-    <div class="cs-section">
-      <h2>A system built to scale</h2>
-      <p>Rather than designing disconnected mockups, I established a centralized Figma token architecture to ensure consistency, accessibility, and smooth developer handoff across the entire rental experience:</p>
-      
-      <div class="impact-grid system-metrics">
-        <div class="impact-stat">
-          <div class="n">50%+</div>
-          <div class="stat-title">Component Consolidation</div>
-          <div class="l">Cut 24 redundant styles into 9 master components with 35 interactive variants</div>
-        </div>
-        <div class="impact-stat">
-          <div class="n">15 / 15</div>
-          <div class="stat-title">WCAG 2.2 AA Audited</div>
-          <div class="l">Zero contrast failures; secondary text resolved at 8.31:1 ratio across all tokens</div>
-        </div>
-        <div class="impact-stat">
-          <div class="n">3 Flows</div>
-          <div class="stat-title">Zero-Dead-End Recovery</div>
-          <div class="l">Dedicated escalation paths for fit mismatches, date conflicts, and measurement overrides</div>
-        </div>
-      </div>
-
-      <div class="system-takeaways">
-        <ul>
-          <li><strong>Token hierarchy:</strong> Centralized Figma variables mapping primitive hex values to semantic roles (surface, brand, text, interactive states) across light and dark contexts.</li>
-          <li><strong>Interactive variants:</strong> Standardized states (default, hover, active, focus, error, disabled) across bottom sheets, occasion selector chips, and sticky booking bars.</li>
-          <li><strong>Production-ready handoff:</strong> Complete component index paired with numbered spatial redlines so frontend engineers can build without guesswork.</li>
-        </ul>
-      </div>
-    </div>
-
-
-    
-    <div class="cs-section">
-      <h2>Three learnings and one hard problem</h2>
+      <h2>What I took from it, and what is next</h2>
       <div class="reflection-grid">
-        <div class="reflection-card">
-          <h3>1. Fix it at the token level</h3>
-          <p>A single contrast fix in a token corrected every component and variant across light and dark modes.</p>
-        </div>
-        <div class="reflection-card">
-          <h3>2. AI builds fast, I decide</h3>
-          <p>Exercised strict editorial restraint: rejected an arbitrary AI type-scale rescale, rejected a full-width Swap button, and rejected synthetic AI imagery in favor of real curation.</p>
-        </div>
-        <div class="reflection-card">
-          <h3>3. Design the unhappy path</h3>
-          <p>Uncertain, slow-loading, and error correction states matter as much as the happy path.</p>
-        </div>
+        <div class="reflection-card"><h3>1. Fix it at the token level</h3><p>One token rebind corrected every component that used the failing color.</p></div>
+        <div class="reflection-card"><h3>2. AI builds fast, I decide</h3><p>I rejected an arbitrary AI type rescale, a full-width Swap button and synthetic AI imagery.</p></div>
+        <div class="reflection-card"><h3>3. Design the unhappy path</h3><p>Uncertain, loading and error states matter as much as the happy path.</p></div>
       </div>
-      <div class="challenge-box">
-        <h3>The Hard Problem: Trust as a design hypothesis</h3>
-        <p><strong>Challenge:</strong> Making an AI fit estimate trustworthy in a conceptual prototype without an active production machine learning model.</p>
-        <p><strong>Solution:</strong> Clearly labeled the recommendation as an "AI estimate", exposed transparent reasoning ("Why this size?"), and provided immediate manual escape hatches (Edit measurements, Not my size, Ask a specialist). Because it is not yet tested in live production, trust remains a rigorous design hypothesis to be validated with real renters.</p>
-      </div>
-    </div>
-
-    <div class="cs-section">
-      <h2>Production readiness & next steps</h2>
-      <p>With the core token architecture, accessibility audit, and engineering handoff completed, the project is structured for production implementation. Next steps for the engineering rollout:</p>
-      <ul>
-        <li><strong>Engineering alignment:</strong> Review open edge-case decisions in Figma (such as dynamic sticky-bar size display vs. unconfirmed fit lock at checkout).</li>
-        <li><strong>Token compilation:</strong> Export Figma variables into design token JSON / CSS custom properties for direct ingestion into the frontend codebase.</li>
-        <li><strong>Post-launch usability testing:</strong> Track checkout drop-off rates on the specialist fit checkpoint to validate reduction in fit-related rental returns.</li>
-      </ul>
+      <p><strong>Next:</strong> settle the open edge cases with engineering, export variables to token JSON and CSS custom properties, then measure checkout drop-off at the fit checkpoint.</p>
     </div>
   </section>
 
@@ -438,12 +370,12 @@
       </div>
       <div class="mini-eric-bubble">
         <div class="mini-eric-name">Mini Eric </div>
-        <p class="mini-eric-text">Thanks for checking out Vextaro! Running a 15-check WCAG AA contrast audit and fixing 5 issues at the token level was a major milestone.</p>
+        <p class="mini-eric-text">Thanks for checking out Vextaro! Running a 15-check WCAG 2.2 AA audit and fixing all 5 failures was a major milestone.</p>
       </div>
     </aside>
     <div class="cs-nav-footer">
       <a href="secureid.html"><svg class="sx-btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg><span>SecureID</span></a>
-      <a href="honda.html"><span>Next: Honda of Clear Lake</span><svg class="sx-btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      <a href="study-buddy.html"><span>Next: Study Buddy</span><svg class="sx-btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
     </div>
   </div>
 
@@ -456,10 +388,9 @@
   </div>
 </footer>
 <script src="../assets/js/scroll.js"></script>
-<script src="../assets/js/cursor.js?v=1.0" defer></script>
+<script src="../assets/js/cursor.js?v=2.0" defer></script>
 <script src="../assets/js/xray.js?v=1.0" defer></script>
 <script src="../assets/js/lightbox.js?v=1.0" defer></script>
-<script src="../assets/js/halloween.js"></script>
 <script src="../assets/js/vextaro-stageshow.js?v=2.2"></script>
 </body>
 </html>

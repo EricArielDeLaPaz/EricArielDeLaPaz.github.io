@@ -7,18 +7,18 @@
   <meta name="description" content="How Eric Ariel De La Paz's portfolio handles cookies, analytics and your privacy choices.">
   <link rel="canonical" href="https://ericarieldelapaz.tech/privacy.html">
   <link rel="icon" type="image/png" href="assets/images/profile.png">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/scroll.css?v=2.3">
-  <link rel="stylesheet" href="assets/css/cursor.css?v=1.0">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/scroll.css?v=3.1">
+  <link rel="stylesheet" href="assets/css/cursor.css?v=2.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <script src="assets/js/consent.js?v=1.0" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
+  <script src="assets/js/consent.js?v=2.0" defer></script>
   <style>
     /* Privacy page. Spacing on the 4-point scale; text colours pass WCAG AA on --bg. */
     .pv{ max-width:760px; padding-top:32px; padding-bottom:32px; }
     .pv-hero{ padding-bottom:32px; border-bottom:1px solid var(--border); margin-bottom:32px; }
-    .pv-title{ font-family:var(--font-display); font-size:clamp(32px,5vw,48px); line-height:1.1; margin:12px 0 16px; color:var(--text); }
+    .pv-title{ font-family:var(--font-sans); font-size:clamp(32px,5vw,48px); line-height:1.1; margin:12px 0 16px; color:var(--text); }
     .pv-lede{ font-size:18px; line-height:1.6; color:var(--text-dim); margin:0 0 16px; max-width:var(--measure); }
     .pv-meta{ font-size:14px; color:var(--text-dim); margin:0 0 24px; }
     .pv-actions{ margin:0; }
@@ -26,8 +26,8 @@
     .pv-btn:hover{ background:#3d3933; }
     .pv-btn:focus-visible{ outline:2px solid #7a5b1c; outline-offset:2px; }
     .pv-section{ margin:0 0 32px; }
-    .pv-section h2{ font-family:var(--font-display); font-size:24px; line-height:1.25; margin:0 0 12px; color:var(--text); }
-    .pv-section h3{ font-family:var(--font-display); font-size:18px; line-height:1.3; margin:24px 0 8px; color:var(--text); }
+    .pv-section h2{ font-family:var(--font-sans); font-size:24px; line-height:1.25; margin:0 0 12px; color:var(--text); }
+    .pv-section h3{ font-family:var(--font-sans); font-size:18px; line-height:1.3; margin:24px 0 8px; color:var(--text); }
     .pv-section p, .pv-section li{ font-size:16px; line-height:1.65; color:var(--text-dim); max-width:var(--measure); }
     .pv-section p{ margin:0 0 12px; }
     .pv-section ul{ margin:0 0 12px; padding-left:20px; }
@@ -44,6 +44,7 @@
     .pv-table code{ font-family:var(--font-mono); font-size:13px; color:var(--text); }
     @media (max-width:600px){ .pv{ padding-top:24px; } .pv-lede{ font-size:16px; } }
   </style>
+  <link rel="stylesheet" href="assets/css/type.css?v=3">
 </head>
 <body class="sx-page is-light" data-nav="privacy">
   <header class="sx-nav-wrap">
@@ -130,7 +131,7 @@
         <h3>Always, because the site has to load</h3>
         <ul>
           <li><strong>Hosting.</strong> The site is hosted on GitHub Pages. Like any web server, GitHub receives your IP address and browser details when you load a page, and may log them for security. See the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.</li>
-          <li><strong>Fonts.</strong> The typefaces (Inter, Plus Jakarta Sans, Space Mono and, on one page, Cinzel and Raleway) load from Google Fonts, so your browser sends your IP address to Google to fetch them. See the <a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener">Google Fonts privacy FAQ</a>.</li>
+          <li><strong>Fonts.</strong> The typefaces (Inter, Newsreader, JetBrains Mono and, on one page, Cinzel and Raleway) load from Google Fonts, so your browser sends your IP address to Google to fetch them. See the <a href="https://developers.google.com/fonts/faq/privacy" target="_blank" rel="noopener">Google Fonts privacy FAQ</a>.</li>
         </ul>
       </section>
 
@@ -200,6 +201,6 @@
     </div>
   </footer>
   <script src="assets/js/scroll.js"></script>
-  <script src="assets/js/cursor.js?v=1.0" defer></script>
+  <script src="assets/js/cursor.js?v=2.0" defer></script>
 </body>
 </html>

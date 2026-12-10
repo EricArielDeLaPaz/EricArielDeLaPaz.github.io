@@ -14,20 +14,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="Eric Ariel De La Paz">
 <link rel="icon" type="image/png" href="../assets/images/profile.png">
-<link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="../assets/css/scroll.css?v=2.3">
-<link rel="stylesheet" href="../assets/css/cursor.css?v=1.0">
-<link rel="stylesheet" href="../assets/css/scan-mode.css?v=1.0">
-<link rel="stylesheet" href="../assets/css/xray.css?v=1.3">
+<link rel="stylesheet" href="../assets/css/style.css?v=3">
+<link rel="stylesheet" href="../assets/css/scroll.css?v=3.1">
+<link rel="stylesheet" href="../assets/css/cursor.css?v=2.0">
+<link rel="stylesheet" href="../assets/css/scan-mode.css?v=2.0">
+<link rel="stylesheet" href="../assets/css/xray.css?v=2.0">
 <link rel="stylesheet" href="../assets/css/lightbox.css?v=1.0">
-<script src="../assets/js/scan-mode.js?v=1.0"></script>
-<link rel="stylesheet" href="../assets/css/study-buddy-stageshow.css?v=12.2">
+<script src="../assets/js/scan-mode.js?v=2.2"></script>
 <style>:root{ --accent:var(--studybuddy); }</style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
   <!-- Analytics (Microsoft Clarity) loads only after the visitor accepts. See assets/js/consent.js -->
-  <script src="../assets/js/consent.js?v=1.0" defer></script>
+  <script src="../assets/js/consent.js?v=2.0" defer></script>
+  <link rel="stylesheet" href="../assets/css/type.css?v=3">
 </head>
 <body class="sx-page sx-case is-light" data-case-study="Study Buddy" data-accent="studybuddy">
 
@@ -85,9 +85,7 @@
 
     <nav class="breadcrumb breadcrumb-top" aria-label="Breadcrumb"><a href="../index.html">De La Paz</a> / <a href="../index.html#work">Work</a> / Study Buddy</nav>
     <figure class="sx-cover sx-cover-top">
-      <div class="stageshow-mount sb-hero-stageshow" data-demo="hero-cover" data-ss-fill>
-        <img src="../assets/images/study-buddy.png" alt="Study Buddy Desktop Focus Companion preview" class="sx-cover-fallback" width="1200" height="600">
-      </div>
+      <img src="../assets/images/study-buddy.png" alt="Study Buddy Desktop Focus Companion preview" class="sx-cover-fallback" width="1200" height="600">
     </figure>
     <aside class="mini-eric-banner is-header" aria-label="Mini Eric greeting">
       <div class="mini-eric-char" title="Click Mini Eric!">
@@ -120,6 +118,7 @@
   </section>
 
   <section class="cs-body container">
+    <p class="cs-stack">Designed in Figma with shared light/dark JSON tokens; built with HTML/CSS and AI-assisted React 18, TypeScript 5.6, Tailwind 3.4, and Electron 33 across 40+ reviewed commits.</p>
     <div class="cs-section">
       <h2>Structure without the pressure</h2>
       <p>Focus and break timers, water reminders, and blockers, delivered in a friendlier way.</p>
@@ -139,14 +138,40 @@
       </div>
     </div>
     <div class="cs-section">
+      <h2>Out of the way until needed</h2>
+      <p>Start a session, then shrink the app to a small companion that stays on top of your work.</p>
+      <figure class="sbv">
+        <div class="sbv-frame">
+          <video autoplay muted loop playsinline preload="metadata" width="1280" height="800" poster="../assets/video/study-buddy-01-dock-windowing.webp" aria-label="Study Buddy session timer and companion dock">
+            <source src="../assets/video/study-buddy-01-dock-windowing.webm" type="video/webm">
+            <source src="../assets/video/study-buddy-01-dock-windowing.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="sbv-toggle" aria-label="Pause video" hidden>Pause</button>
+        </div>
+        <figcaption><code>SessionView.tsx</code> runs the timer, and custom <code>WindowControls.tsx</code> tuck the window into an always-on-top <code>FloatingMascotDock.tsx</code> with <code>ChibiCompanion.tsx</code>.</figcaption>
+      </figure>
+    </div>
+    <div class="cs-section">
       <h2>Designed in Figma first</h2>
       <p>Session, reminders, schedule, app rules, progress, buddy screens, break overlays, and the Mambo widget, in light and dark themes on shared tokens (Fredoka, DM Sans).</p>
-      <div class="stageshow-mount" data-demo="figma"></div>
+      <div class="cs-figure-row cols-2">
+        <figure><a class="cs-zoom" href="../assets/images/case-studies/study-buddy/figma-session.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/study-buddy/figma-session.png" alt="Figma frame of the session screen" loading="lazy"></a><figcaption>Session screen, Figma.</figcaption></figure>
+        <figure><a class="cs-zoom" href="../assets/images/case-studies/study-buddy/figma-buddy-studio.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/study-buddy/figma-buddy-studio.png" alt="Figma frame of Buddy Studio" loading="lazy"></a><figcaption>Buddy Studio, Figma.</figcaption></figure>
+      </div>
     </div>
     <div class="cs-section">
       <h2>From frame to working overlay</h2>
       <p>The break overlay is the heart of the product: a calm card with a small plus to postpone. Figma held a placeholder; the build plays Mambo's states, with a gentler nudge for distracting sites.</p>
-      <div class="stageshow-mount" data-demo="overlays"></div>
+      <figure class="sbv">
+        <div class="sbv-frame">
+          <video autoplay muted loop playsinline preload="metadata" width="1280" height="800" poster="../assets/video/study-buddy-02-break-overlay.webp" aria-label="Study Buddy break reminder overlay">
+            <source src="../assets/video/study-buddy-02-break-overlay.webm" type="video/webm">
+            <source src="../assets/video/study-buddy-02-break-overlay.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="sbv-toggle" aria-label="Pause video" hidden>Pause</button>
+        </div>
+        <figcaption><code>CenterOverlay.tsx</code> shows the break reminder with +30s, +1m and +5m postpone controls, so a break can wait until you finish your thought.</figcaption>
+      </figure>
     </div>
     <div class="cs-section">
       <h2>Working with AI, on purpose</h2>
@@ -175,17 +200,38 @@
       <h2>Dogfooding and edge-case elimination</h2>
       <p>I run the app myself every day, then write the next change list from what breaks, confuses, or feels unfinished. Fixes from those rounds:</p>
       <ul><li>Cut clutter: the Messages tab and a focus-timer pill</li><li>Made the window behave like a normal app: resizable, no fullscreen, close tucks into Mambo</li><li>Fixed low-contrast light-mode text against WCAG AA (formal audit still to do)</li><li>One purple palette instead of blue and purple, with hover states on every desktop button</li><li>Confirmation dialogs before delete, clear and sign-out actions</li><li>Removed settings that did not work yet (cloud sync, "iPhone connected")</li></ul>
-      <div class="stageshow-mount" data-demo="themes"></div>
+      <figure class="sbv">
+        <div class="sbv-frame">
+          <video autoplay muted loop playsinline preload="metadata" width="1280" height="800" poster="../assets/video/study-buddy-04-tokens-settings.webp" aria-label="Study Buddy appearance settings">
+            <source src="../assets/video/study-buddy-04-tokens-settings.webm" type="video/webm">
+            <source src="../assets/video/study-buddy-04-tokens-settings.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="sbv-toggle" aria-label="Pause video" hidden>Pause</button>
+        </div>
+        <figcaption><code>SettingsView.tsx</code> switches light, dark or system theme live, and destructive actions confirm through <code>ConfirmModal.tsx</code>, an alert dialog that closes on Escape.</figcaption>
+      </figure>
     </div>
     <div class="cs-section">
       <h2>The desktop app</h2>
       <p>Editable reminders, a schedule for study blocks, and app rules that nudge you when a listed app or site opens mid-session. Auto-starting sessions from the schedule is next.</p>
-      <div class="stageshow-mount" data-demo="features"></div>
+      <figure class="sbv">
+        <div class="sbv-frame">
+          <video autoplay muted loop playsinline preload="metadata" width="1280" height="800" poster="../assets/video/study-buddy-03-scratchpad.webp" aria-label="Study Buddy draggable notepad beside the session window">
+            <source src="../assets/video/study-buddy-03-scratchpad.webm" type="video/webm">
+            <source src="../assets/video/study-buddy-03-scratchpad.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="sbv-toggle" aria-label="Pause video" hidden>Pause</button>
+        </div>
+        <figcaption>The draggable <code>Scratchpad.tsx</code> exports Markdown in one click, while <code>clampRectToViewport</code> and <code>rectsOverlap</code> keep it on screen and clear of the main window.</figcaption>
+      </figure>
     </div>
     <div class="cs-section">
       <h2>Companions and progress</h2>
       <p>Mambo is the starting companion; levels unlock more, and each companion's animations can link to a reminder, session or alert. A progress screen tracks focus hours, streaks and level.</p>
-      <div class="stageshow-mount" data-demo="companions"></div>
+      <div class="cs-figure-row cols-2">
+        <figure><a class="cs-zoom" href="../assets/images/case-studies/study-buddy/app-buddy-studio.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/study-buddy/app-buddy-studio.png" alt="Study Buddy companion studio in the app" loading="lazy"></a><figcaption>Companion studio.</figcaption></figure>
+        <figure><a class="cs-zoom" href="../assets/images/case-studies/study-buddy/app-progress.png" target="_blank" rel="noopener" title="Open full size"><img src="../assets/images/case-studies/study-buddy/app-progress.png" alt="Study Buddy progress screen" loading="lazy"></a><figcaption>Progress, streaks and level.</figcaption></figure>
+      </div>
     </div>
     <div class="cs-section">
       <h2>What's next</h2>
@@ -222,10 +268,9 @@
   </div>
 </footer>
 <script src="../assets/js/scroll.js"></script>
-<script src="../assets/js/cursor.js?v=1.0" defer></script>
+<script src="../assets/js/cursor.js?v=2.0" defer></script>
 <script src="../assets/js/xray.js?v=1.0" defer></script>
 <script src="../assets/js/lightbox.js?v=1.0" defer></script>
-<script src="../assets/js/halloween.js"></script>
-<script src="../assets/js/study-buddy-stageshow.js?v=12.0"></script>
+<script src="../assets/js/sb-video.js?v=1" defer></script>
 </body>
 </html>

@@ -7,20 +7,21 @@
 <meta name="description" content="SecureID case study: one identity-verification flow for end users and a separate analyst review dashboard, built on a single shared design token system.">
 <link rel="canonical" href="https://ericarieldelapaz.tech/case-studies/secureid.html">
 <link rel="icon" type="image/png" href="../assets/images/profile.png">
-<link rel="stylesheet" href="../assets/css/style.css">
-<link rel="stylesheet" href="../assets/css/scroll.css?v=2.3">
-<link rel="stylesheet" href="../assets/css/cursor.css?v=1.0">
-<link rel="stylesheet" href="../assets/css/scan-mode.css?v=1.0">
-<link rel="stylesheet" href="../assets/css/xray.css?v=1.3">
+<link rel="stylesheet" href="../assets/css/style.css?v=3">
+<link rel="stylesheet" href="../assets/css/scroll.css?v=3.1">
+<link rel="stylesheet" href="../assets/css/cursor.css?v=2.0">
+<link rel="stylesheet" href="../assets/css/scan-mode.css?v=2.0">
+<link rel="stylesheet" href="../assets/css/xray.css?v=2.0">
 <link rel="stylesheet" href="../assets/css/lightbox.css?v=1.0">
-<script src="../assets/js/scan-mode.js?v=1.0"></script>
+<script src="../assets/js/scan-mode.js?v=2.2"></script>
 <link rel="stylesheet" href="../assets/css/secureid-stageshow.css?v=1.4">
 <style>:root{ --accent:var(--secureid); }</style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
   <!-- Analytics (Microsoft Clarity) loads only after the visitor accepts. See assets/js/consent.js -->
-  <script src="../assets/js/consent.js?v=1.0" defer></script>
+  <script src="../assets/js/consent.js?v=2.0" defer></script>
+  <link rel="stylesheet" href="../assets/css/type.css?v=3">
 </head>
 <body class="sx-page sx-case is-light" data-case-study="SecureID" data-accent="secureid">
 
@@ -93,7 +94,7 @@
 <section class="cs-hero container">
     <h1>SecureID</h1>
     <p class="tagline">A self-initiated identity-verification platform for two users on one flow: a person proving who they are, and an analyst reviewing edge cases fast.</p>
-    <div class="impact-grid cs-glance"><div class="impact-stat"><div class="n">2</div><div class="l">interfaces on one token system</div></div><div class="impact-stat"><div class="n">3</div><div class="l">primary actions on the analyst review screen</div></div><div class="impact-stat"><div class="n">4</div><div class="l">personas guiding both flows</div></div></div>
+    <div class="impact-grid cs-glance"><div class="impact-stat"><div class="n">2</div><div class="l">interfaces on one token system</div></div><div class="impact-stat"><div class="n">3</div><div class="l">primary actions on the analyst review screen</div></div><div class="impact-stat"><div class="n">1</div><div class="l">shared token system behind both</div></div></div>
     <div class="cs-badge-row">
       <span>Dual-Sided: Mobile &amp; SaaS Dashboard</span>
     </div>
@@ -224,34 +225,28 @@
     </div>
 
     <div class="cs-section">
-      <h2>Four personas, two audiences</h2>
-      <p>Two end users and two analysts. They kept both interfaces grounded.</p>
-      <div class="persona-grid">
-        <article class="persona persona-user">
-          <header><span class="persona-av" style="color: #ffffff !important;" aria-hidden="true">R</span><div><h3>Riley</h3><p>The Anxious Verifier <em>· User, age 25</em></p></div></header>
-          <p class="persona-about">Cautious with technology and second-guesses every step, especially when personal information is involved. <span>Mobile-first, moderate tech comfort, often multitasking in imperfect conditions (poor lighting, noise).</span></p>
-          <div class="persona-cols"><div><h4>Needs</h4><ul><li>Clear, simple instructions</li><li>Reassurance their information is safe</li><li>Predictable steps, no surprises</li><li>Helpful guidance during document capture</li></ul></div><div><h4>Pain points</h4><ul><li>Confusing instructions</li><li>Fear of submitting the wrong photo</li><li>Unclear progress indicators</li><li>Stress around sharing personal information</li></ul></div></div>
-          <p class="persona-goal"><b>Goal</b> Complete verification quickly and confidently without feeling confused or worried.</p>
+      <h2>Two roles, one token system</h2>
+      <p>The same color, type and spacing tokens serve two very different jobs. What changes is density and decision speed.</p>
+      <div class="role-compare">
+        <article class="role-card">
+          <h3>End User on Mobile</h3>
+          <dl>
+            <div><dt>Job</dt><dd>Prove who I am, once, without second-guessing</dd></div>
+            <div><dt>Context</dt><dd>One hand, imperfect lighting, wary of sharing ID</dd></div>
+            <div><dt>Layout</dt><dd>One task per screen with visible progress</dd></div>
+            <div><dt>Shared tokens</dt><dd>Success and error ramps confirm or correct a capture</dd></div>
+          </dl>
         </article>
-        <article class="persona persona-user">
-          <header><span class="persona-av" style="color: #ffffff !important;" aria-hidden="true">J</span><div><h3>Jordan</h3><p>The Busy Multitasker <em>· User, age 25</em></p></div></header>
-          <p class="persona-about">Expects modern apps to be fast, intuitive, and polished. Anything slow or unclear feels like wasted time. <span>Tech-savvy, uses multiple devices, often on the go.</span></p>
-          <div class="persona-cols"><div><h4>Needs</h4><ul><li>Fast, frictionless flow</li><li>Clear progress indicators</li><li>Responsive design across mobile and desktop</li><li>Minimal steps, no repeated actions</li></ul></div><div><h4>Pain points</h4><ul><li>Slow loading screens</li><li>Repeating steps due to unclear instructions</li><li>Poor mobile responsiveness</li><li>Lack of visual polish</li></ul></div></div>
-          <p class="persona-goal"><b>Goal</b> Finish verification quickly with minimal friction and move on with their day.</p>
+        <article class="role-card">
+          <h3>Verification Analyst on Desktop</h3>
+          <dl>
+            <div><dt>Job</dt><dd>Clear a queue of edge cases accurately</dd></div>
+            <div><dt>Context</dt><dd>High volume, triaged by risk and age</dd></div>
+            <div><dt>Layout</dt><dd>Dense sortable queue; three primary actions per case</dd></div>
+            <div><dt>Shared tokens</dt><dd>The same ramps color status badges, banners and actions</dd></div>
+          </dl>
         </article>
-        <article class="persona persona-analyst">
-          <header><span class="persona-av" aria-hidden="true">C</span><div><h3>Casey</h3><p>The Speed-Focused Reviewer <em>· Analyst, age 38</em></p></div></header>
-          <p class="persona-about">Reviews a high volume of verification cases daily and prefers clean layouts that support quick decisions. <span>Works in operations or compliance, high computer literacy, values speed and accuracy.</span></p>
-          <div class="persona-cols"><div><h4>Needs</h4><ul><li>Clear hierarchy of information</li><li>Quick access to key details</li><li>Consistent patterns across cases</li><li>Minimal visual noise</li></ul></div><div><h4>Pain points</h4><ul><li>Cluttered dashboards</li><li>Inconsistent layouts</li><li>Too many clicks to find essential info</li><li>Cognitive overload from dense screens</li></ul></div></div>
-          <p class="persona-goal"><b>Goal</b> Review cases quickly and confidently, without unnecessary steps or clutter.</p>
-        </article>
-        <article class="persona persona-analyst">
-          <header><span class="persona-av" aria-hidden="true">M</span><div><h3>Morgan</h3><p>The Detail-Oriented Verifier <em>· Analyst, age 45</em></p></div></header>
-          <p class="persona-about">Handles complex or flagged cases and relies on clear, organized information to spot discrepancies. <span>Works in risk, fraud, or compliance. Highly detail-oriented, prefers clarity over speed.</span></p>
-          <div class="persona-cols"><div><h4>Needs</h4><ul><li>Organized, structured case information</li><li>Strong visual hierarchy</li><li>Clear separation of sections</li><li>Easy access to supporting documents</li></ul></div><div><h4>Pain points</h4><ul><li>Poorly organized case data</li><li>Hard-to-read document previews</li><li>Inconsistent formatting</li><li>Missing or unclear labels</li></ul></div></div>
-          <p class="persona-goal"><b>Goal</b> Use a clear, structured dashboard that surfaces issues fast and supports accurate decisions.</p>
-        </article>
-        </div>
+      </div>
     </div>
 
     <div class="cs-section">
@@ -284,14 +279,14 @@
     </div>
 
     <div class="cs-section">
-      <h2>Outcome</h2>
-      <p>Self-initiated: the goal was a defensible process, not a shipped metric.</p>
+      <h2>Outcome: one system, two speeds</h2>
+      <p>SecureID shows a single token architecture holding up across a calm mobile flow and a dense analyst tool, with status meaning identical on both.</p>
       <div class="impact-grid">
-        <div class="impact-stat"><div class="n">2</div><div class="l">interfaces unified on one token system</div></div>
-        <div class="impact-stat"><div class="n">3</div><div class="l">primary actions on the analyst review screen, down from every control at once</div></div>
-        <div class="impact-stat"><div class="n">1:1</div><div class="l">status colors mapped to meaning across buttons, badges, and banners</div></div>
+        <div class="impact-stat"><div class="n">1</div><div class="l">shared token system for color, type and spacing</div></div>
+        <div class="impact-stat"><div class="n">3</div><div class="l">primary triage actions: Reject, Escalate, Approve</div></div>
+        <div class="impact-stat"><div class="n">1:1</div><div class="l">status colors mapped to meaning across buttons, badges and banners</div></div>
       </div>
-      <p><strong>Lesson:</strong> designing for two audiences on one flow means deciding which parts of the system flex per audience and which never do.</p>
+      <p><strong>Progressive disclosure:</strong> the review screen leads with three decisions. Reasons, notes and confirmation open in a focused overlay only after a choice, so detail is one step away and never competing with the decision.</p>
       <p><strong>Next:</strong> test the verification flow with five users and time analyst queue triage.</p>
     </div>
 
@@ -328,10 +323,9 @@
 </footer>
 
 <script src="../assets/js/scroll.js"></script>
-<script src="../assets/js/cursor.js?v=1.0" defer></script>
+<script src="../assets/js/cursor.js?v=2.0" defer></script>
 <script src="../assets/js/xray.js?v=1.0" defer></script>
 <script src="../assets/js/lightbox.js?v=1.0" defer></script>
-<script src="../assets/js/halloween.js"></script>
 <script src="../assets/js/secureid-stageshow.js?v=1.4"></script>
 </body>
 </html>
