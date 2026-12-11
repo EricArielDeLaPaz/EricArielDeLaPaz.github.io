@@ -4,7 +4,8 @@
  * source fragment) until the visitor presses Play.
  * To update a recording, overwrite the matching .mp4 in assets/video/.
  */
-(function () {
+/* Runs on DOMContentLoaded, after scan-mode.js has built the Quick Scan copy. */
+document.addEventListener('DOMContentLoaded', function () {
   'use strict';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -36,4 +37,4 @@
       }, { threshold: 0.25 }).observe(v);
     }
   });
-})();
+});

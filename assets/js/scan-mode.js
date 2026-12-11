@@ -44,12 +44,23 @@
 
   var mode = initialMode();
 
+  // Where the sliding pill was on the page we came from (nothing extra is stored for this).
+  var lastSeen = { page: null, mode: null };
+  try {
+    if (new URLSearchParams(window.location.search).get('from') === 'deep') lastSeen.mode = DEEP;
+    if (document.referrer) {
+      var ref = new URL(document.referrer);
+      if (ref.origin === window.location.origin) lastSeen.page = ref.pathname.replace(/^.*\//, '') || 'index.html';
+    }
+  } catch (e) { /* old browser: the pill just appears in place */ }
+
   // ?mode= is a one-time instruction. Left in the address bar it would override a later choice on Back or refresh.
   (function () {
     try {
       var url = new URL(window.location.href);
-      if (!url.searchParams.has('mode')) return;
+      if (!url.searchParams.has('mode') && !url.searchParams.has('from')) return;
       url.searchParams.delete('mode');
+      url.searchParams.delete('from');
       window.history.replaceState(window.history.state, '', url.href);
     } catch (e) { /* old browser or file:// */ }
   })();
@@ -64,6 +75,7 @@
     'Study Buddy': {
       line: 'A desktop focus companion with installers for 3 operating systems.',
       img: 'study-buddy.png',
+      video: 'study-buddy-01-dock-windowing',
       alt: 'Study Buddy desktop focus companion',
       problem: 'I kept drifting to YouTube mid-study and wanted gentle help with focus and breaks, not a screen lock.',
       result: 'Working installers for Windows, Mac and Linux, used daily to find edge cases. Designed in Figma; built with AI-assisted React, TypeScript and Electron.',
@@ -186,6 +198,27 @@
     return brief;
   }
 
+  // Mini Eric opens the Quick Scan page too, with the same greeting as Deep Dive.
+  function greeting() {
+    var aside = document.querySelector('.mini-eric-banner.is-header');
+    if (!aside) return null;
+    var copy = aside.cloneNode(true);
+    copy.setAttribute('data-static', '');
+    copy.removeAttribute('data-deep-only');
+    var face = copy.querySelector('.mini-eric-char');
+    if (face) face.removeAttribute('title');
+    return copy;
+  }
+
+  function video(data) {
+    var fig = el('figure', 'sbv scan-video');
+    fig.innerHTML = '<div class="sbv-frame"><video autoplay muted loop playsinline preload="metadata" width="1280" height="800">' +
+      '<source src="../assets/video/' + data.video + '.mp4#t=0.001" type="video/mp4"></video>' +
+      '<button type="button" class="sbv-toggle" aria-label="Pause video" hidden>Pause</button></div>';
+    fig.querySelector('video').setAttribute('aria-label', data.alt);
+    return fig;
+  }
+
   function figure(data) {
     var fig = el('figure', 'scan-figure');
     var img = el('img');
@@ -201,7 +234,9 @@
     var back = el('a', 'scan-back', '← Home');
     back.href = '../index.html';
     box.appendChild(back);
-    box.appendChild(figure(data));
+    var hello = greeting();
+    if (hello) box.appendChild(hello);
+    box.appendChild(data.video ? video(data) : figure(data));
     box.appendChild(el('h1', 'scan-name', name));
     box.appendChild(el('p', 'scan-lede', data.line));
 
@@ -252,7 +287,7 @@
   }
 
   function tagSitePages() {
-    document.querySelectorAll('.mini-eric-banner').forEach(deepOnly);
+    document.querySelectorAll('.mini-eric-banner').forEach(function (m) { if (!m.closest('.scan-case')) deepOnly(m); });
     var page = document.body.getAttribute('data-nav');
 
     if (page === 'home') {
@@ -317,7 +352,7 @@
     toggle.setAttribute('role', 'group');
     toggle.setAttribute('aria-label', 'Reading mode');
     toggle.setAttribute('data-xray-ignore', '');
-    toggle.appendChild(el('span', 'scan-thumb'));
+    toggle.appendChild(el('span', 'scan-thumb glide-pill'));
     toggle.lastChild.setAttribute('aria-hidden', 'true');
 
     var a = el('a', 'sx-nav-link scan-opt');
@@ -331,6 +366,8 @@
     b.setAttribute('data-mode', DEEP);
     b.title = 'Full case studies and process';
     b.innerHTML = '<span>Deep Dive</span>';
+    a.setAttribute('data-glide-id', SCAN);
+    b.setAttribute('data-glide-id', DEEP);
 
     toggle.appendChild(a);
     toggle.appendChild(b);
@@ -346,7 +383,7 @@
       if (next === SCAN && document.body.getAttribute('data-nav') !== 'home') {
         store(false, SCAN);
         var inCase = /\/case-studies\//.test(window.location.pathname);
-        window.location.href = (inCase ? '../index.html' : 'index.html') + '?mode=scan';
+        window.location.href = (inCase ? '../index.html' : 'index.html') + '?mode=scan&from=deep';
         return;
       }
       setMode(next);
@@ -386,6 +423,74 @@
     });
   }
 
+  /* ---------------------------------------------------- sliding pill */
+  // Same motion as the How I Work toggle. The last selection is remembered, so the pill
+  // also slides after a full page load or when the toggle moves between nav and dock.
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var navPill = null;
+
+  function put(pill, item) {
+    pill.style.width = item.offsetWidth + 'px';
+    pill.style.height = item.offsetHeight + 'px';
+    pill.style.transform = 'translate(' + item.offsetLeft + 'px, ' + item.offsetTop + 'px)';
+  }
+
+  function glide(box, pill, item, key) {
+    var on = !!(item && item.offsetWidth);
+    box.classList.toggle('has-glide', on);
+    if (!on) { pill.classList.remove('is-on'); return; }
+    var id = item.getAttribute('data-glide-id');
+    var last = lastSeen[key];
+    lastSeen[key] = id;
+    var from = last && last !== id ? box.querySelector('[data-glide-id="' + last + '"]') : null;
+    if (from && from.offsetWidth && !still.matches) {
+      pill.classList.add('no-anim', 'is-on');
+      put(pill, from);
+      pill.glideTo = item;
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(function () {
+          pill.classList.remove('no-anim');
+          if (pill.glideTo) put(pill, pill.glideTo);
+          pill.glideTo = null;
+        });
+      });
+      return;
+    }
+    if (pill.glideTo) { pill.glideTo = item; return; }   // a slide is about to start
+    if (!pill.classList.contains('is-on')) {
+      pill.classList.add('no-anim', 'is-on');
+      put(pill, item);
+      void pill.offsetWidth;
+      pill.classList.remove('no-anim');
+    } else {
+      put(pill, item);
+    }
+  }
+
+  function syncPills() {
+    if (!toggle) return;
+    glide(toggle, toggle.querySelector('.glide-pill'), toggle.querySelector('.scan-opt.is-active'), 'mode');
+    var nav = document.querySelector('.sx-nav');
+    if (nav && navPill) glide(nav, navPill, nav.querySelector(':scope > a.is-active[data-glide-id]'), 'page');
+  }
+
+  function buildPills() {
+    var nav = document.querySelector('.sx-nav');
+    var links = [].slice.call(nav.querySelectorAll(':scope > a.sx-nav-link'));
+    links.forEach(function (a) { a.setAttribute('data-glide-id', a.getAttribute('href').split(/[?#]/)[0].replace(/^.*\//, '')); });
+    navPill = el('span', 'glide-pill');
+    navPill.setAttribute('aria-hidden', 'true');
+    navPill.setAttribute('data-xray-ignore', '');
+    nav.insertBefore(navPill, nav.firstChild);
+    syncPills();
+    // Web fonts, the X-Ray button and breakpoints all resize the nav: follow them.
+    if ('ResizeObserver' in window) {
+      var watch = new ResizeObserver(syncPills);
+      [nav, toggle].concat(links, [].slice.call(toggle.querySelectorAll('.scan-opt'))).forEach(function (n) { watch.observe(n); });
+    }
+    window.addEventListener('load', syncPills);
+  }
+
   /* ------------------------------------------------------- mode switch */
   function setMode(next, quiet) {
     if (next !== SCAN && next !== DEEP) return;
@@ -398,6 +503,7 @@
     if (document.body) document.body.setAttribute('data-view-mode', mode);
     syncToggle();
     place();
+    syncPills();
 
     // Keep the reader's place: re-anchor to the same heading after reflow.
     if (anchor && visible(anchor.node)) {
@@ -408,11 +514,6 @@
     if (!quiet) {
       root.classList.add('scan-switching');
       window.setTimeout(function () { root.classList.remove('scan-switching'); }, 360);
-      if (toggle) {
-        toggle.classList.remove('is-pulse');
-        void toggle.offsetWidth;                  // restart the pulse
-        toggle.classList.add('is-pulse');
-      }
       if (live) live.textContent = mode === SCAN ? 'Quick scan view on' : 'Deep dive view on';
     }
     window.dispatchEvent(new CustomEvent('viewmodechange', { detail: { mode: mode } }));
@@ -428,8 +529,10 @@
       buildToggle();
       place();
       syncToggle();
-      if (mq.addEventListener) mq.addEventListener('change', place);
-      else if (mq.addListener) mq.addListener(place);
+      buildPills();
+      var relayout = function () { place(); syncPills(); };
+      if (mq.addEventListener) mq.addEventListener('change', relayout);
+      else if (mq.addListener) mq.addListener(relayout);
     }
 
     root.removeAttribute('data-scan-pending');

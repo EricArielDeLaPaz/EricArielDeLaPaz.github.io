@@ -4392,9 +4392,11 @@ body[data-nav="playground"] .info-btn-primary:hover {
   *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
 
-/* Case study cover appears first, above Mini Eric */
+/* Case study opens with Mini Eric, then the cover */
 .sx-case .sx-cover.sx-cover-top{ margin:0 0 8px; }
 .sx-case .sx-main > .container > .sx-cover-top:first-child{ margin-top:0; }
+.sx-case .mini-eric-banner.is-header + :is(.sx-cover-top, .sbv-cover){ margin-top:8px; }
+.sx-case .sbv.sbv-cover{ margin-bottom:8px; }
 @media (max-width:720px){ .sx-case .sx-cover.sx-cover-top{ margin:0 0 4px; } }
 
 /* Home: Mini Eric sits between hero buttons and highlights; boxed highlights with padding */

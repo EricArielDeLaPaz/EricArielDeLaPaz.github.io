@@ -15,12 +15,12 @@
 <meta name="author" content="Eric Ariel De La Paz">
 <link rel="icon" type="image/png" href="../assets/images/profile.png">
 <link rel="stylesheet" href="../assets/css/style.css?v=3">
-<link rel="stylesheet" href="../assets/css/scroll.css?v=3.2">
+<link rel="stylesheet" href="../assets/css/scroll.css?v=3.3">
 <link rel="stylesheet" href="../assets/css/cursor.css?v=2.0">
-<link rel="stylesheet" href="../assets/css/scan-mode.css?v=2.0">
+<link rel="stylesheet" href="../assets/css/scan-mode.css?v=2.1">
 <link rel="stylesheet" href="../assets/css/xray.css?v=2.0">
 <link rel="stylesheet" href="../assets/css/lightbox.css?v=1.0">
-<script src="../assets/js/scan-mode.js?v=2.3"></script>
+<script src="../assets/js/scan-mode.js?v=2.4"></script>
 <style>:root{ --accent:var(--studybuddy); }</style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,9 +84,6 @@
   <div class="container">
 
     <nav class="breadcrumb breadcrumb-top" aria-label="Breadcrumb"><a href="../index.html">De La Paz</a> / <a href="../index.html#work">Work</a> / Study Buddy</nav>
-    <figure class="sx-cover sx-cover-top">
-      <img src="../assets/images/study-buddy.png" alt="Study Buddy Desktop Focus Companion preview" class="sx-cover-fallback" width="1200" height="600">
-    </figure>
     <aside class="mini-eric-banner is-header" aria-label="Mini Eric greeting">
       <div class="mini-eric-char" title="Click Mini Eric!">
         <img src="../assets/images/mini-eric-thinking.png" class="mini-eric-img" alt="Mini Eric chibi avatar" width="80" height="120" />
@@ -96,6 +93,15 @@
         <p class="mini-eric-text">Welcome to Study Buddy! A lightweight desktop focus companion packaged for macOS, Windows, and Linux.</p>
       </div>
     </aside>
+    <figure class="sbv sbv-cover">
+      <div class="sbv-frame">
+        <video autoplay muted loop playsinline preload="metadata" width="1280" height="800" aria-label="Study Buddy session timer and companion dock">
+          <source src="../assets/video/study-buddy-01-dock-windowing.mp4#t=0.001" type="video/mp4">
+        </video>
+        <button type="button" class="sbv-toggle" aria-label="Pause video" hidden>Pause</button>
+      </div>
+      <figcaption><code>SessionView.tsx</code> runs the timer, and custom <code>WindowControls.tsx</code> tuck the window into an always-on-top <code>FloatingMascotDock.tsx</code> with <code>ChibiCompanion.tsx</code>.</figcaption>
+    </figure>
 </div>
 <section class="cs-hero container">
       
@@ -136,19 +142,6 @@
           <span class="v">Dogfooding: I use it daily in my own study sessions, and every round is run and clicked through before the next change list.</span>
         </div>
       </div>
-    </div>
-    <div class="cs-section">
-      <h2>Out of the way until needed</h2>
-      <p>Start a session, then shrink the app to a small companion that stays on top of your work.</p>
-      <figure class="sbv">
-        <div class="sbv-frame">
-          <video autoplay muted loop playsinline preload="metadata" width="1280" height="800" aria-label="Study Buddy session timer and companion dock">
-            <source src="../assets/video/study-buddy-01-dock-windowing.mp4#t=0.001" type="video/mp4">
-          </video>
-          <button type="button" class="sbv-toggle" aria-label="Pause video" hidden>Pause</button>
-        </div>
-        <figcaption><code>SessionView.tsx</code> runs the timer, and custom <code>WindowControls.tsx</code> tuck the window into an always-on-top <code>FloatingMascotDock.tsx</code> with <code>ChibiCompanion.tsx</code>.</figcaption>
-      </figure>
     </div>
     <div class="cs-section">
       <h2>Designed in Figma first</h2>
@@ -267,6 +260,6 @@
 <script src="../assets/js/cursor.js?v=2.0" defer></script>
 <script src="../assets/js/xray.js?v=1.0" defer></script>
 <script src="../assets/js/lightbox.js?v=1.0" defer></script>
-<script src="../assets/js/sb-video.js?v=2" defer></script>
+<script src="../assets/js/sb-video.js?v=3" defer></script>
 </body>
 </html>
