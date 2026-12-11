@@ -443,7 +443,10 @@
     try {
       var url = new URL(a.href);
       if (url.origin !== window.location.origin || !/(\.html|\/)$/.test(url.pathname) || /\/mambo-database\//.test(url.pathname)) return;
+      // A mode written into the link itself ("Read the case study") wins over the current one.
+      if (url.searchParams.has('mode') && !a.hasAttribute('data-mode-carried')) return;
       url.searchParams.set('mode', mode === SCAN ? 'scan' : 'deep');
+      a.setAttribute('data-mode-carried', '');
       a.href = url.href;
     } catch (err) { /* leave the link as it is */ }
   }

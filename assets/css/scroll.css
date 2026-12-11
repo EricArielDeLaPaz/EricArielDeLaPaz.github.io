@@ -4525,3 +4525,24 @@ video { max-width: 100%; }
 /* Playground game card: the recording always shows its whole frame */
 .bd-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #12151c; }
 #lab-birthday-dungeon .sb-showcase-frame { background: #12151c !important; }
+
+/* Inline links inside experience cards (Home, Quick Scan clones, About) */
+.exp-copy .sx-spec-link {
+  color: var(--gold) !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.exp-copy .sx-spec-link:hover,
+.exp-copy .sx-spec-link:focus-visible {
+  color: var(--gold-bright) !important;
+  text-decoration-thickness: 2px;
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  border-radius: 4px;
+}
+.exp-copy .sx-spec-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 4px;
+}

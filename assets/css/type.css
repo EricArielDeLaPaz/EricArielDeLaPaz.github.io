@@ -39,7 +39,8 @@
 .depth-card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; }
 .sx-page .depth-card h3 { margin:0 0 8px; font-size:16px; }
 .depth-card p { margin:0; color:var(--text-dim); font-size:14px; line-height:24px; }
-.depth-card .depth-path { margin-top:8px; font:500 12px/20px var(--font-mono); color:var(--gold); }
+.depth-card p + p { margin-top:12px; }
+.depth-card p strong { display:block; color:var(--text); font-weight:600; }
 #about-experience .experience-list { margin-top:24px; }
 @media (max-width:900px) { .depth-grid { grid-template-columns:minmax(0,1fr); } }
 
