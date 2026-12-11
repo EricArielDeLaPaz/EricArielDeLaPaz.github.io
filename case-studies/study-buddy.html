@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
   <!-- Analytics (Microsoft Clarity) loads only after the visitor accepts. See assets/js/consent.js -->
   <script src="../assets/js/consent.js?v=2.0" defer></script>
-  <link rel="stylesheet" href="../assets/css/type.css?v=3">
+  <link rel="stylesheet" href="../assets/css/type.css?v=4">
 </head>
 <body class="sx-page sx-case is-light" data-case-study="Study Buddy" data-accent="studybuddy">
 
@@ -113,7 +113,7 @@
       <div><dt>Role</dt><dd>Product designer, AI-assisted builder</dd></div>
       <div><dt>Status</dt><dd>In progress, rolling updates</dd></div>
       <div><dt>Platform</dt><dd>Desktop first, mobile next</dd></div>
-      <div><dt>Tools</dt><dd>Figma, Gemini 4 Argon</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Gemini</dd></div>
     </dl>
   </section>
 
@@ -142,9 +142,8 @@
       <p>Start a session, then shrink the app to a small companion that stays on top of your work.</p>
       <figure class="sbv">
         <div class="sbv-frame">
-          <video autoplay muted loop playsinline preload="metadata" width="1280" height="800" poster="../assets/video/study-buddy-01-dock-windowing.webp" aria-label="Study Buddy session timer and companion dock">
-            <source src="../assets/video/study-buddy-01-dock-windowing.webm" type="video/webm">
-            <source src="../assets/video/study-buddy-01-dock-windowing.mp4" type="video/mp4">
+          <video autoplay muted loop playsinline preload="metadata" width="1280" height="800" aria-label="Study Buddy session timer and companion dock">
+            <source src="../assets/video/study-buddy-01-dock-windowing.mp4#t=0.001" type="video/mp4">
           </video>
           <button type="button" class="sbv-toggle" aria-label="Pause video" hidden>Pause</button>
         </div>
@@ -164,9 +163,8 @@
       <p>The break overlay is the heart of the product: a calm card with a small plus to postpone. Figma held a placeholder; the build plays Mambo's states, with a gentler nudge for distracting sites.</p>
       <figure class="sbv">
         <div class="sbv-frame">
-          <video autoplay muted loop playsinline preload="metadata" width="1280" height="800" poster="../assets/video/study-buddy-02-break-overlay.webp" aria-label="Study Buddy break reminder overlay">
-            <source src="../assets/video/study-buddy-02-break-overlay.webm" type="video/webm">
-            <source src="../assets/video/study-buddy-02-break-overlay.mp4" type="video/mp4">
+          <video autoplay muted loop playsinline preload="metadata" width="1280" height="800" aria-label="Study Buddy break reminder overlay">
+            <source src="../assets/video/study-buddy-02-break-overlay.mp4#t=0.001" type="video/mp4">
           </video>
           <button type="button" class="sbv-toggle" aria-label="Pause video" hidden>Pause</button>
         </div>
@@ -183,7 +181,7 @@
         </div>
         <div class="chain-step">
           <span class="k">I directed</span>
-          <span class="v">I wrote each change in plain language; Gemini structured it into a prompt, and Gemini 4 Argon generated the Electron, React and TypeScript.</span>
+          <span class="v">I wrote each change in plain language; Gemini structured it into a prompt, and Gemini generated the Electron, React and TypeScript.</span>
         </div>
         <div class="chain-step">
           <span class="k">I reviewed</span>
@@ -202,9 +200,8 @@
       <ul><li>Cut clutter: the Messages tab and a focus-timer pill</li><li>Made the window behave like a normal app: resizable, no fullscreen, close tucks into Mambo</li><li>Fixed low-contrast light-mode text against WCAG AA (formal audit still to do)</li><li>One purple palette instead of blue and purple, with hover states on every desktop button</li><li>Confirmation dialogs before delete, clear and sign-out actions</li><li>Removed settings that did not work yet (cloud sync, "iPhone connected")</li></ul>
       <figure class="sbv">
         <div class="sbv-frame">
-          <video autoplay muted loop playsinline preload="metadata" width="1280" height="800" poster="../assets/video/study-buddy-04-tokens-settings.webp" aria-label="Study Buddy appearance settings">
-            <source src="../assets/video/study-buddy-04-tokens-settings.webm" type="video/webm">
-            <source src="../assets/video/study-buddy-04-tokens-settings.mp4" type="video/mp4">
+          <video autoplay muted loop playsinline preload="metadata" width="1280" height="800" aria-label="Study Buddy appearance settings">
+            <source src="../assets/video/study-buddy-04-tokens-settings.mp4#t=0.001" type="video/mp4">
           </video>
           <button type="button" class="sbv-toggle" aria-label="Pause video" hidden>Pause</button>
         </div>
@@ -216,9 +213,8 @@
       <p>Editable reminders, a schedule for study blocks, and app rules that nudge you when a listed app or site opens mid-session. Auto-starting sessions from the schedule is next.</p>
       <figure class="sbv">
         <div class="sbv-frame">
-          <video autoplay muted loop playsinline preload="metadata" width="1280" height="800" poster="../assets/video/study-buddy-03-scratchpad.webp" aria-label="Study Buddy draggable notepad beside the session window">
-            <source src="../assets/video/study-buddy-03-scratchpad.webm" type="video/webm">
-            <source src="../assets/video/study-buddy-03-scratchpad.mp4" type="video/mp4">
+          <video autoplay muted loop playsinline preload="metadata" width="1280" height="800" aria-label="Study Buddy draggable notepad beside the session window">
+            <source src="../assets/video/study-buddy-03-scratchpad.mp4#t=0.001" type="video/mp4">
           </video>
           <button type="button" class="sbv-toggle" aria-label="Pause video" hidden>Pause</button>
         </div>
@@ -271,6 +267,6 @@
 <script src="../assets/js/cursor.js?v=2.0" defer></script>
 <script src="../assets/js/xray.js?v=1.0" defer></script>
 <script src="../assets/js/lightbox.js?v=1.0" defer></script>
-<script src="../assets/js/sb-video.js?v=1" defer></script>
+<script src="../assets/js/sb-video.js?v=2" defer></script>
 </body>
 </html>

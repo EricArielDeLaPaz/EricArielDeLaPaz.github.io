@@ -1,8 +1,8 @@
 /**
- * Study Buddy showcase videos: play while on screen, pause button, and a still
- * poster under prefers-reduced-motion. To add a recording, overwrite the
- * matching .mp4, .webm and .webp in assets/video/. No code changes needed.
- * Clips under 1.5s are treated as still placeholders (no button).
+ * Study Buddy showcase videos: play while on screen, with a pause button.
+ * Under prefers-reduced-motion they stay on the first frame (the #t=0.001
+ * source fragment) until the visitor presses Play.
+ * To update a recording, overwrite the matching .mp4 in assets/video/.
  */
 (function () {
   'use strict';
@@ -11,7 +11,7 @@
   document.querySelectorAll('.sbv').forEach(function (fig) {
     var v = fig.querySelector('video'), btn = fig.querySelector('.sbv-toggle');
     var stopped = reduce, onScreen = false;
-    if (reduce) { v.removeAttribute('autoplay'); v.preload = 'metadata'; v.pause(); v.load(); }
+    if (reduce) { v.removeAttribute('autoplay'); v.pause(); v.load(); }
 
     function label() {
       var paused = v.paused;
@@ -19,7 +19,7 @@
       btn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
     }
     function play() { var p = v.play(); if (p && p.catch) p.catch(label); }
-    function ready() { if (v.duration >= 1.5) { btn.hidden = false; label(); } }
+    function ready() { btn.hidden = false; label(); }
 
     if (v.readyState >= 1) ready(); else v.addEventListener('loadedmetadata', ready);
     v.addEventListener('play', label);
