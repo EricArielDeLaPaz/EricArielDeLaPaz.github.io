@@ -75,7 +75,6 @@
     'Study Buddy': {
       line: 'A desktop focus companion with installers for 3 operating systems.',
       img: 'study-buddy.png',
-      video: 'study-buddy-01-dock-windowing',
       alt: 'Study Buddy desktop focus companion',
       problem: 'I kept drifting to YouTube mid-study and wanted gentle help with focus and breaks, not a screen lock.',
       result: 'Working installers for Windows, Mac and Linux, used daily to find edge cases. Designed in Figma; built with AI-assisted React, TypeScript and Electron.',
@@ -210,15 +209,6 @@
     return copy;
   }
 
-  function video(data) {
-    var fig = el('figure', 'sbv scan-video');
-    fig.innerHTML = '<div class="sbv-frame"><video autoplay muted loop playsinline preload="metadata" width="1280" height="800">' +
-      '<source src="../assets/video/' + data.video + '.mp4#t=0.001" type="video/mp4"></video>' +
-      '<button type="button" class="sbv-toggle" aria-label="Pause video" hidden>Pause</button></div>';
-    fig.querySelector('video').setAttribute('aria-label', data.alt);
-    return fig;
-  }
-
   function figure(data) {
     var fig = el('figure', 'scan-figure');
     var img = el('img');
@@ -233,10 +223,16 @@
     box.setAttribute('data-scan-only', '');
     var back = el('a', 'scan-back', '← Home');
     back.href = '../index.html';
-    box.appendChild(back);
+    var fold = el('div', 'case-fold');   // first screen: back link, cover, Mini Eric
+    fold.appendChild(back);
+    if (!document.querySelector('main .container > .case-fold > .case-media')) {   // no Deep Dive cover to share
+      var media = figure(data);
+      media.classList.add('case-media');
+      fold.appendChild(media);
+    }
     var hello = greeting();
-    if (hello) box.appendChild(hello);
-    box.appendChild(data.video ? video(data) : figure(data));
+    if (hello) fold.appendChild(hello);
+    box.appendChild(fold);
     box.appendChild(el('h1', 'scan-name', name));
     box.appendChild(el('p', 'scan-lede', data.line));
 
@@ -273,6 +269,22 @@
     return box;
   }
 
+  /* Quick Scan shows the very same cover as Deep Dive: one element, moved between the two views,
+     so the animation or video is identical and only ever runs once. */
+  var cover = null, coverHome = null;
+
+  function placeCover() {
+    var fold = document.querySelector('.scan-case .case-fold');
+    if (!fold) return;
+    if (!cover) {
+      cover = document.querySelector('main .container > .case-fold > .case-media');
+      if (!cover) return;
+      coverHome = cover.parentNode;
+    }
+    var host = mode === SCAN ? fold : coverHome;
+    if (cover.parentNode !== host) host.insertBefore(cover, host.children[1] || null);   // under the back link / breadcrumb
+  }
+
   /* --------------------------------------------------------- tagging */
   // Quick Scan = quick reads, minimal images. Interactive replicas, covers and
   // long process sections are hidden; the summary card and outcomes stay.
@@ -284,6 +296,7 @@
     if (!main || !name || !CASES[name] || main.querySelector('.scan-case')) return;
     [].slice.call(main.children).forEach(deepOnly);
     main.insertBefore(buildCase(name, CASES[name]), main.firstChild);
+    placeCover();
   }
 
   function tagSitePages() {
@@ -503,6 +516,7 @@
     if (document.body) document.body.setAttribute('data-view-mode', mode);
     syncToggle();
     place();
+    placeCover();
     syncPills();
 
     // Keep the reader's place: re-anchor to the same heading after reflow.

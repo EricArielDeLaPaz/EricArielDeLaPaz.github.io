@@ -30,6 +30,14 @@ document.addEventListener('DOMContentLoaded', function () {
       if (stopped) v.pause(); else play();
     });
 
+    // Switching Quick Scan / Deep Dive moves the cover, which pauses it: resume if it is on screen.
+    window.addEventListener('viewmodechange', function () {
+      window.setTimeout(function () {
+        var r = v.getBoundingClientRect();
+        if (!stopped && r.height && r.top < window.innerHeight && r.bottom > 0) play();
+      }, 60);
+    });
+
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         onScreen = entries[0].isIntersecting;

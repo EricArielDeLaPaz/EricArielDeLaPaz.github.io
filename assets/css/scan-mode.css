@@ -224,4 +224,3 @@ html body .has-glide > a.sx-nav-link.is-active:not(#_):not(#_) {
 
 /* Quick Scan case page: greeting and clip share the column used by the cards below. */
 .scan-case .mini-eric-banner { margin: 0 !important; padding: 0 !important; border: 0 !important; width: 100%; }
-.scan-case .scan-video { margin: 0; }

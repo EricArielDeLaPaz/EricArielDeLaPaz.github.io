@@ -4392,11 +4392,9 @@ body[data-nav="playground"] .info-btn-primary:hover {
   *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
 }
 
-/* Case study opens with Mini Eric, then the cover */
+/* Case study cover */
 .sx-case .sx-cover.sx-cover-top{ margin:0 0 8px; }
 .sx-case .sx-main > .container > .sx-cover-top:first-child{ margin-top:0; }
-.sx-case .mini-eric-banner.is-header + :is(.sx-cover-top, .sbv-cover){ margin-top:8px; }
-.sx-case .sbv.sbv-cover{ margin-bottom:8px; }
 @media (max-width:720px){ .sx-case .sx-cover.sx-cover-top{ margin:0 0 4px; } }
 
 /* Home: Mini Eric sits between hero buttons and highlights; boxed highlights with padding */
@@ -4548,3 +4546,37 @@ video { max-width: 100%; }
   outline-offset: 4px;
   border-radius: 4px;
 }
+
+/* ------------------------------------------------------------
+   Case study first screen: breadcrumb, cover, Mini Eric.
+   The cover is sized from the screen height so all three fit,
+   and the rest of the page starts below the fold.
+   ------------------------------------------------------------ */
+.sx-case .sx-main { padding-top: 88px; }
+.case-fold {
+  --ratio: 1.6;
+  --reserve: 264px;   /* nav space + breadcrumb + Mini Eric + gaps */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(100%, max(480px, min(1040px, calc((100vh - var(--reserve)) * var(--ratio)))));
+  width: min(100%, max(480px, min(1040px, calc((100svh - var(--reserve)) * var(--ratio)))));
+  min-height: calc(100vh - 88px);
+  min-height: calc(100svh - 88px);
+  margin: 0 auto;
+  padding-bottom: 24px;
+}
+.case-fold:has(.secureid-stageshow-cover) { --ratio: 1.7778; }
+.case-fold:has(.scan-figure) { --ratio: 2; }
+.sx-case .case-fold > :is(.breadcrumb, .scan-back) { margin: 0 !important; }
+.sx-case .case-fold > .case-media { margin: 0 !important; }
+.sx-case .case-fold > .mini-eric-banner { margin: 0 0 auto !important; padding: 0 !important; }
+.sx-case .case-fold .mini-eric-img { width: auto !important; height: 96px !important; }
+.sx-case .sx-main > .container + .cs-hero { padding-top: 32px; }
+.sx-case .scan-case { padding-top: 0; }
+.sx-case .scan-case > .case-fold + * { margin-top: 8px; }
+@media (max-width: 899px) {
+  .case-fold { padding-bottom: 88px; }   /* clear of the docked Quick Scan / Deep Dive toggle */
+}
+
