@@ -7,7 +7,7 @@
  *   - the PRE-X-Ray style snapshot (taken the instant before the class is
  *     added, so colours/contrast describe the real design system)
  *   - the box-model highlighter overlay
- *   - click-to-copy, Escape to exit, auto-exit below 900px
+ *   - Alt+Click to copy, Escape to exit, auto-exit below 900px
  *
  * Public API: window.PortfolioXray { setActive, isActive, getSpec }
  */
@@ -286,6 +286,8 @@
     var t = e.target;
     if (!(t instanceof Element) || ignored(t)) return;
     if (isCanvas(t)) return;
+    // Normal clicks always work. Only Alt/Option + Click copies the CSS spec.
+    if (!e.altKey) return;
     e.preventDefault();
     e.stopPropagation();
     e.stopImmediatePropagation();

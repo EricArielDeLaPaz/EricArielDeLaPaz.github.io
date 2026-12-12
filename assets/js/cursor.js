@@ -71,6 +71,7 @@
           '<div class="hud-row hud-dim hud-font"></div>' +
           '<div class="hud-row hud-dim hud-space"></div>' +
           '<div class="hud-row hud-dim hud-extra"></div>' +
+          '<div class="hud-row hud-dim hud-hint">Alt+Click to copy CSS</div>' +
         '</div>' +
       '</div>';
     document.body.appendChild(root);

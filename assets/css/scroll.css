@@ -1,3 +1,5 @@
+@import url("tokens.css?v=1.0");
+@import url("components.css?v=1.0");
 /* ============================================================
    Scrolling portfolio layer (home + case studies)
    Uses the tokens from style.css: --bg, --gold, --text, accents.
@@ -167,8 +169,6 @@ html{ scroll-behavior:smooth; scroll-padding-top:96px; }
   --text-dim: #6b5e4f;
   --text-faint: #6b5d4d;
 
-  --gold: #7a5a14;
-  --gold-bright: #7c5a1a;
   --gold-dim: #b89758;
 
   --secureid: #7a5a14;
@@ -341,8 +341,7 @@ html {
    Stroke around the nav capsule matches each project color
    ------------------------------------------------------------ */
 .sx-case {
-  --gold: var(--accent);
-  --gold-bright: var(--accent);
+  /* --gold / --gold-bright / --gold-hover for accent pages live in tokens.css */
   --gold-dim: color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
@@ -2647,8 +2646,6 @@ p, li, dd, dt,
   --text: #171512;
   --text-dim: #544f46;
   --text-faint: #857e74;
-  --gold: #997324;
-  --gold-bright: #b88e2c;
   --gold-soft: rgba(153, 115, 36, 0.09);
   --ok: #146c34;
   --shadow-sm: 0 2px 8px rgba(35, 25, 10, 0.04);
@@ -4690,80 +4687,4 @@ video { max-width: 100%; }
 }
 @media (max-width: 860px) {
   .card-theme-dungeon .featured-card-preview:not(#_) { aspect-ratio: 16 / 9 !important; height: auto !important; min-height: 0 !important; }
-}
-
-/* ============================================================
-   INTERACTIVE STATE SYSTEM: one set of tokens and states for
-   buttons, toggles, tabs and nav controls.
-   ============================================================ */
-:root {
-  --control-ease: 160ms ease;
-  --focus-ring: 2px solid var(--gold-bright, #7a5a14);
-  --focus-offset: 2px;
-  --control-hover-bg: rgba(154, 116, 40, 0.08);
-  --control-active-bg: rgba(217, 172, 84, 0.16);
-  --control-active-border: rgba(154, 116, 40, 0.32);
-}
-
-/* Focus: identical ring everywhere */
-:is(.sx-btn, .sx-btn-primary, .info-btn, .info-btn-primary, .sx-nav a, .sx-nav-info-btn, .xr-pill, .scan-opt, .ps-tab, .sbv-toggle, .ec-footer-btn, .exp-copy .sx-spec-link, .spec-strip .sx-spec-link):focus-visible:not(#_) {
-  outline: var(--focus-ring) !important;
-  outline-offset: var(--focus-offset) !important;
-}
-
-/* Outline buttons: tint, no lift, no shadow jump */
-:is(.sx-btn:not(.sx-btn-primary), .info-btn:not(.info-btn-primary)):not(#_) {
-  transition: background-color var(--control-ease), border-color var(--control-ease), color var(--control-ease) !important;
-}
-:is(.sx-btn:not(.sx-btn-primary), .info-btn:not(.info-btn-primary)):not(#_):hover {
-  background-color: var(--control-hover-bg) !important;
-  border-color: var(--gold-bright) !important;
-  color: var(--gold-bright) !important;
-  transform: none !important;
-  box-shadow: none !important;
-}
-
-/* Primary buttons: settle to the brighter gold */
-:is(.sx-btn-primary, .info-btn-primary):not(#_) {
-  transition: background-color var(--control-ease), border-color var(--control-ease), color var(--control-ease) !important;
-}
-:is(.sx-btn-primary, .info-btn-primary):not(#_):hover {
-  background-color: var(--gold-bright) !important;
-  border-color: var(--gold-bright) !important;
-  transform: none !important;
-  box-shadow: none !important;
-}
-html body.xray-mode.is-light :is(.sx-btn-primary, .info-btn-primary):not(#_):hover {
-  background-color: #e6c25a !important;
-  border-color: #e6c25a !important;
-  color: #0b0e14 !important;
-}
-
-/* Press */
-:is(.sx-btn, .sx-btn-primary, .info-btn, .info-btn-primary, .sx-nav-info-btn, .xr-pill, .scan-opt, .ps-tab, .sbv-toggle, .ec-footer-btn):active:not(#_) {
-  transform: scale(0.98) !important;
-}
-
-/* Info nav button matches nav links */
-.sx-nav-info-btn:not(#_) { transition: color var(--control-ease), background-color var(--control-ease) !important; }
-.sx-nav-info-btn:not(#_):hover { color: var(--text) !important; background-color: var(--control-hover-bg) !important; }
-.sx-nav-info-btn[aria-expanded="true"]:not(#_) {
-  color: var(--gold-bright) !important;
-  background-color: var(--control-active-bg) !important;
-  font-weight: 600 !important;
-}
-.sx-nav a:not(#_):hover:not(.is-active) { background-color: var(--control-hover-bg) !important; }
-.ec-footer-btn:not(#_) { transition: color var(--control-ease), background-color var(--control-ease) !important; }
-
-/* Disabled: one look for every control */
-:is(.sx-btn, .sx-btn-primary, .info-btn, .info-btn-primary, .sx-nav-info-btn, .xr-pill, .ps-tab, .scan-opt, .sbv-toggle, .ec-footer-btn):is(:disabled, [aria-disabled="true"]):not(#_) {
-  opacity: 0.45 !important;
-  cursor: not-allowed !important;
-  pointer-events: none !important;
-  transform: none !important;
-  box-shadow: none !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :is(.sx-btn, .sx-btn-primary, .info-btn, .info-btn-primary, .sx-nav-info-btn, .xr-pill, .scan-opt, .ps-tab, .sbv-toggle, .ec-footer-btn):active:not(#_) { transform: none !important; }
 }

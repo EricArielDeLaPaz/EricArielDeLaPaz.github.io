@@ -58,7 +58,7 @@
   text-align: center;
   transition: color var(--control-ease, 160ms ease), background-color var(--control-ease, 160ms ease);
 }
-.ps-tab:hover { color: var(--text, #2a241c); }
+.ps-tab:not([aria-selected="true"]):hover { color: var(--text, #2a241c); background-color: var(--control-hover-bg, rgba(140, 102, 26, 0.09)); }
 .ps-tab:active { transform: scale(0.98); }
 .ps-tab:is(:disabled, [aria-disabled="true"]) { opacity: 0.45; cursor: not-allowed; pointer-events: none; transform: none; box-shadow: none; }
 .ps-tab[aria-selected="true"] { color: var(--gold-bright, #7c5a1a); font-weight: 600; }

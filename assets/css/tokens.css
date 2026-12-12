@@ -1,0 +1,42 @@
+/* ============================================================
+   tokens.css: single source of truth for colour + control tokens.
+   Light mode (default), case-study accents, and Dev Mode.
+   Loaded before scroll.css. Do not redeclare --gold* elsewhere.
+   ============================================================ */
+:root,
+.sx-page {
+  --gold: #8c661a;            /* filled controls, white text >= 4.9:1 */
+  --gold-hover: #6c4d10;      /* filled hover: clearly deeper */
+  --gold-bright: #7a5814;     /* outline text/borders, active labels */
+  --btn-primary-bg: var(--gold);
+  --btn-primary-hover: var(--gold-hover);
+  --control-hover-bg: rgba(140, 102, 26, 0.09);
+  --control-active-bg: rgba(140, 102, 26, 0.16);
+  --control-active-border: rgba(140, 102, 26, 0.34);
+  --focus-ring: 2px solid var(--gold-bright);
+  --focus-offset: 2px;
+  --control-ease: 160ms ease;
+}
+
+/* Case-study pages: every control follows the project accent */
+.sx-case {
+  --gold: var(--accent);
+  --gold-bright: var(--accent);
+  --gold-hover: color-mix(in srgb, var(--accent) 82%, #000000);
+  --btn-primary-bg: var(--accent);
+  --btn-primary-hover: color-mix(in srgb, var(--accent) 82%, #000000);
+}
+
+/* Dev Mode */
+html body.xray-mode.xray-mode.is-light,
+body.xray-mode {
+  --gold: #d4af37;
+  --gold-hover: #e6c25a;
+  --gold-bright: #e6c25a;
+  --btn-primary-bg: #d4af37;
+  --btn-primary-hover: #e6c25a;
+  --control-hover-bg: rgba(212, 175, 55, 0.14);
+  --control-active-bg: rgba(212, 175, 55, 0.22);
+  --control-active-border: rgba(212, 175, 55, 0.45);
+  --focus-ring: 2px solid #e6c25a;
+}

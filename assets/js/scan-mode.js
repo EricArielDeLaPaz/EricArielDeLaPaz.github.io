@@ -368,7 +368,6 @@
     toggle = el('div', 'scan-toggle');
     toggle.setAttribute('role', 'group');
     toggle.setAttribute('aria-label', 'Reading mode');
-    toggle.setAttribute('data-xray-ignore', '');
     toggle.appendChild(el('span', 'scan-thumb glide-pill'));
     toggle.lastChild.setAttribute('aria-hidden', 'true');
 
