@@ -7,7 +7,7 @@
   <meta name="description" content="Interactive experiments, token playgrounds, and working micro-apps by Eric Ariel De La Paz.">
   <link rel="icon" type="image/png" href="assets/images/profile.png">
   <link rel="stylesheet" href="assets/css/style.css?v=3">
-  <link rel="stylesheet" href="assets/css/scroll.css?v=3.5">
+  <link rel="stylesheet" href="assets/css/scroll.css?v=3.6">
   <link rel="stylesheet" href="assets/css/cursor.css?v=2.0">
   <link rel="stylesheet" href="assets/css/scan-mode.css?v=2.2">
   <link rel="stylesheet" href="assets/css/xray.css?v=2.1">
@@ -90,36 +90,34 @@
       <!-- Hero Header -->
       <header class="about-hero">
         <h1 class="about-title">Creative coding, token experiments, and playful interactions.</h1>
-        <p class="about-lede">A space where I test interaction physics, build micro-apps like Study Buddy, make games for friends, and explore where design systems meet production-ready code. Currently deepening: Vanilla JS → TypeScript → React → Storybook &amp; Figma Code Connect.</p>
+        <p class="about-lede">A space where I test interaction physics, build micro-apps like Study Buddy, make games for friends, and explore where design systems meet production-ready code.</p>
       </header>
 
       <section class="about-section" id="lab-birthday-dungeon">
         <div class="section-badge"><span>01</span> Built as a Gift</div>
-        <div class="sb-showcase-card">
-          <div class="sb-showcase-frame">
-            <a href="https://ericarieldelapaz.tech/birthday-dungeon/" target="_blank" rel="noopener" data-cursor-label="Open Website" title="Play Mythic Dungeon" aria-label="Play Mythic Dungeon (live game)" style="display:block; cursor:pointer; text-decoration:none;">
-              <video class="bd-video" data-play-in-view autoplay muted loop playsinline preload="metadata" poster="assets/images/birthday-dungeon-poster.jpg" width="1280" height="720" aria-label="Screen recording of Mythic Dungeon: choosing a champion, a battle, freeing companions, and the shop">
+        <article class="featured-card card-theme-dungeon">
+          <div class="featured-card-grid">
+            <a href="https://ericarieldelapaz.tech/birthday-dungeon/" target="_blank" rel="noopener" class="featured-card-preview" data-cursor-label="Open Website" title="Play Mythic Dungeon" aria-label="Play Mythic Dungeon (live game)">
+              <video class="featured-card-img bd-video" data-play-in-view autoplay muted loop playsinline preload="metadata" poster="assets/images/birthday-dungeon-poster.jpg" width="1280" height="720" aria-label="Screen recording of Mythic Dungeon: choosing a champion, a battle, freeing companions, and the shop">
                 <source src="assets/video/birthday-dungeon.webm" type="video/webm">
                 <source src="assets/video/birthday-dungeon.mp4" type="video/mp4">
               </video>
             </a>
-          </div>
-          <div class="sb-showcase-caption">
-            <h3>Mythic Dungeon: a birthday adventure</h3>
-            <p>In high school I made slideshow games for my friends, with characters, gold, enemies and a shop, all stitched together with slide links. Years later I wanted that memory back, so I rebuilt it as a real turn-based dungeon crawler and gave it to a friend for his birthday. You pick a champion, free caged companions, spend gold at the shop between fights, and push through 16 stages to break the Eclipse Throne.</p>
-            <div class="featured-tags">
-              <span>React 19</span><span>TypeScript</span><span>Tailwind</span><span>Game Design</span>
-            </div>
-            <div class="sb-showcase-links">
-              <a href="https://ericarieldelapaz.tech/birthday-dungeon/" target="_blank" rel="noopener" class="sx-btn sx-btn-primary">
-                <span>Play the game</span>
-              </a>
-              <a href="https://github.com/EricArielDeLaPaz/birthday-dungeon" target="_blank" rel="noopener" class="sx-btn">
-                <span>View source</span>
-              </a>
+            <div class="featured-card-content">
+              <div class="featured-meta-row">
+                <span class="featured-role">Personal Project</span>
+                <span class="featured-year">Playable · 2026</span>
+              </div>
+              <h3 class="featured-title">Mythic Dungeon: a birthday adventure</h3>
+              <p class="featured-desc">A turn-based dungeon crawler rebuilt from the slideshow games I made for friends in high school. Pick a champion, free caged companions, spend gold between fights, and clear 16 stages to break the Eclipse Throne.</p>
+              <div class="featured-outcome-banner"><strong>Built with:</strong> React 19, TypeScript, and Tailwind CSS — shipped live as a playable birthday gift.</div>
+              <div class="featured-cta-row">
+                <a href="https://ericarieldelapaz.tech/birthday-dungeon/" target="_blank" rel="noopener" class="sx-btn sx-btn-primary"><span>Play the game</span></a>
+                <a href="https://github.com/EricArielDeLaPaz/birthday-dungeon" target="_blank" rel="noopener" class="sx-btn"><span>View source</span></a>
+              </div>
             </div>
           </div>
-        </div>
+        </article>
       </section>
 
 

@@ -4496,7 +4496,8 @@ video { max-width: 100%; }
 #lab-birthday-dungeon .sb-showcase-frame { background: #12151c !important; }
 
 /* Inline links inside experience cards (Home, Quick Scan clones, About) */
-.exp-copy .sx-spec-link {
+.exp-copy .sx-spec-link,
+.spec-strip .sx-spec-link {
   color: var(--gold) !important;
   font-weight: 600;
   text-decoration: underline;
@@ -4504,13 +4505,16 @@ video { max-width: 100%; }
   text-decoration-thickness: 1px;
 }
 .exp-copy .sx-spec-link:hover,
-.exp-copy .sx-spec-link:focus-visible {
+.exp-copy .sx-spec-link:focus-visible,
+.spec-strip .sx-spec-link:hover,
+.spec-strip .sx-spec-link:focus-visible {
   color: var(--gold-bright) !important;
   text-decoration-thickness: 2px;
   background: color-mix(in srgb, var(--gold) 12%, transparent);
   border-radius: 4px;
 }
-.exp-copy .sx-spec-link:focus-visible {
+.exp-copy .sx-spec-link:focus-visible,
+.spec-strip .sx-spec-link:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 4px;
   border-radius: 4px;
@@ -4668,3 +4672,8 @@ video { max-width: 100%; }
 .sx-case h4:not(#_) { margin-bottom: 12px !important; }
 .sx-kicker:not(#_) { margin-bottom: 12px !important; }
 .about-lede:not(#_) { margin-top: 16px !important; }
+
+/* Playground: Mythic Dungeon uses the same featured-card system as Home */
+.card-theme-dungeon .featured-card-preview { background: #0d0f14 !important; }
+.featured-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.card-theme-dungeon .featured-card-content { justify-content: center; }
