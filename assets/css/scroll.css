@@ -4677,3 +4677,17 @@ video { max-width: 100%; }
 .card-theme-dungeon .featured-card-preview { background: #0d0f14 !important; }
 .featured-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
 .card-theme-dungeon .featured-card-content { justify-content: center; }
+
+/* Mythic Dungeon: video fills the whole preview column, edge to edge */
+.card-theme-dungeon .featured-card-preview:not(#_) {
+  display: block !important; width: 100% !important; height: 100% !important;
+  align-self: stretch !important; background: #0d0f14 !important; overflow: hidden !important;
+}
+.card-theme-dungeon .featured-card-preview:not(#_) > video.bd-video,
+.card-theme-dungeon .featured-card-preview:not(#_) .featured-card-img {
+  display: block !important; width: 100% !important; height: 100% !important; aspect-ratio: auto !important;
+  object-fit: cover !important; object-position: center !important; background: #0d0f14 !important;
+}
+@media (max-width: 860px) {
+  .card-theme-dungeon .featured-card-preview:not(#_) { aspect-ratio: 16 / 9 !important; height: auto !important; min-height: 0 !important; }
+}
