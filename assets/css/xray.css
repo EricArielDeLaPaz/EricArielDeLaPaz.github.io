@@ -30,7 +30,11 @@
     cursor: pointer;
     transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
   }
-  .xr-pill:focus-visible { outline: 3px solid var(--gold-bright, #7a5a14); outline-offset: 2px; }
+  .xr-pill:focus-visible { outline: var(--focus-ring, 2px solid var(--gold-bright, #7a5a14)) !important; outline-offset: var(--focus-offset, 2px) !important; }
+  .xr-pill:not([aria-pressed="true"]):hover { background-color: var(--control-hover-bg, rgba(154, 116, 40, 0.08)); border-color: var(--gold-bright, #7a5a14); color: var(--text); }
+  .xr-pill[aria-pressed="true"]:hover { background-color: #161c26; border-color: #e6c25a; }
+  .xr-pill:active { transform: scale(0.98); }
+  .xr-pill:is(:disabled, [aria-disabled="true"]) { opacity: 0.45; cursor: not-allowed; pointer-events: none; transform: none; box-shadow: none; }
   .xr-code { font: 500 12px/16px var(--font-mono, monospace); letter-spacing: 0; color: inherit; }
   .xr-switch {
     position: relative;
@@ -78,6 +82,10 @@
 
   /* ---------- Blueprint tokens ---------- */
   html body.xray-mode.xray-mode.is-light {
+    --control-hover-bg: rgba(212, 175, 55, 0.12);
+    --control-active-bg: rgba(212, 175, 55, 0.18);
+    --control-active-border: rgba(212, 175, 55, 0.45);
+    --focus-ring: 2px solid #e6c25a;
     --bg: #0b0e14;
     --bg-raised: #0d1117;
     --bg-subtle: #0d1117;
@@ -206,4 +214,5 @@
 @media (prefers-reduced-motion: reduce) {
   html.xr-anim *, html.xr-anim *::before, html.xr-anim *::after { transition-duration: 0.01ms !important; }
   .xr-pill, .xr-switch, .xr-switch::after { transition-duration: 0.01ms; }
+  .xr-pill:active { transform: none; }
 }

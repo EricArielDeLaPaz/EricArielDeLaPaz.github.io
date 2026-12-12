@@ -64,7 +64,7 @@ html.lb-open { overflow: hidden; }
   cursor: pointer;
 }
 .lb-close:hover { background: #faf3e0; }
-.lb-close:focus-visible { outline: 3px solid var(--gold-bright, #7a5a14); outline-offset: 2px; }
+.lb-close:focus-visible { outline: var(--focus-ring, 2px solid var(--gold-bright, #7a5a14)); outline-offset: var(--focus-offset, 2px); }
 
 @media (max-width: 720px) { .lb { padding: 16px; } .lb-stage img, .lb-stage video { max-height: calc(100vh - 96px); } }
 @media (prefers-reduced-motion: reduce) { .lb, .lb-panel { transition-duration: 0.01ms; } }

@@ -52,10 +52,14 @@ html[data-view-mode="quick-scan"] .sx-section { padding-top: 64px; padding-botto
   background: transparent;
 }
 .scan-opt { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; text-decoration: none; }
-.scan-opt:focus-visible { outline: 3px solid var(--gold-bright, #7a5a14); outline-offset: 2px; }
+.scan-opt { transition: color var(--control-ease, 160ms ease), background-color var(--control-ease, 160ms ease); }
+.scan-opt:focus-visible { outline: var(--focus-ring, 2px solid var(--gold-bright, #7a5a14)) !important; outline-offset: var(--focus-offset, 2px) !important; }
+.scan-opt:active { transform: scale(0.98); }
+.scan-opt:is(:disabled, [aria-disabled="true"]) { opacity: 0.45; cursor: not-allowed; pointer-events: none; transform: none; box-shadow: none; }
+.scan-toggle[data-placement="dock"] .scan-opt:not(.is-active):hover { color: var(--text, #2a241c); background-color: var(--control-hover-bg, rgba(154, 116, 40, 0.08)); }
 
 .scan-toggle[data-placement="dock"] .scan-opt {
-  padding: 8px 14px;
+  padding: 8px 16px;
   border-radius: 999px;
   color: var(--text-dim, #6b5e4f);
   font: 500 14px/20px var(--font-sans);
@@ -63,7 +67,7 @@ html[data-view-mode="quick-scan"] .sx-section { padding-top: 64px; padding-botto
 }
 .scan-toggle[data-placement="dock"] .scan-opt.is-active {
   color: var(--gold-bright, #7c5a1a);
-  background: rgba(217, 172, 84, 0.16);
+  background: var(--control-active-bg, rgba(217, 172, 84, 0.16));
   font-weight: 600;
 }
 
@@ -100,6 +104,7 @@ html[data-view-mode="quick-scan"] .sx-section { padding-top: 64px; padding-botto
 
 @media (prefers-reduced-motion: reduce) {
   .scan-opt { transition-duration: 0.01ms; }
+  .scan-opt:active { transform: none; }
   html.scan-switching main { animation: none; }
   .glide-pill { transition: none; }
 }
