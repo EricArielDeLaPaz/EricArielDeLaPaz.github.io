@@ -133,18 +133,15 @@
     list.forEach(function (a) {
       if ((a.getAttribute('href') || '').charAt(0) === '#') return;
       var c = a.cloneNode(true);
-      c.classList.remove('sx-btn-primary');
-      wrap.appendChild(c);
+      wrap.appendChild(c);   // the Copy Email clone keeps data-copy-email, so the shared handler covers it
     });
-    var first = wrap.querySelector('a');
-    if (first) first.classList.add('sx-btn-primary');
   }
 
   /* Experience: the very same cards as Deep Dive (copied, so they can never drift). */
   function buildExperience() {
     var cards = [].slice.call(document.querySelectorAll('#experience .exp-row-card'));
     if (!cards.length) return null;
-    var block = section(txt('#experience-title') || 'Experience');
+    var block = section(txt('#experience .sx-kicker') || 'Experience');
     var list = el('div', 'experience-list');
     cards.forEach(function (c) { list.appendChild(c.cloneNode(true)); });
     block.appendChild(list);
@@ -179,7 +176,14 @@
     head.appendChild(el('h1', 'scan-name', txt('.info-name') || 'Eric Ariel De La Paz'));
     head.appendChild(el('p', 'scan-role', txt('.info-role') || 'Product Designer'));
     var cta = el('div', 'scan-cta');
-    cloneLinks([].slice.call(document.querySelectorAll('.sx-hero .sx-cta a')), cta);
+    cloneLinks([].slice.call(document.querySelectorAll('.sx-hero .sx-cta > *')), cta);
+    var resume = document.querySelector('.info-actions a[href$=".pdf"]');
+    if (resume) {
+      var r = el('a', 'sx-btn');
+      r.href = resume.getAttribute('href'); r.target = '_blank'; r.rel = 'noopener';
+      r.textContent = 'Resume';
+      cta.appendChild(r);
+    }
     head.appendChild(cta);
     brief.appendChild(head);
 

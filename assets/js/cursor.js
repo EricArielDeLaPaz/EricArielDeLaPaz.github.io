@@ -1,5 +1,5 @@
 /**
- * X-Ray inspection reticle + gold-leaf card illumination.
+ * Dev Mode inspection reticle + gold-leaf card illumination.
  *
  * Normal browsing keeps the native OS cursor. The custom reticle and spec HUD
  * are built only while X-Ray is on (body.xray-mode, or body.xray-active) and
@@ -421,7 +421,8 @@
       hudRefs.font.textContent = spec.hasText
         ? spec.font.family + ' • ' + spec.font.size + '/' + spec.font.lh + ' • ' + spec.font.weight
         : 'no text node';
-      hudRefs.space.textContent = 'pad ' + box4(spec.pad) + ' • mar ' + box4(spec.mar);
+      var onGrid = spec.pad.concat(spec.mar).every(function (n) { return Math.round(n) % 4 === 0; });
+      hudRefs.space.textContent = 'pad ' + box4(spec.pad) + ' • mar ' + box4(spec.mar) + ' • ' + (onGrid ? '4px grid ✓' : 'off 4px grid');
       hudRefs.extra.textContent = 'gap ' + spec.gap + ' • r ' + spec.radius + (spec.token ? ' • ' + spec.token : '');
     } else {
       var cs = getComputedStyle(el);
