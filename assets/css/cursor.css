@@ -214,7 +214,7 @@ body[data-accent="studybuddy"] { --pc-text: #6b46b8; --pc-ui: #6b46b8; --pc-ui-d
   .pc-ring-shape { display: grid; place-items: center; overflow: hidden; }
   .pc-label {
     color: var(--pc-text);                    /* the same gold as selected nav text */
-    font: 600 14px/20px 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font: 600 14px/20px var(--font-sans);
     white-space: nowrap;
     opacity: 0;
     transition: opacity 0.12s ease;
@@ -254,7 +254,7 @@ body[data-accent="studybuddy"] { --pc-text: #6b46b8; --pc-ui: #6b46b8; --pc-ui-d
     border-radius: 4px;
     background: var(--pc-ink);
     color: #f5f1e8;                          /* 15.4:1 on ink */
-    font: 500 12px/16px 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font: 500 12px/16px var(--font-mono);
     letter-spacing: 0;
     text-align: left;
     opacity: 0;
@@ -308,4 +308,9 @@ body[data-accent="studybuddy"] { --pc-text: #6b46b8; --pc-ui: #6b46b8; --pc-ui-d
   .pc, .pc *, .pc *::before, .pc *::after,
   :is(.gold-card, .case-study-card, .featured-card)::before { transition-duration: 0.01ms !important; }
   .pc-snap, .pc-snap[data-settle="true"], .pc-label { transition-duration: 0.01ms !important; }
+}
+
+/* Reduced motion: the X-Ray reticle moves with the pointer, with no easing or morphing. */
+@media (prefers-reduced-motion: reduce) {
+  .pc, .pc *, .pc *::before, .pc *::after { transition: none !important; animation: none !important; }
 }

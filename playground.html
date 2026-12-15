@@ -3,21 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Playground | Eric Ariel De La Paz — Design Engineering Lab</title>
+  <title>Playground | Eric Ariel De La Paz — UX Engineering Lab</title>
   <meta name="description" content="Interactive experiments, token playgrounds, and working micro-apps by Eric Ariel De La Paz.">
   <link rel="icon" type="image/png" href="assets/images/profile.png">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/scroll.css?v=2.4">
-  <link rel="stylesheet" href="assets/css/cursor.css?v=1.0">
-  <link rel="stylesheet" href="assets/css/scan-mode.css?v=1.0">
-  <link rel="stylesheet" href="assets/css/xray.css?v=1.3">
-  <script src="assets/js/scan-mode.js?v=1.0"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=1.0">
+  <link rel="stylesheet" href="assets/css/scroll.css?v=4.0">
+  <link rel="stylesheet" href="assets/css/components.css?v=1.0">
+  <link rel="stylesheet" href="assets/css/cursor.css?v=2.0">
+  <link rel="stylesheet" href="assets/css/scan-mode.css?v=2.3">
+  <link rel="stylesheet" href="assets/css/xray.css?v=2.3">
+  <script src="assets/js/scan-mode.js?v=2.8"></script>
   <link rel="stylesheet" href="assets/css/study-buddy-stageshow.css?v=12.3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
   <!-- Analytics (Microsoft Clarity) loads only after the visitor accepts. See assets/js/consent.js -->
-  <script src="assets/js/consent.js?v=1.0" defer></script>
+  <script src="assets/js/consent.js?v=2.0" defer></script>
+  <link rel="stylesheet" href="assets/css/type.css?v=6">
 </head>
 <body class="sx-page is-light" data-nav="playground">
   
@@ -49,7 +52,7 @@
         </div>
         <p class="info-bio">Building tokenized Figma systems, interaction prototypes, and engineering-ready workflows. Texas-based, open to remote and relocation.</p>
         <div class="info-actions">
-          <button type="button" class="info-btn info-btn-copy" id="copyEmailBtn" data-email="ericforall247@gmail.com" title="Click to copy email">
+          <button type="button" class="info-btn info-btn-copy" id="copyEmailBtn" data-copy-email="ericforall247@gmail.com" title="Click to copy email">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             <span class="btn-label">Copy Email</span>
             <span class="copy-toast" id="copyToast" aria-live="polite">Copied!</span>
@@ -88,39 +91,37 @@
 
       <!-- Hero Header -->
       <header class="about-hero">
-        <p class="sx-kicker"><i class="sx-dot" aria-hidden="true"></i> The Design Engineering Sandbox</p>
         <h1 class="about-title">Creative coding, token experiments, and playful interactions.</h1>
         <p class="about-lede">A space where I test interaction physics, build micro-apps like Study Buddy, make games for friends, and explore where design systems meet production-ready code.</p>
       </header>
 
       <section class="about-section" id="lab-birthday-dungeon">
         <div class="section-badge"><span>01</span> Built as a Gift</div>
-        <div class="sb-showcase-card">
-          <div class="sb-showcase-frame">
-            <a href="https://ericarieldelapaz.tech/birthday-dungeon/" target="_blank" rel="noopener" data-cursor-label="Open Website" title="Play Mythic Dungeon" aria-label="Play Mythic Dungeon (live game)" style="display:block; cursor:pointer; text-decoration:none;">
-              <video class="bd-video" data-play-in-view autoplay muted loop playsinline preload="metadata" poster="assets/images/birthday-dungeon-poster.jpg" width="1280" height="720" aria-label="Screen recording of Mythic Dungeon: choosing a champion, a battle, freeing companions, and the shop">
+        <article class="featured-card card-theme-dungeon">
+          <div class="featured-card-grid">
+            <a href="https://ericarieldelapaz.tech/birthday-dungeon/" target="_blank" rel="noopener" class="featured-card-preview" data-cursor-label="Open Website" title="Play Mythic Dungeon" aria-label="Play Mythic Dungeon (live game)">
+              <video class="featured-card-img bd-video" data-play-in-view autoplay muted loop playsinline preload="metadata" poster="assets/images/birthday-dungeon-poster.jpg" width="1280" height="720" aria-label="Screen recording of Mythic Dungeon: choosing a champion, a battle, freeing companions, and the shop">
                 <source src="assets/video/birthday-dungeon.webm" type="video/webm">
                 <source src="assets/video/birthday-dungeon.mp4" type="video/mp4">
               </video>
             </a>
-          </div>
-          <div class="sb-showcase-caption">
-            <h3>Mythic Dungeon: a birthday adventure</h3>
-            <p>In high school I made slideshow games for my friends, with characters, gold, enemies and a shop, all stitched together with slide links. Years later I wanted that memory back, so I rebuilt it as a real turn-based dungeon crawler and gave it to a friend for his birthday. You pick a champion, free caged companions, spend gold at the shop between fights, and push through 16 stages to break the Eclipse Throne.</p>
-            <div class="featured-tags">
-              <span>React 19</span><span>TypeScript</span><span>Tailwind</span><span>Game Design</span>
-            </div>
-            <div class="sb-showcase-links">
-              <a href="https://ericarieldelapaz.tech/birthday-dungeon/" target="_blank" rel="noopener" class="sx-btn sx-btn-primary">
-                <span>Play the game</span>
-              </a>
-              <a href="https://github.com/EricArielDeLaPaz/birthday-dungeon" target="_blank" rel="noopener" class="sx-btn">
-                <span>View source</span>
-              </a>
+            <div class="featured-card-content">
+              <div class="featured-meta-row">
+                <span class="featured-role">Personal Project</span>
+                <span class="featured-year">Playable · 2026</span>
+              </div>
+              <h3 class="featured-title">Mythic Dungeon: a birthday adventure</h3>
+              <p class="featured-desc">A turn-based dungeon crawler rebuilt from the slideshow games I made for friends in high school. Pick a champion, free caged companions, spend gold between fights, and clear 16 stages to break the Eclipse Throne.</p>
+              <div class="featured-outcome-banner"><strong>Built with:</strong> React 19, TypeScript, and Tailwind CSS — shipped live as a playable birthday gift.</div>
+              <div class="featured-cta-row">
+                <a href="https://ericarieldelapaz.tech/birthday-dungeon/" target="_blank" rel="noopener" class="sx-btn sx-btn-primary"><span>Play the game</span></a>
+                <a href="https://github.com/EricArielDeLaPaz/birthday-dungeon" target="_blank" rel="noopener" class="sx-btn"><span>View source</span></a>
+              </div>
             </div>
           </div>
-        </div>
+        </article>
       </section>
+
 
       
     
@@ -149,8 +150,8 @@
     </div>
   </footer>
   <script src="assets/js/scroll.js"></script>
-  <script src="assets/js/cursor.js?v=1.0" defer></script>
-  <script src="assets/js/xray.js?v=1.0" defer></script>
+  <script src="assets/js/cursor.js?v=2.2" defer></script>
+  <script src="assets/js/xray.js?v=1.3" defer></script>
   <script src="assets/js/study-buddy-stageshow.js?v=12.3"></script>
   <script>
     // Block synthetic/simulated clicks from stageshow demos on wrapper <a> links

@@ -103,7 +103,7 @@
       'font:400 14px/1.5 var(--font-body,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif);text-align:left}' +
     '.ec-banner[hidden]{display:none}' +
     '.ec-banner *{box-sizing:border-box}' +
-    '.ec-title{margin:0 0 8px;font:700 16px/1.3 var(--font-display,"Plus Jakarta Sans",Inter,sans-serif);color:#171512;letter-spacing:0}' +
+    '.ec-title{margin:0 0 8px;font:700 16px/1.3 var(--font-sans,Inter,sans-serif);color:#171512;letter-spacing:0}' +
     '.ec-text{margin:0 0 12px;color:#544f46;font-size:14px;line-height:1.5;max-width:none}' +
     '.ec-status{margin:0 0 16px;padding:8px 12px;border-radius:8px;background:#f3f1ec;color:#3d3933;font-size:13px;line-height:1.4}' +
     '.ec-status[hidden]{display:none}' +

@@ -20,7 +20,6 @@
   // 1. INFO POPOVER DROPDOWN
   const infoBtn = document.getElementById('infoBtn');
   const infoPopover = document.getElementById('infoPopover');
-  const copyEmailBtn = document.getElementById('copyEmailBtn');
 
   if (infoBtn && infoPopover) {
     infoBtn.addEventListener('click', (e) => {
@@ -45,16 +44,28 @@
     });
   }
 
-  // Copy Email Toast
-  if (copyEmailBtn) {
-    copyEmailBtn.addEventListener('click', () => {
-      const email = copyEmailBtn.dataset.email || 'ericforall247@gmail.com';
-      navigator.clipboard.writeText(email).then(() => {
-        copyEmailBtn.classList.add('copied');
-        setTimeout(() => copyEmailBtn.classList.remove('copied'), 2000);
-      });
-    });
-  }
+  // Copy Email: every [data-copy-email] button (hero, info popover, Quick Scan copy) shares this handler.
+  const copyEmail = (btn) => {
+    const email = btn.dataset.copyEmail || btn.dataset.email || 'ericforall247@gmail.com';
+    const done = () => {
+      btn.classList.add('copied');
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => btn.classList.remove('copied'), 2000);
+    };
+    const fallback = () => {
+      const t = document.createElement('textarea');
+      t.value = email; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { if (document.execCommand('copy')) done(); } catch (e) { /* nothing more to try */ }
+      document.body.removeChild(t);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(email).then(done, fallback);
+    else fallback();
+  };
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest ? e.target.closest('[data-copy-email], #copyEmailBtn[data-email]') : null;
+    if (btn) copyEmail(btn);
+  });
 
   // 2. MINI ERIC EMOTE & SPEECH ROTATOR
   const miniEricChars = document.querySelectorAll('.mini-eric-char');

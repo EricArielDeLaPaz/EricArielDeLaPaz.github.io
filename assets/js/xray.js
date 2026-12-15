@@ -1,5 +1,5 @@
 /**
- * X-Ray dev-mode inspector (desktop fine-pointer only).
+ * Dev Mode inspector (formerly X-Ray; hooks keep the PortfolioXray / xray-mode names) (desktop fine-pointer only).
  *
  * Toggle -> body.xray-mode (obsidian blueprint). The crosshair and spec HUD
  * are rendered by cursor.js; this file owns:
@@ -7,7 +7,7 @@
  *   - the PRE-X-Ray style snapshot (taken the instant before the class is
  *     added, so colours/contrast describe the real design system)
  *   - the box-model highlighter overlay
- *   - click-to-copy, Escape to exit, auto-exit below 900px
+ *   - Alt+Click to copy, Escape to exit, auto-exit below 900px
  *
  * Public API: window.PortfolioXray { setActive, isActive, getSpec }
  */
@@ -77,10 +77,39 @@
   function px(v) { var n = parseFloat(v); return isNaN(n) ? 0 : n; }
   function four(cs, p) { return ['Top', 'Right', 'Bottom', 'Left'].map(function (s) { return px(cs[p + s]); }); }
 
+  var TOKENS = ['--gold', '--card', '--border', '--text'];
+  var tokenMap = null;
+  function tokenTable() {
+    if (tokenMap) return tokenMap;
+    tokenMap = {};
+    var rs = getComputedStyle(document.body);
+    TOKENS.forEach(function (name) {
+      var v = rs.getPropertyValue(name).trim();
+      if (!v) return;
+      var probe = document.createElement('i');
+      probe.style.cssText = 'position:absolute;visibility:hidden;color:' + v;
+      document.body.appendChild(probe);
+      var c = rgba(getComputedStyle(probe).color);
+      document.body.removeChild(probe);
+      if (c.a === 1 && !tokenMap[hex(c)]) tokenMap[hex(c)] = name;
+    });
+    return tokenMap;
+  }
+  // Semantic token names (--gold, --card, --border, --text) for the colours this element uses.
   function tokenOf(el, cs) {
     var t = el.getAttribute('data-token');
     if (t) return t;
-    return '';
+    var table = tokenTable(), out = [];
+    function add(label, css) {
+      var c = rgba(css);
+      if (c.a < 1) return;
+      var n = table[hex(c)];
+      if (n && out.indexOf(n) < 0) out.push(label + ' ' + n);
+    }
+    add('text', cs.color);
+    add('bg', cs.backgroundColor);
+    if (parseFloat(cs.borderTopWidth) > 0) add('border', cs.borderTopColor);
+    return out.join(', ');
   }
 
   function nameOf(el) {
@@ -167,6 +196,7 @@
     ];
     if (s.hasText) lines.push('font: ' + s.font.weight + ' ' + s.font.size + '/' + s.font.lh + ' ' + s.font.family + ';  letter-spacing: ' + s.font.ls + ';');
     lines.push('padding: ' + s.pad.map(function (n) { return n + 'px'; }).join(' ') + ';  margin: ' + s.mar.map(function (n) { return n + 'px'; }).join(' ') + ';');
+    lines.push(s.pad.concat(s.mar).every(function (n) { return n % 4 === 0; }) ? 'grid: 4px aligned' : 'grid: off the 4px scale');
     lines.push('gap: ' + s.gap + ';  border-radius: ' + s.radius + ';' + (s.token ? '  /* ' + s.token + ' */' : ''));
     return lines.join('\n');
   }
@@ -256,6 +286,8 @@
     var t = e.target;
     if (!(t instanceof Element) || ignored(t)) return;
     if (isCanvas(t)) return;
+    // Normal clicks always work. Only Alt/Option + Click copies the CSS spec.
+    if (!e.altKey) return;
     e.preventDefault();
     e.stopPropagation();
     e.stopImmediatePropagation();
@@ -265,7 +297,16 @@
     document.dispatchEvent(new CustomEvent('xraycopy', { detail: { text: text } }));
   }
 
-  function onKey(e) { if (e.key === 'Escape' && active) setActive(false); }
+  function typing(t) {
+    return t instanceof Element && (t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]'));
+  }
+  function onKey(e) {
+    if (e.key === 'Escape' && active) { setActive(false); return; }
+    if (e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === 'D' || e.key === 'd') && !typing(e.target)) {
+      e.preventDefault();
+      setActive(!active);
+    }
+  }
 
   /* ------------------------------------------------------ toggle pill */
   function buildPill() {
@@ -274,8 +315,9 @@
     pill.className = 'xr-pill';
     pill.setAttribute('data-xray-ignore', '');
     pill.setAttribute('aria-pressed', 'false');
-    pill.title = 'Toggle X-Ray inspector (Esc to exit)';
-    pill.innerHTML = '<i class="xr-dot" aria-hidden="true"></i><span>X-Ray</span><span class="xr-sr"> off</span>';
+    pill.title = 'Toggle Dev Mode (Shift + D, Esc to exit)';
+    pill.setAttribute('aria-keyshortcuts', 'Shift+D');
+    pill.innerHTML = '<span class="xr-code" aria-hidden="true">&lt;/&gt;</span><span>Dev Mode</span><i class="xr-switch" aria-hidden="true"></i><span class="xr-sr"> off</span>';
     pill.addEventListener('click', function () { setActive(!active); });
     var nav = document.querySelector('.sx-nav');
     if (!nav) { pill = null; return; }

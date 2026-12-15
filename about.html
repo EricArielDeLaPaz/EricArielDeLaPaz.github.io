@@ -3,20 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About | Eric Ariel De La Paz — Product Designer &amp; Aspiring Design Engineer</title>
-  <meta name="description" content="The story, creative fuel, morning routines, anime favorites, and childhood Nintendo DS memories of Eric Ariel De La Paz.">
+  <title>About | Eric Ariel De La Paz — Product Designer, Design Systems &amp; UX Engineering</title>
+  <meta name="description" content="About Eric Ariel De La Paz — Texas-based Product Designer specializing in Figma design systems, WCAG 2.2 accessibility, and developer-ready handoffs.">
   <link rel="icon" type="image/png" href="assets/images/profile.png">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/scroll.css?v=2.3">
-  <link rel="stylesheet" href="assets/css/cursor.css?v=1.0">
-  <link rel="stylesheet" href="assets/css/scan-mode.css?v=1.0">
-  <link rel="stylesheet" href="assets/css/xray.css?v=1.3">
-  <script src="assets/js/scan-mode.js?v=1.0"></script>
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
+  <link rel="stylesheet" href="assets/css/tokens.css?v=1.0">
+  <link rel="stylesheet" href="assets/css/scroll.css?v=4.0">
+  <link rel="stylesheet" href="assets/css/components.css?v=1.0">
+  <link rel="stylesheet" href="assets/css/cursor.css?v=2.0">
+  <link rel="stylesheet" href="assets/css/scan-mode.css?v=2.3">
+  <link rel="stylesheet" href="assets/css/xray.css?v=2.3">
+  <script src="assets/js/scan-mode.js?v=2.8"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
   <!-- Analytics (Microsoft Clarity) loads only after the visitor accepts. See assets/js/consent.js -->
-  <script src="assets/js/consent.js?v=1.0" defer></script>
+  <script src="assets/js/consent.js?v=2.0" defer></script>
+  <link rel="stylesheet" href="assets/css/type.css?v=6">
 </head>
 <body class="sx-page is-light" data-nav="about">
   
@@ -48,7 +51,7 @@
         </div>
         <p class="info-bio">Building tokenized Figma systems, interaction prototypes, and engineering-ready workflows. Texas-based, open to remote and relocation.</p>
         <div class="info-actions">
-          <button type="button" class="info-btn info-btn-copy" id="copyEmailBtn" data-email="ericforall247@gmail.com" title="Click to copy email">
+          <button type="button" class="info-btn info-btn-copy" id="copyEmailBtn" data-copy-email="ericforall247@gmail.com" title="Click to copy email">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
             <span class="btn-label">Copy Email</span>
             <span class="copy-toast" id="copyToast" aria-live="polite">Copied!</span>
@@ -81,20 +84,73 @@
       </div>
       <div class="mini-eric-bubble">
         <div class="mini-eric-name">Mini Eric </div>
-        <p class="mini-eric-text">Welcome to my story! From childhood Pokémon games to 8 months of internship experience.</p>
+        <p class="mini-eric-text">Welcome to my story! From childhood Pokémon games to two concurrent product design internships in 2026.</p>
       </div>
     </aside>
 
       <!-- Hero Header -->
       <header class="about-hero">
-        <p class="sx-kicker"><i class="sx-dot" aria-hidden="true"></i> The Story Behind The Screens</p>
         <h1 class="about-title">Designing systems behind the screens. Grounded in craft, fueled by curiosity.</h1>
         <p class="about-lede">I am a Product Designer with a background in tokenized design systems, clickable high-fidelity prototyping, and engineering handoffs. Born and raised in Texas of Mexican heritage, my foundation is built on discipline, craft, and an obsession with how complex software fits together.</p>
       </header>
 
+      <section class="about-section" id="about-experience">
+        <div class="section-badge"><span>01</span> Experience</div>
+        <h2 class="section-heading">Two concurrent product design internships</h2>
+        <div class="experience-list">
+          <article class="exp-row-card">
+            <div class="exp-header"><div><span class="exp-company">Stealth Startup</span><h3 class="exp-role">Product Design Intern</h3></div></div>
+            <div class="exp-meta-line">Jul 2026 – Present • Remote</div>
+            <p class="exp-copy">End-to-end product design across mobile and desktop: token-based design system, clickable prototypes, a pre-launch automated web sales demo player, and engineering handoff. Details are confidential under NDA.</p>
+          </article>
+          <article class="exp-row-card">
+            <div class="exp-header"><div><span class="exp-company">Flyrank AI</span><h3 class="exp-role">UI/UX Design Intern</h3></div></div>
+            <div class="exp-meta-line">Jul 2026 – Nov 2026 • Remote</div>
+            <p class="exp-copy">Vextaro: 35-variant tokenized design system, checkout UX, WCAG 2.2 AA accessibility audit, and developer handoff. <a class="sx-spec-link" href="case-studies/vextaro.html?mode=deep">Read the case study</a>.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="about-section about-spec" id="specializations" aria-label="Core specializations">
+        <ul class="spec-strip">
+          <li>
+            <b>Design Systems</b>
+            <span>Zero-to-one Figma token systems, from semantic variables to WCAG 2.2 audits and handoff, plus <a href="https://ericarieldelapaz.tech/mambo-database/" target="_blank" rel="noopener" class="sx-spec-link">Mambo Database</a>, a 4,000+ entry library of tested tokens and prompts.</span>
+          </li>
+          <li>
+            <b>AI Native, Human Finished</b>
+            <span>I direct Claude and Figma MCP with strict token rules, then finish hierarchy, edge cases and taste by hand.</span>
+          </li>
+          <li>
+            <b>Workshop Facilitator</b>
+            <span>At Stealth Startup I led monthly workshops on responsive Auto Layout and variable-driven prototypes, and coached designers on using AI tools safely.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="about-section" id="technical-depth">
+        <div class="section-badge"><span>02</span> Technical Depth</div>
+        <h2 class="section-heading">Design systems first, UX engineering next</h2>
+        <div class="depth-grid">
+          <article class="depth-card">
+            <h3>Hands-on fluency</h3>
+            <p>Figma design systems, design tokens and variables, WCAG 2.2 AA/AAA, HTML5, CSS3 (Flexbox, Grid, custom properties) and JavaScript for Figma Plugin API scripting.</p>
+          </article>
+          <article class="depth-card">
+            <h3>AI-assisted shipping</h3>
+            <p>Prototyping and shipping working React, TypeScript and Electron apps with Claude and Gemini, alongside Figma MCP and Figma AI Agent, reviewing every component and token mapping.</p>
+          </article>
+          <article class="depth-card">
+            <h3>Currently deepening</h3>
+            <p><strong>Learning now:</strong> Vanilla JavaScript and TypeScript fundamentals.</p>
+            <p><strong>Up next:</strong> React component architecture, Storybook documentation, and Figma Code Connect.</p>
+          </article>
+        </div>
+      </section>
+
       <!-- The Daily Foundation -->
       <section class="about-section" id="foundations">
-        <div class="section-badge"><span>01</span> Daily Foundations</div>
+        <div class="section-badge"><span>03</span> Daily Foundations</div>
         <h2 class="section-heading">How I start and stay grounded</h2>
         <div class="foundations-grid">
           <!-- Bible Card -->
@@ -152,7 +208,7 @@
 
       <!-- Case study hover reveal -->
       <section class="about-section" id="anime">
-        <div class="section-badge"><span>02</span> Creative Fuel</div>
+        <div class="section-badge"><span>04</span> Creative Fuel</div>
         <div class="section-head-row">
           <div>
             <h2 class="section-heading">Top Anime &amp; Stories That Stick</h2>
@@ -254,7 +310,7 @@
 
       <!-- Nintendo DS Lite Interactive Vault -->
       <section class="about-section" id="nintendo-ds-section">
-        <div class="section-badge"><span>03</span> Childhood Vault</div>
+        <div class="section-badge"><span>05</span> Childhood Vault</div>
         <div class="section-head-row">
           <div>
             <h2 class="section-heading">My Nintendo DS Lite (Crimson &amp; Black)</h2>
@@ -375,7 +431,7 @@
     </div>
   </footer>
   <script src="assets/js/scroll.js"></script>
-  <script src="assets/js/cursor.js?v=1.0" defer></script>
-  <script src="assets/js/xray.js?v=1.0" defer></script>
+  <script src="assets/js/cursor.js?v=2.2" defer></script>
+  <script src="assets/js/xray.js?v=1.3" defer></script>
 </body>
 </html>

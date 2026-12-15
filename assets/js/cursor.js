@@ -1,5 +1,10 @@
 /**
- * Multi-state precision cursor + gold-leaf card illumination.
+ * Dev Mode inspection reticle + gold-leaf card illumination.
+ *
+ * Normal browsing keeps the native OS cursor. The custom reticle and spec HUD
+ * are built only while X-Ray is on (body.xray-mode, or body.xray-active) and
+ * torn down when it is switched off. Under prefers-reduced-motion the reticle
+ * has no trailing ring and the card glow is off.
  *
  * Mode is read from <body data-portfolio-mode="deep-dive|quick-scan|xray">
  * (body.xray-mode is honoured as an alias). Public API: window.PortfolioCursor.
@@ -34,6 +39,7 @@
   var mode = 'deep-dive', hover = 'none', lastTarget = null;
   var hudW = 0, hudH = 0, hudTarget = null;
   var cards = new Set(), lit = new Set(), io = null, bodyObserver = null;
+  var leafOn = false;
   var colorCache = {}, canvasCtx = null;
 
   /* ------------------------------------------------------------ build */
@@ -65,6 +71,7 @@
           '<div class="hud-row hud-dim hud-font"></div>' +
           '<div class="hud-row hud-dim hud-space"></div>' +
           '<div class="hud-row hud-dim hud-extra"></div>' +
+          '<div class="hud-row hud-dim hud-hint">Alt+Click to copy CSS</div>' +
         '</div>' +
       '</div>';
     document.body.appendChild(root);
@@ -96,12 +103,8 @@
     document.addEventListener('pointercancel', onUp, { passive: true });
     window.addEventListener('blur', hide);
     window.addEventListener('viewmodechange', syncMode);
-    window.addEventListener('scroll', scheduleLeaf, { passive: true });
-    window.addEventListener('resize', scheduleLeaf, { passive: true });
-
-    observeBody();
-    observeCards();
     syncMode();
+    if (visible) show();
   }
 
   function destroy() {
@@ -115,24 +118,19 @@
     document.removeEventListener('pointercancel', onUp);
     window.removeEventListener('blur', hide);
     window.removeEventListener('viewmodechange', syncMode);
-    window.removeEventListener('scroll', scheduleLeaf);
-    window.removeEventListener('resize', scheduleLeaf);
-    if (bodyObserver) { bodyObserver.disconnect(); bodyObserver = null; }
-    if (io) { io.disconnect(); io = null; }
-    cancelAnimationFrame(rafRing); cancelAnimationFrame(rafLeaf); cancelAnimationFrame(rafHud); cancelAnimationFrame(rafSnap); rafSnap = 0; snapTarget = null;
-    rafRing = rafLeaf = rafHud = 0;
-    clearLeaf();
-    cards.clear();
+    cancelAnimationFrame(rafRing); cancelAnimationFrame(rafHud); cancelAnimationFrame(rafSnap); rafSnap = 0; snapTarget = null;
+    rafRing = rafHud = 0;
+    hover = 'none';
     document.documentElement.classList.remove('pc-active');
     if (root && root.parentNode) root.parentNode.removeChild(root);
-    root = null; visible = false; lastTarget = null; hudTarget = null;
+    root = null; hudTarget = null; hudW = hudH = 0;
   }
 
   /* ------------------------------------------------------------- mode */
   function readMode() {
     var b = document.body;
     var m = b.getAttribute('data-portfolio-mode');
-    if (b.classList.contains('xray-mode') || m === 'xray') return 'xray';
+    if (b.classList.contains('xray-mode') || b.classList.contains('xray-active') || m === 'xray') return 'xray';
     // scan-mode.js owns data-view-mode when present (body, or <html> before body exists)
     var v = b.getAttribute('data-view-mode') || document.documentElement.getAttribute('data-view-mode');
     // Quick Scan shares the Deep Dive cursor so the pointer feels identical in both views.
@@ -145,6 +143,7 @@
     if (!built) return;
     var b = document.body;
     var next = readMode();
+    if (next !== 'xray') return;
     if (b.getAttribute('data-portfolio-mode') !== next) b.setAttribute('data-portfolio-mode', next);
     var wantsClass = next === 'xray';
     if (b.classList.contains('xray-mode') !== wantsClass) b.classList.toggle('xray-mode', wantsClass);
@@ -158,7 +157,7 @@
   }
 
   function observeBody() {
-    bodyObserver = new MutationObserver(syncMode);
+    bodyObserver = new MutationObserver(sync);
     bodyObserver.observe(document.body, { attributes: true, attributeFilter: ['data-portfolio-mode', 'data-view-mode', 'class'] });
   }
 
@@ -169,14 +168,22 @@
     if (!isPointer(e)) return;
     mx = e.clientX; my = e.clientY;
     core.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';   // Layer 1: exact
-    if (!visible) {
-      visible = true;
-      rx = mx; ry = my;                                                  // no sweep from 0,0
-      ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
-      root.dataset.visible = 'true';
-    }
+    if (root.dataset.visible !== 'true') show();
     if (!rafRing) rafRing = requestAnimationFrame(tickRing);
     if (mode === 'xray' && hover === 'inspect') placeHud();
+  }
+
+  function show() {
+    rx = mx; ry = my;                                                    // no sweep from 0,0
+    core.style.transform = ring.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+    root.dataset.visible = 'true';
+  }
+
+  // Runs in every mode: remembers where the pointer is and drives the card glow.
+  function track(e) {
+    if (!isPointer(e)) return;
+    mx = e.clientX; my = e.clientY; visible = true;
+    if (e.target instanceof Element) lastTarget = e.target;
     scheduleLeaf();
   }
 
@@ -192,10 +199,10 @@
   function onUp() { pressed = false; if (root) root.dataset.pressed = 'false'; }
 
   function hide() {
-    if (!root) return;
     visible = false;
-    root.dataset.visible = 'false';
     clearLeaf();
+    if (!root) return;
+    root.dataset.visible = 'false';
     snapTarget = null;
   }
 
@@ -307,12 +314,12 @@
   function clearLeaf() { lit.forEach(function (c) { c.style.setProperty('--leaf-o', '0'); }); lit.clear(); }
 
   function scheduleLeaf() {
-    if (!rafLeaf && built) rafLeaf = requestAnimationFrame(leafFrame);
+    if (!rafLeaf && leafOn) rafLeaf = requestAnimationFrame(leafFrame);
   }
 
   function leafFrame() {
     rafLeaf = 0;
-    if (!visible || mode === 'xray') { clearLeaf(); return; }
+    if (!visible || built || reduceMq.matches) { clearLeaf(); return; }
     var rects = [];
     cards.forEach(function (card) { rects.push([card, card.getBoundingClientRect()]); });   // all reads
     rects.forEach(function (pair) {                                                          // then all writes
@@ -415,7 +422,8 @@
       hudRefs.font.textContent = spec.hasText
         ? spec.font.family + ' • ' + spec.font.size + '/' + spec.font.lh + ' • ' + spec.font.weight
         : 'no text node';
-      hudRefs.space.textContent = 'pad ' + box4(spec.pad) + ' • mar ' + box4(spec.mar);
+      var onGrid = spec.pad.concat(spec.mar).every(function (n) { return Math.round(n) % 4 === 0; });
+      hudRefs.space.textContent = 'pad ' + box4(spec.pad) + ' • mar ' + box4(spec.mar) + ' • ' + (onGrid ? '4px grid ✓' : 'off 4px grid');
       hudRefs.extra.textContent = 'gap ' + spec.gap + ' • r ' + spec.radius + (spec.token ? ' • ' + spec.token : '');
     } else {
       var cs = getComputedStyle(el);
@@ -471,10 +479,17 @@
 
   /* ------------------------------------------------------- lifecycle */
   function sync() {
-    if (mq.matches) build(); else destroy();
+    if (mq.matches && readMode() === 'xray') { clearLeaf(); build(); syncMode(); }
+    else { destroy(); mode = readMode(); }
   }
 
   function init() {
+    leafOn = true;
+    observeCards();
+    observeBody();
+    document.addEventListener('pointermove', track, { passive: true });
+    window.addEventListener('scroll', scheduleLeaf, { passive: true });
+    window.addEventListener('resize', scheduleLeaf, { passive: true });
     sync();
     if (mq.addEventListener) mq.addEventListener('change', sync);
     else if (mq.addListener) mq.addListener(sync);
@@ -492,7 +507,7 @@
         else { b.classList.remove('xray-mode'); if (b.getAttribute('data-portfolio-mode') === 'xray') b.setAttribute('data-portfolio-mode', m); }
         if (S) S.setMode(m); else b.setAttribute('data-portfolio-mode', m);
       }
-      syncMode();
+      sync();
     },
     flash: flash,
     getMode: function () { return built ? mode : readMode(); },
