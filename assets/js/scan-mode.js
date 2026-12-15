@@ -201,6 +201,14 @@
     return brief;
   }
 
+  function refreshQuickScanBriefs() {
+    if (!document.body || document.body.getAttribute('data-nav') !== 'home') return;
+    var brief = document.querySelector('.scan-brief:not(.scan-brief-b)');
+    var briefB = document.querySelector('.scan-brief-b');
+    if (brief) brief.replaceWith(buildBrief());
+    if (briefB) briefB.replaceWith(buildBriefB());
+  }
+
   // Mini Eric opens the Quick Scan page too, with the same greeting as Deep Dive.
   function greeting() {
     var aside = document.querySelector('.mini-eric-banner.is-header');
@@ -510,6 +518,7 @@
   /* ------------------------------------------------------- mode switch */
   function setMode(next, quiet) {
     if (next !== SCAN && next !== DEEP) return;
+    if (next === SCAN) refreshQuickScanBriefs();
     if (next === mode && root.getAttribute('data-view-mode') === next) { syncToggle(); return; }
 
     var anchor = findAnchor();
