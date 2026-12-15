@@ -139,7 +139,7 @@
 
   /* Experience: the very same cards as Deep Dive (copied, so they can never drift). */
   function buildExperience() {
-    var cards = [].slice.call(document.querySelectorAll('#experience .exp-row-card'));
+    var cards = [].slice.call(document.querySelectorAll('#experience .exp-row-card, #about-experience .exp-row-card'));
     if (!cards.length) return null;
     var block = section(txt('#experience .sx-kicker') || 'Experience');
     var list = el('div', 'experience-list');
