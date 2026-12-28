@@ -5,16 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Playground | Eric Ariel De La Paz — UX Engineering Lab</title>
   <meta name="description" content="Interactive experiments, token playgrounds, and working micro-apps by Eric Ariel De La Paz.">
-  <link rel="icon" type="image/png" href="assets/images/profile.png">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="stylesheet" href="assets/css/style.css?v=3">
   <link rel="stylesheet" href="assets/css/tokens.css?v=1.0">
-  <link rel="stylesheet" href="assets/css/scroll.css?v=4.0">
-  <link rel="stylesheet" href="assets/css/components.css?v=1.0">
+  <link rel="stylesheet" href="assets/css/scroll.css?v=4.1">
+  <link rel="stylesheet" href="assets/css/components.css?v=1.4">
   <link rel="stylesheet" href="assets/css/cursor.css?v=2.0">
   <link rel="stylesheet" href="assets/css/scan-mode.css?v=2.3">
   <link rel="stylesheet" href="assets/css/xray.css?v=2.3">
-  <script src="assets/js/scan-mode.js?v=2.9"></script>
-  <link rel="stylesheet" href="assets/css/study-buddy-stageshow.css?v=12.3">
+  <script src="assets/js/scan-mode.js?v=3.0"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
@@ -43,7 +42,7 @@
       <div class="info-card">
         <div class="info-header">
           <div class="info-avatar-row">
-            <img src="assets/images/profile.png" alt="Eric Ariel De La Paz" class="info-avatar">
+            <img src="assets/images/profile.webp" alt="Eric Ariel De La Paz" class="info-avatar" loading="lazy" decoding="async">
             <div>
               <strong class="info-name">Eric Ariel De La Paz</strong>
               <span class="info-role">Product Designer</span>
@@ -81,7 +80,7 @@
     
     <aside class="mini-eric-banner is-header" aria-label="Mini Eric greeting">
       <div class="mini-eric-char" title="Click Mini Eric!">
-        <img src="assets/images/mini-eric-thumbsup.png" class="mini-eric-img" alt="Mini Eric chibi avatar" width="80" height="120" />
+        <img src="assets/images/mini-eric-thumbsup.webp" class="mini-eric-img" alt="Mini Eric chibi avatar" width="80" height="120" />
       </div>
       <div class="mini-eric-bubble">
         <div class="mini-eric-name">Mini Eric </div>
@@ -100,7 +99,7 @@
         <article class="featured-card card-theme-dungeon">
           <div class="featured-card-grid">
             <a href="https://ericarieldelapaz.tech/birthday-dungeon/" target="_blank" rel="noopener" class="featured-card-preview" data-cursor-label="Open Website" title="Play Mythic Dungeon" aria-label="Play Mythic Dungeon (live game)">
-              <video class="featured-card-img bd-video" data-play-in-view autoplay muted loop playsinline preload="metadata" poster="assets/images/birthday-dungeon-poster.jpg" width="1280" height="720" aria-label="Screen recording of Mythic Dungeon: choosing a champion, a battle, freeing companions, and the shop">
+              <video class="featured-card-img bd-video" data-play-in-view muted loop playsinline preload="none" poster="assets/images/birthday-dungeon-poster.webp" width="1280" height="720" aria-label="Screen recording of Mythic Dungeon: choosing a champion, a battle, freeing companions, and the shop">
                 <source src="assets/video/birthday-dungeon.webm" type="video/webm">
                 <source src="assets/video/birthday-dungeon.mp4" type="video/mp4">
               </video>
@@ -110,7 +109,7 @@
                 <span class="featured-role">Personal Project</span>
                 <span class="featured-year">Playable · 2026</span>
               </div>
-              <h3 class="featured-title">Mythic Dungeon: a birthday adventure</h3>
+              <h2 class="featured-title">Mythic Dungeon: a birthday adventure</h2>
               <p class="featured-desc">A turn-based dungeon crawler rebuilt from the slideshow games I made for friends in high school. Pick a champion, free caged companions, spend gold between fights, and clear 16 stages to break the Eclipse Throne.</p>
               <div class="featured-outcome-banner"><strong>Built with:</strong> React 19, TypeScript, and Tailwind CSS — shipped live as a playable birthday gift.</div>
               <div class="featured-cta-row">
@@ -128,7 +127,7 @@
     
     <aside class="mini-eric-banner is-footer" aria-label="Mini Eric closing note">
       <div class="mini-eric-char" title="Click Mini Eric!">
-        <img src="assets/images/mini-eric-thumbsup.png" class="mini-eric-img" alt="Mini Eric chibi avatar" width="80" height="120" />
+        <img src="assets/images/mini-eric-thumbsup.webp" class="mini-eric-img" alt="Mini Eric chibi avatar" width="80" height="120" />
       </div>
       <div class="mini-eric-bubble">
         <div class="mini-eric-name">Mini Eric </div>
@@ -152,7 +151,6 @@
   <script src="assets/js/scroll.js"></script>
   <script src="assets/js/cursor.js?v=2.2" defer></script>
   <script src="assets/js/xray.js?v=1.3" defer></script>
-  <script src="assets/js/study-buddy-stageshow.js?v=12.3"></script>
   <script>
     // Block synthetic/simulated clicks from stageshow demos on wrapper <a> links
     // Only real human clicks (e.isTrusted === true) should trigger page navigation

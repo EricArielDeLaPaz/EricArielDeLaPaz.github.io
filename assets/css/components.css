@@ -79,3 +79,32 @@ html body.xray-mode.is-light :is(.sx-btn-primary, .info-btn-primary):not(#_):hov
 @media (prefers-reduced-motion: reduce) {
   :is(.sx-btn, .sx-btn-primary, .info-btn, .info-btn-primary, .sx-nav-info-btn, .xr-pill, .scan-opt, .ps-tab, .sbv-toggle, .ec-footer-btn):active:not(#_) { transform: none !important; }
 }
+
+/* Active tab labels: a touch deeper so they pass 4.5:1 on the tinted pill */
+html body:not(.xray-mode) :is(.ps-tab[aria-selected="true"], .scan-opt.is-active):not(#_) {
+  color: color-mix(in srgb, var(--gold-bright) 82%, #000000) !important;
+}
+
+/* Quick Scan section labels match the section kickers used in Deep Dive */
+.scan-label:not(#_) {
+  font-family: "JetBrains Mono", ui-monospace, monospace !important;
+  font-size: 12px !important; font-weight: 700 !important; letter-spacing: 0.12em !important;
+}
+html body:not(.xray-mode) .scan-label:not(#_) { color: var(--text-dim) !important; }
+
+/* Card role and year never run together on narrow screens */
+.featured-meta-row:not(#_) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+
+/* Playground card title keeps the card-title serif (it is an h2 for heading order) */
+html body .card-theme-dungeon h2.featured-title:not(#_) { font-family: "Newsreader", Georgia, serif !important; }
+
+/* Hold the Vextaro demo's space before its script arrives, so nothing jumps */
+.featured-card-preview .vextaro-stageshow-card:not([data-mounted]) { aspect-ratio: 3 / 2; width: 100%; }
+@media (min-width: 861px) {
+  .featured-card-preview :is(.sb-hero-stageshow, .secureid-stageshow-card):not([data-mounted]):not(#_) { aspect-ratio: auto !important; height: 281px !important; min-height: 0 !important; }
+  .featured-card-preview > .stageshow-mount:not([data-mounted]):not(#_) { margin-block: 0 !important; }
+}
+
+/* Hold the Vextaro cover at its final shape so the page does not jump while the demo loads. */
+.sx-cover .vextaro-stageshow-cover:not(#_) { aspect-ratio: 50 / 31; width: 100%; min-height: 0 !important; }
+.sx-cover .vextaro-stageshow-cover > .sx-cover-fallback:not(#_) { height: 100% !important; object-fit: contain; }

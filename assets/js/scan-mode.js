@@ -158,7 +158,7 @@
     aside.setAttribute('data-static', '');
     var ch = el('div', 'mini-eric-char');
     var img = el('img', 'mini-eric-img');
-    img.src = 'assets/images/mini-eric-thumbsup.png'; img.alt = 'Mini Eric chibi avatar'; img.width = 80; img.height = 120;
+    img.src = 'assets/images/mini-eric-thumbsup.webp'; img.alt = 'Mini Eric chibi avatar'; img.width = 80; img.height = 120;
     ch.appendChild(img);
     var bub = el('div', 'mini-eric-bubble');
     bub.appendChild(el('div', 'mini-eric-name', 'Mini Eric'));
@@ -600,12 +600,13 @@
     var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var vids = [].slice.call(document.querySelectorAll('video.featured-card-img, video.scan-thumb-img, video[data-play-in-view]'));
     if (!vids.length) return;
-    if (rm) { vids.forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); }); return; }
+    var saver = navigator.connection && navigator.connection.saveData;
+    if (rm || saver) { vids.forEach(function (v) { v.pause(); }); return; }   // poster stays
     if (!('IntersectionObserver' in window)) return;
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { var p = e.target.play && (e.isIntersecting ? e.target.play() : e.target.pause()); if (p && p.catch) p.catch(function () {}); });
     }, { threshold: 0.25 });
-    vids.forEach(function (v) { io.observe(v); });
+    vids.forEach(function (v) { if (!v.dataset.watched) { v.dataset.watched = '1'; io.observe(v); } });
   }
   window.addEventListener('viewmodechange', function () { window.setTimeout(coverVideos, 60); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { window.setTimeout(coverVideos, 200); });

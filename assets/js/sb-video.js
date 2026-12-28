@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (v.readyState >= 1) ready(); else v.addEventListener('loadedmetadata', ready);
     v.addEventListener('play', label);
     v.addEventListener('pause', label);
+    if (!('IntersectionObserver' in window)) { v.preload = 'metadata'; v.load(); }
     btn.addEventListener('click', function () {
       stopped = !v.paused;
       if (stopped) v.pause(); else play();
@@ -39,6 +40,13 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     if ('IntersectionObserver' in window) {
+      // Fetch the first frame only when the video is close; nothing downloads before that.
+      new IntersectionObserver(function (entries, near) {
+        if (!entries[0].isIntersecting) return;
+        near.disconnect();
+        if (v.readyState === 0 && v.paused) { v.preload = 'metadata'; v.load(); }
+      }, { rootMargin: '600px 0px' }).observe(v);
+      if (navigator.connection && navigator.connection.saveData) stopped = true;
       new IntersectionObserver(function (entries) {
         onScreen = entries[0].isIntersecting;
         if (!onScreen) v.pause(); else if (!stopped) play();

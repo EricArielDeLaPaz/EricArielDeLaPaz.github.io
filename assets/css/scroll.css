@@ -1,5 +1,5 @@
 @import url("tokens.css?v=1.0");
-@import url("components.css?v=1.0");
+@import url("components.css?v=1.4");
 /* ============================================================
    Scrolling portfolio layer (home + case studies)
    Uses the tokens from style.css: --bg, --gold, --text, accents.
@@ -4620,7 +4620,8 @@ video { max-width: 100%; }
 
 /* Mini Eric: flush left with the column, no idle bobbing */
 .mini-eric-banner.is-header:not(#_), .mini-eric-banner.is-footer:not(#_) { margin-left: 0 !important; margin-right: auto !important; }
-.mini-eric-banner.is-footer:not(#_) { border-top: var(--hairline) !important; }
+.mini-eric-banner.is-footer:not(.no-rule):not(#_) { border-top: var(--hairline) !important; }
+.mini-eric-banner.no-rule:not(#_) { border-top: 0 !important; }
 .mini-eric-char:not(#_) { animation: none !important; }
 .mini-eric-bubble:not(#_) { padding: 12px 20px !important; }
 

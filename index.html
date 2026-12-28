@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Eric Ariel De La Paz | Product Designer, Texas</title>
   <meta name="description" content="Portfolio of Eric Ariel De La Paz, a Product Designer focused on design systems, token architecture, interaction design, and clickable prototypes.">
-  <link rel="icon" type="image/png" href="assets/images/profile.png">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="stylesheet" href="assets/css/style.css?v=3">
   <link rel="stylesheet" href="assets/css/tokens.css?v=1.0">
-  <link rel="stylesheet" href="assets/css/scroll.css?v=4.0">
-  <link rel="stylesheet" href="assets/css/components.css?v=1.0">
+  <link rel="stylesheet" href="assets/css/scroll.css?v=4.1">
+  <link rel="stylesheet" href="assets/css/components.css?v=1.4">
   <link rel="stylesheet" href="assets/css/cursor.css?v=2.0">
   <link rel="stylesheet" href="assets/css/scan-mode.css?v=2.3">
   <link rel="stylesheet" href="assets/css/xray.css?v=2.3">
   <link rel="stylesheet" href="assets/css/process-stage.css?v=2.2">
-  <script src="assets/js/scan-mode.js?v=2.9"></script>
-  <link rel="stylesheet" href="assets/css/study-buddy-stageshow.css?v=12.3">
-  <link rel="stylesheet" href="assets/css/secureid-stageshow.css?v=1.4">
-  <link rel="stylesheet" href="assets/css/vextaro-stageshow.css?v=2.1">
+  <script src="assets/js/scan-mode.js?v=3.0"></script>
+  <link rel="stylesheet" href="assets/css/study-buddy-stageshow.css?v=12.3" media="print" onload="this.media='all'" onerror="this.media='all'" data-demo-css="study-buddy" data-js="assets/js/study-buddy-stageshow.js?v=12.3">
+  <link rel="stylesheet" href="assets/css/secureid-stageshow.css?v=1.4" media="print" onload="this.media='all'" onerror="this.media='all'" data-demo-css="secureid" data-js="assets/js/secureid-stageshow.js?v=1.4">
+  <link rel="stylesheet" href="assets/css/vextaro-stageshow.css?v=2.1" media="print" onload="this.media='all'" onerror="this.media='all'" data-demo-css="vextaro" data-js="assets/js/vextaro-stageshow.js?v=2.3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500;1,6..72,600&display=swap" rel="stylesheet">
@@ -45,7 +45,7 @@
       <div class="info-card">
         <div class="info-header">
           <div class="info-avatar-row">
-            <img src="assets/images/profile.png" alt="Eric Ariel De La Paz" class="info-avatar">
+            <img src="assets/images/profile.webp" alt="Eric Ariel De La Paz" class="info-avatar" loading="lazy" decoding="async">
             <div>
               <strong class="info-name">Eric Ariel De La Paz</strong>
               <span class="info-role">Product Designer</span>
@@ -101,13 +101,13 @@
             </div>
           </div>
           <figure class="sx-portrait">
-            <img src="assets/images/profile.png" alt="Eric Ariel De La Paz" width="320" height="427" fetchpriority="high">
+            <img src="assets/images/profile.webp" alt="Eric Ariel De La Paz" width="320" height="427" fetchpriority="high">
           </figure>
         </div>
 
     <aside class="mini-eric-banner is-header is-mid" aria-label="Mini Eric greeting">
       <div class="mini-eric-char" title="Click Mini Eric!">
-        <img src="assets/images/mini-eric-thumbsup.png" class="mini-eric-img" alt="Mini Eric chibi avatar" width="80" height="120" />
+        <img src="assets/images/mini-eric-thumbsup.webp" class="mini-eric-img" alt="Mini Eric chibi avatar" width="80" height="120" />
       </div>
       <div class="mini-eric-bubble">
         <div class="mini-eric-name">Mini Eric </div>
@@ -127,7 +127,7 @@
           <article class="featured-card card-theme-mambo is-flagship">
             <div class="featured-card-grid">
               <a href="https://ericarieldelapaz.tech/mambo-database/" target="_blank" rel="noopener" class="featured-card-preview" data-cursor-label="Open Website" title="Open Mambo Database" aria-label="Open Mambo Database (live site)" style="display:block; cursor:pointer; text-decoration:none;">
-                <video class="featured-card-img" autoplay muted loop playsinline preload="metadata" poster="assets/images/mambo-tour-poster.jpg" width="1280" height="720" aria-label="Screen recording of the Mambo Database site: browsing tokens, a design system, and the contrast checker" data-reduce-poster>
+                <video class="featured-card-img" muted loop playsinline preload="none" poster="assets/images/mambo-tour-poster.webp" width="1280" height="720" aria-label="Screen recording of the Mambo Database site: browsing tokens, a design system, and the contrast checker" data-reduce-poster>
                   <source src="assets/video/mambo-tour.webm" type="video/webm">
                   <source src="assets/video/mambo-tour.mp4" type="video/mp4">
                 </video>
@@ -150,8 +150,8 @@
           <article class="featured-card card-theme-studybuddy">
             <div class="featured-card-grid">
               <a href="case-studies/study-buddy.html" class="featured-card-preview" title="View Study Buddy case study" aria-label="View Study Buddy case study" style="display:block; cursor:pointer; text-decoration:none;">
-                <div class="stageshow-mount sb-hero-stageshow" data-demo="hero-cover" data-ss-fill>
-                  <img loading="lazy" src="assets/images/study-buddy.png" alt="Study Buddy desktop focus companion app" class="featured-card-img sb-card-img-fallback">
+                <div inert data-lazy="study-buddy" class="stageshow-mount sb-hero-stageshow" data-demo="hero-cover" data-ss-fill>
+                  <img loading="lazy" src="assets/images/study-buddy.webp" alt="Study Buddy desktop focus companion app" class="featured-card-img sb-card-img-fallback">
                 </div>
               </a>
               <a href="case-studies/study-buddy.html" class="featured-card-content" aria-label="View Study Buddy case study">
@@ -172,8 +172,8 @@
           <article class="featured-card card-theme-secureid">
             <div class="featured-card-grid">
               <a href="case-studies/secureid.html" class="featured-card-preview" title="View SecureID case study" aria-label="View SecureID case study" style="display:block; cursor:pointer; text-decoration:none;">
-                <div class="stageshow-mount secureid-stageshow-card" data-demo="secureid-card" data-ss-fill>
-                  <img loading="lazy" src="assets/images/secureid.png" alt="SecureID identity verification platform" class="featured-card-img featured-card-img-fallback">
+                <div inert data-lazy="secureid" class="stageshow-mount secureid-stageshow-card" data-demo="secureid-card" data-ss-fill>
+                  <img loading="lazy" src="assets/images/secureid.webp" alt="SecureID identity verification platform" class="featured-card-img featured-card-img-fallback">
                 </div>
               </a>
               <a href="case-studies/secureid.html" class="featured-card-content" aria-label="View SecureID case study">
@@ -194,7 +194,7 @@
           <article class="featured-card card-theme-vextaro">
             <div class="featured-card-grid">
               <a href="case-studies/vextaro.html" class="featured-card-preview" title="View Vextaro case study" aria-label="View Vextaro case study" style="display:block; cursor:pointer; text-decoration:none;">
-                <div class="stageshow-mount vextaro-stageshow-card" data-demo="vextaro-card" data-ss-fill>
+                <div inert data-lazy="vextaro" class="stageshow-mount vextaro-stageshow-card" data-demo="vextaro-card" data-ss-fill>
                   <img loading="lazy" src="assets/images/vextaro.png" alt="Vextaro luxury formalwear rental app" class="featured-card-img featured-card-img-fallback">
                 </div>
               </a>
@@ -301,7 +301,7 @@
       </section>
     <aside class="mini-eric-banner is-footer no-rule" aria-label="Mini Eric closing note">
       <div class="mini-eric-char" title="Click Mini Eric!">
-        <img src="assets/images/mini-eric-thumbsup.png" class="mini-eric-img" alt="Mini Eric chibi avatar" width="80" height="120" />
+        <img src="assets/images/mini-eric-thumbsup.webp" class="mini-eric-img" alt="Mini Eric chibi avatar" width="80" height="120" />
       </div>
       <div class="mini-eric-bubble">
         <div class="mini-eric-name">Mini Eric </div>
@@ -326,9 +326,6 @@
   <script src="assets/js/cursor.js?v=2.2" defer></script>
   <script src="assets/js/xray.js?v=1.3" defer></script>
   <script src="assets/js/process-stage.js?v=1.1" defer></script>
-  <script src="assets/js/study-buddy-stageshow.js?v=12.3"></script>
-  <script src="assets/js/secureid-stageshow.js?v=1.4"></script>
-  <script src="assets/js/vextaro-stageshow.js?v=2.1"></script>
   <script>
     // Ensure clicking on the home page card covers navigates to their case studies ONLY on human interaction
     document.addEventListener('DOMContentLoaded', function() {
@@ -345,5 +342,6 @@
       });
     });
   </script>
+  <script src="assets/js/demo-loader.js?v=1.1" defer></script>
 </body>
 </html>
