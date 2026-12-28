@@ -183,7 +183,7 @@
   html body.xray-mode.xray-mode .mini-eric-char {
     outline: 1.5px dashed #d4af37;
     outline-offset: 4px;
-    border-radius: 50%;
+    border-radius: 12px;
   }
 
   /* ---------- Box-model highlighter overlay ---------- */
@@ -210,3 +210,23 @@
   .xr-pill, .xr-switch, .xr-switch::after { transition-duration: 0.01ms; }
   .xr-pill:active { transform: none; }
 }
+
+/* Dev Mode: give every wireframe box room around its text. The negative margin
+   matches the padding, so the text itself stays where it was. */
+  html body.xray-mode.xray-mode.is-light :is(.sx-section, .about-section, .sx-hero, .cs-section, .cs-hero):not(#_) {
+    margin-inline: -16px !important;
+    padding-inline: 16px !important;
+  }
+  html body.xray-mode.xray-mode.is-light .featured-outcome-banner:not(#_) {
+    margin-inline: -12px !important;
+    margin-bottom: -8px !important;
+    padding: 8px 12px !important;
+    border-radius: 8px !important;
+  }
+  /* The cookie notice stays on its own light surface, so keep its text dark. */
+  html body.xray-mode.xray-mode.is-light .ec-banner :is(h2, h3, p, span, strong):not(#_) { color: #1f2430 !important; }
+
+/* Dev Mode: drop the light speech-bubble tail and lift Mini Eric off the dark canvas. */
+html body.xray-mode.xray-mode.is-light .mini-eric-bubble:not(#_)::before,
+html body.xray-mode.xray-mode.is-light .mini-eric-bubble:not(#_)::after { display: none !important; }
+html body.xray-mode.xray-mode.is-light .mini-eric-img:not(#_) { filter: drop-shadow(0 0 1px rgba(232, 227, 214, 0.6)) !important; mix-blend-mode: normal !important; }

@@ -246,7 +246,8 @@ body[data-accent="studybuddy"] { --pc-text: #6b46b8; --pc-ui: #6b46b8; --pc-ui-d
     top: 16px;
     left: 16px;
     width: max-content;
-    max-width: 288px;
+    max-width: 360px;
+    box-sizing: border-box;
     display: grid;
     gap: 4px;
     padding: 8px 12px;
@@ -267,7 +268,7 @@ body[data-accent="studybuddy"] { --pc-text: #6b46b8; --pc-ui: #6b46b8; --pc-ui-d
   .pc-hud[data-flip-x="true"][data-flip-y="true"] { transform-origin: 100% 100%; }
   .pc[data-mode="xray"][data-hover="inspect"] .pc-hud { opacity: 1; scale: 1; }
   .pc-hud .hud-sel { color: var(--pc-gold-lux); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }  /* 8.3:1 on ink */
-  .pc-hud .hud-row { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .pc-hud .hud-row { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: normal; overflow-wrap: anywhere; }
   .pc-hud .hud-sw {
     flex: none;
     width: 12px;
