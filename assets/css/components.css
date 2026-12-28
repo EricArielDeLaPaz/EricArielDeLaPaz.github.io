@@ -100,11 +100,52 @@ html body .card-theme-dungeon h2.featured-title:not(#_) { font-family: "Newsread
 
 /* Hold the Vextaro demo's space before its script arrives, so nothing jumps */
 .featured-card-preview .vextaro-stageshow-card:not([data-mounted]) { aspect-ratio: 3 / 2; width: 100%; }
-@media (min-width: 861px) {
-  .featured-card-preview :is(.sb-hero-stageshow, .secureid-stageshow-card):not([data-mounted]):not(#_) { aspect-ratio: auto !important; height: 281px !important; min-height: 0 !important; }
-  .featured-card-preview > .stageshow-mount:not([data-mounted]):not(#_) { margin-block: 0 !important; }
-}
-
 /* Hold the Vextaro cover at its final shape so the page does not jump while the demo loads. */
 .sx-cover .vextaro-stageshow-cover:not(#_) { aspect-ratio: 50 / 31; width: 100%; min-height: 0 !important; }
 .sx-cover .vextaro-stageshow-cover > .sx-cover-fallback:not(#_) { height: 100% !important; object-fit: contain; }
+
+/* ---- Home case study cards: one size (the Mambo Database card), media fills a 16:9 frame ---- */
+html #work .featured-grid:not(#_) { grid-auto-rows: 1fr; }
+html #work .featured-card-grid:not(#_) { height: 100%; }
+html #work .featured-card-preview:not(#_) {
+  aspect-ratio: 16 / 9 !important;
+  align-self: stretch;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+}
+html[data-view-mode="quick-scan"] #work .featured-card-preview:not(#_) { aspect-ratio: auto !important; }
+@media (min-width: 861px) {
+  html[data-view-mode="quick-scan"] #work .featured-card-preview:not(#_) { min-height: 352px !important; }
+}
+/* Media is laid over the frame so it never changes the card's size. */
+html #work .featured-card-preview > :is(.stageshow-mount, video, img):not(#_) {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  aspect-ratio: auto !important;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+html #work .featured-card-preview > video:not(#_),
+html #work .featured-card-preview > img:not(#_) { display: block !important; }
+/* Vextaro is drawn on a 3:2 stage: fit it by height so the phone is never cut off. */
+html #work .featured-card-preview > .vextaro-stageshow-card:not(#_) {
+  inset: 0 auto !important;
+  left: 50% !important;
+  transform: translateX(-50%);
+  width: auto !important;
+  max-width: 100%;
+  aspect-ratio: 3 / 2 !important;
+}
+@media (max-width: 860px) {
+  html #work .featured-card-grid:not(#_) { grid-template-rows: auto 1fr; }
+  html[data-view-mode="quick-scan"] #work .featured-card-preview:not(#_) { aspect-ratio: 16 / 9 !important; }
+}
+@media (max-width: 480px) {
+  html #work .featured-meta-row:not(#_) :is(span, div) { font-size: 11.5px !important; }
+}
